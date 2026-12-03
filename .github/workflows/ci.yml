@@ -59,9 +59,9 @@ jobs:
         run: |
           JAR="$(find trusted-taxpayers-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
           test -n "$JAR"
-          jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/index.html'
-          jar tf "$JAR" | grep -Fq 'BOOT-INF/classes/static/aa/main-'
-          jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/error.html'
+          jar tf "$JAR" | grep -Fxq 'static/aa/index.html'
+          jar tf "$JAR" | grep -Fq 'static/aa/main-'
+          jar tf "$JAR" | grep -Fxq 'static/aa/error.html'
 
       - name: Validate Docker Compose configuration
         env:
