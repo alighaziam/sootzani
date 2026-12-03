@@ -3,6 +3,8 @@ package ir.tax.trustedtaxpayers.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import ir.tax.trustedtaxpayers.model.ports.TaxpayerQueryPort;
+import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
@@ -35,9 +37,21 @@ class AaSecurityFlowTest {
     @MockBean
     private JwtService jwtService;
 
+    @MockBean
+    private TaxpayerQueryPort taxpayerQueryPort;
+
+    @MockBean
+    private UserQueryPort userQueryPort;
+
     @Test
-    void unauthenticatedBrowserPageIsNotPublic() throws Exception {
+    void unauthenticatedBrowserPageWithoutOidcProfileIsUnauthorized() throws Exception {
         mockMvc.perform(get("/aa/"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void apiWithoutBearerTokenIsUnauthorized() throws Exception {
+        mockMvc.perform(get("/api/users/security-probe"))
                 .andExpect(status().isUnauthorized());
     }
 
