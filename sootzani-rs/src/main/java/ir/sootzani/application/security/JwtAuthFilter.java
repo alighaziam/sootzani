@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.security;
+package ir.sootzani.application.security;
 
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;

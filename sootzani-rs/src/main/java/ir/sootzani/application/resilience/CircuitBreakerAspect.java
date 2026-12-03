@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.resilience;
+package ir.sootzani.application.resilience;
 
-import ir.tax.trustedtaxpayers.application.service.SettingService;
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
+import ir.sootzani.application.service.SettingService;
+import ir.sootzani.enums.SettingGroupType;
 import jakarta.servlet.http.HttpServletRequest;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -43,7 +43,7 @@ public class CircuitBreakerAspect {
         this.request = request;
     }
 
-    @Around("within(ir.tax.trustedtaxpayers.interfaces.rest..*) && execution(* *(..))")
+    @Around("within(ir.sootzani.interfaces.rest..*) && execution(* *(..))")
     public Object around(ProceedingJoinPoint pjp) throws Throwable {
         Method method = ((MethodSignature) pjp.getSignature()).getMethod();
         CircuitBreaker cb = resolveAnnotation(pjp, method);

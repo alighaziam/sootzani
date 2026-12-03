@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.rate;
+package ir.sootzani.application.rate;
 
-import ir.tax.trustedtaxpayers.application.service.SettingService;
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
+import ir.sootzani.application.service.SettingService;
+import ir.sootzani.enums.SettingGroupType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -48,7 +48,7 @@ public class RateLimitAspect {
         this.response = response;
     }
 
-    @Around("within(ir.tax.trustedtaxpayers.interfaces.rest..*) && (execution(* *(..)))")
+    @Around("within(ir.sootzani.interfaces.rest..*) && (execution(* *(..)))")
     public Object aroundControllers(ProceedingJoinPoint pjp) throws Throwable {
         if (!toggleService.isEnabled()) {
             return pjp.proceed();

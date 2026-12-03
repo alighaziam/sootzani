@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.resilience;
+package ir.sootzani.application.resilience;
 
 public class CircuitOpenException extends RuntimeException {
     public CircuitOpenException(String message) {

@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.rate;
+package ir.sootzani.application.rate;
 
 public class RateLimitExceededException extends RuntimeException {
     private final long retryAfterSeconds;

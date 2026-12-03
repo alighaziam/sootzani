@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.metrics;
+package ir.sootzani.application.metrics;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
