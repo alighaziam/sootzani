@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.application.mapper;
+package ir.sootzani.application.mapper;
 
-import ir.tax.trustedtaxpayers.beans.model.Buyer;
-import ir.tax.trustedtaxpayers.beans.model.Taxpayer;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerEntity;
+import ir.sootzani.beans.model.Buyer;
+import ir.sootzani.beans.model.Taxpayer;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerEntity;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

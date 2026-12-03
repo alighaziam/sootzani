@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.rate;
+package ir.sootzani.application.rate;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.exception;
+package ir.sootzani.application.exception;
 
 /**
  * Exception thrown when a taxpayer doesn't have access to a required service

@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.core.service.BaseServiceImpl;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.AuditLogRepository;
+import ir.sootzani.core.service.BaseServiceImpl;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.infrastructure.jpa.repository.AuditLogRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

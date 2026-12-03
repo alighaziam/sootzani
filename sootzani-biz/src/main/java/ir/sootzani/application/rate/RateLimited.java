@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.rate;
+package ir.sootzani.application.rate;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Inherited;
