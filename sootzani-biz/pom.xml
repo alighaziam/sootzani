@@ -69,7 +69,8 @@
             <groupId>ir.sootzani</groupId>
             <artifactId>sootzani-model</artifactId>
             <version>0.0.1-SNAPSHOT</version>
-        </dependency>\n        <!-- Jackson for JSON -->
+        </dependency>
+        <!-- Jackson for JSON -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
