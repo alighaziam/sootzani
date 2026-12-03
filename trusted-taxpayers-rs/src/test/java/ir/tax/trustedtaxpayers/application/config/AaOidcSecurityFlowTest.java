@@ -64,6 +64,12 @@ class AaOidcSecurityFlowTest {
     }
 
     @Test
+    void oidcFailurePageCanBeShownWithoutAnAuthenticatedSession() throws Exception {
+        mockMvc.perform(get("/aa/error.html"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void apiRequestWithoutSessionOrBearerTokenIsUnauthorized() throws Exception {
         mockMvc.perform(get("/api/users/security-probe"))
                 .andExpect(status().isUnauthorized());
