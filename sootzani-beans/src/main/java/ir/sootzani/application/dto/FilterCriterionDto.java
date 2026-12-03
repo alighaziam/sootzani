@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.dto;
+package ir.sootzani.application.dto;
 
 public record FilterCriterionDto(String field, String operand, String value) {}
 

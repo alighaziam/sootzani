@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.beans.model;
+package ir.sootzani.beans.model;
 
 /**
  * روش تسویه (setm)

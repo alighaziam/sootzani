@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.dto;
+package ir.sootzani.application.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

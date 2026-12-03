@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application;
+package ir.sootzani.application;
 
 import java.util.List;
 
