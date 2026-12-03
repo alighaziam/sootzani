@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.repository;
+package ir.sootzani.infrastructure.jpa.repository;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SubscriptionPlanEntity;
+import ir.sootzani.infrastructure.jpa.entity.SubscriptionPlanEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

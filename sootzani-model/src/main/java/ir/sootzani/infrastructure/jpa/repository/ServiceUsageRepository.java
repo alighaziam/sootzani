@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.repository;
+package ir.sootzani.infrastructure.jpa.repository;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceUsageEntity;
+import ir.sootzani.infrastructure.jpa.entity.ServiceUsageEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
