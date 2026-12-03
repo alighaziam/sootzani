@@ -16,7 +16,6 @@ COPY trusted-taxpayers-beans/pom.xml trusted-taxpayers-beans/
 COPY trusted-taxpayers-model/pom.xml trusted-taxpayers-model/
 COPY trusted-taxpayers-biz/pom.xml trusted-taxpayers-biz/
 COPY trusted-taxpayers-rs/pom.xml trusted-taxpayers-rs/
-RUN mvn dependency:go-offline -B
 COPY . .
 COPY --from=angular-build /workspace/trusted-taxpayers-rs/src/main/resources/static/aa/ /app/trusted-taxpayers-rs/src/main/resources/static/aa/
 RUN mvn clean package -DskipTests -B -T 1C
