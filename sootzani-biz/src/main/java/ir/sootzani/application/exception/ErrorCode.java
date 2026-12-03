@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.exception;
+package ir.sootzani.application.exception;
 
 import org.springframework.http.HttpStatus;
 

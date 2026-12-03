@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.exception;
+package ir.sootzani.application.exception;
 
 public class BusinessException extends RuntimeException {
 

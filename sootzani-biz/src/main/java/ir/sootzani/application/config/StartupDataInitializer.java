@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
-import ir.tax.trustedtaxpayers.application.service.SettingService;
+import ir.sootzani.application.service.SettingService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
