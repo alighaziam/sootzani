@@ -48,7 +48,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 @WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class,
         excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
@@ -115,7 +114,8 @@ class AaOidcSecurityFlowTest {
         when(jwtService.parse("admin-token")).thenReturn(claims("ADMIN"));
         mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer admin-token"))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().string("api-ok"));
     }
 
     @Test
