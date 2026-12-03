@@ -1,11 +1,11 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTemplateTypeEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTypeEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateTemplateTypeRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateTypeRepository;
+import ir.sootzani.infrastructure.jpa.entity.TemplateEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTemplateTypeEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTypeEntity;
+import ir.sootzani.infrastructure.jpa.repository.TemplateRepository;
+import ir.sootzani.infrastructure.jpa.repository.TemplateTemplateTypeRepository;
+import ir.sootzani.infrastructure.jpa.repository.TemplateTypeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

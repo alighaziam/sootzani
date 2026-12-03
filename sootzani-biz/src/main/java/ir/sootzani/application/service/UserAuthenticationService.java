@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.PasswordResetTokenEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.UserEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.UserRoleEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.PasswordResetTokenRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.RoleRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserRoleRepository;
+import ir.sootzani.infrastructure.jpa.entity.PasswordResetTokenEntity;
+import ir.sootzani.infrastructure.jpa.entity.RoleEntity;
+import ir.sootzani.infrastructure.jpa.entity.UserEntity;
+import ir.sootzani.infrastructure.jpa.entity.UserRoleEntity;
+import ir.sootzani.infrastructure.jpa.repository.PasswordResetTokenRepository;
+import ir.sootzani.infrastructure.jpa.repository.RoleRepository;
+import ir.sootzani.infrastructure.jpa.repository.UserRepository;
+import ir.sootzani.infrastructure.jpa.repository.UserRoleRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;

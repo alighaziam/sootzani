@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.core.exception.ResourceNotFoundException;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SubscriptionPlanEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.SubscriptionPlanRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerSubscriptionRepository;
+import ir.sootzani.core.exception.ResourceNotFoundException;
+import ir.sootzani.infrastructure.jpa.entity.ServiceEntity;
+import ir.sootzani.infrastructure.jpa.entity.SubscriptionPlanEntity;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerEntity;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
+import ir.sootzani.infrastructure.jpa.repository.SubscriptionPlanRepository;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerRepository;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerSubscriptionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

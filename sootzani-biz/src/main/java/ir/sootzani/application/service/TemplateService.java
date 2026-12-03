@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.application.cache.CacheEvict;
-import ir.tax.trustedtaxpayers.application.cache.Cacheable;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateRepository;
+import ir.sootzani.application.cache.CacheEvict;
+import ir.sootzani.application.cache.Cacheable;
+import ir.sootzani.infrastructure.jpa.entity.TemplateEntity;
+import ir.sootzani.infrastructure.jpa.repository.TemplateRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,7 +12,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class TemplateService extends ir.tax.trustedtaxpayers.core.service.BaseCacheServiceImpl<TemplateEntity, UUID> {
+public class TemplateService extends ir.sootzani.core.service.BaseCacheServiceImpl<TemplateEntity, UUID> {
     private final TemplateRepository templateRepository;
 
     public TemplateService(TemplateRepository templateRepository) {

@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.application.cache.CacheEvict;
-import ir.tax.trustedtaxpayers.application.cache.Cacheable;
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SettingEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.SettingRepository;
+import ir.sootzani.application.cache.CacheEvict;
+import ir.sootzani.application.cache.Cacheable;
+import ir.sootzani.enums.SettingGroupType;
+import ir.sootzani.infrastructure.jpa.entity.SettingEntity;
+import ir.sootzani.infrastructure.jpa.repository.SettingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +21,7 @@ import java.util.UUID;
  * CacheService به صورت lazy inject می‌شود برای جلوگیری از circular dependency.
  */
 @Service
-public class SettingService extends ir.tax.trustedtaxpayers.core.service.BaseCacheServiceImpl<SettingEntity, UUID> {
+public class SettingService extends ir.sootzani.core.service.BaseCacheServiceImpl<SettingEntity, UUID> {
     
     private final SettingRepository settingRepository;
     
