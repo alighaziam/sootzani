@@ -57,31 +57,6 @@ cors:
   # مثال: https://app.example.com,https://admin.example.com
   allowed-origins: ${CORS_ALLOWED_ORIGINS:}
 
-# Taxpayer System Integration (Production)
-taxpayer-system:
-  # Derived from SDK samples in repository
-  base-url: ${TAXPAYER_SYSTEM_URL}
-  api-path: /api/invoices
-  client-id: ${TAX_CLIENT_ID}
-  org-key-id: ${TAX_ORG_KEY_ID}
-  org-public-key: ${TAX_ORG_PUBLIC_KEY}
-  timeout:
-    connect: 10000
-    read: 30000
-  retry:
-    max-attempts: 3
-    backoff-delay: 1000
-
-# Production Tax SDK settings: never inherit sandbox endpoints or sample identities.
-tax:
-  sdk:
-    base-url: ${TAX_SDK_BASE_URL}
-    memory-id: ${TAX_SDK_MEMORY_ID}
-    client-id: ${TAX_SDK_CLIENT_ID}
-    private-key-path: ${TAX_SDK_PRIVATE_KEY_PATH}
-    private-key-password: ${TAX_SDK_PRIVATE_KEY_PASSWORD:}
-    request-timeout-ms: ${TAX_SDK_REQUEST_TIMEOUT_MS:30000}
-
 # Keep outbound webhooks disabled until an egress proxy with IP pinning is configured.
 service:
   access:
