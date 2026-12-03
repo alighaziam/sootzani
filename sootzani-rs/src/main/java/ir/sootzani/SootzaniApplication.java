@@ -1,4 +1,4 @@
-package ir.sootzani;
+package ir.tax.trustedtaxpayers;
 
 import org.springframework.boot.Banner;
 import org.springframework.boot.SpringApplication;
