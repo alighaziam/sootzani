@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.enums;
+package ir.sootzani.enums;
 
 /**
  * گروه‌بندی تنظیمات سیستم برای تفکیک راحت‌تر RateLimit، CircuitBreaker، Redis و ...

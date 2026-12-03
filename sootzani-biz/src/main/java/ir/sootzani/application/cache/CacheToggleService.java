@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.cache;
+package ir.sootzani.application.cache;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SettingEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.SettingRepository;
+import ir.sootzani.infrastructure.jpa.entity.SettingEntity;
+import ir.sootzani.infrastructure.jpa.repository.SettingRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;

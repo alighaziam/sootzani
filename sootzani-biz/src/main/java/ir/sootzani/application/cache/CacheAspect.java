@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.application.cache;
+package ir.sootzani.application.cache;
 
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
+import ir.sootzani.enums.SettingGroupType;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -32,20 +32,20 @@ public class CacheAspect {
 
 	private final RedisTemplate<String, Object> redisTemplate;
 	private final CacheToggleService toggleService;
-	private final ir.tax.trustedtaxpayers.application.service.SettingService settingService;
+	private final ir.sootzani.application.service.SettingService settingService;
 
 	public CacheAspect(RedisTemplate<String, Object> redisTemplate, CacheToggleService toggleService,
-			ir.tax.trustedtaxpayers.application.service.SettingService settingService) {
+			ir.sootzani.application.service.SettingService settingService) {
 		this.redisTemplate = redisTemplate;
 		this.toggleService = toggleService;
 		this.settingService = settingService;
 	}
 
-	@Around("execution(* ir.tax.trustedtaxpayers.application.service..*(..)) " +
-			"&& !within(ir.tax.trustedtaxpayers.application.cache..*) " +
-			"&& !within(ir.tax.trustedtaxpayers.application.service.SettingService) " +
-			"&& !within(ir.tax.trustedtaxpayers.core.service.BaseCacheServiceImpl) " +
-			"&& !within(ir.tax.trustedtaxpayers.application.service.CacheService)")
+	@Around("execution(* ir.sootzani.application.service..*(..)) " +
+			"&& !within(ir.sootzani.application.cache..*) " +
+			"&& !within(ir.sootzani.application.service.SettingService) " +
+			"&& !within(ir.sootzani.core.service.BaseCacheServiceImpl) " +
+			"&& !within(ir.sootzani.application.service.CacheService)")
 	public Object aroundServiceMethods(ProceedingJoinPoint joinPoint) throws Throwable {
 		Method method = ((MethodSignature) joinPoint.getSignature()).getMethod();
 
