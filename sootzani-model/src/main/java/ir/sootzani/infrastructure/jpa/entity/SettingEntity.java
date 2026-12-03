@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.entity;
+package ir.sootzani.infrastructure.jpa.entity;
 
-import ir.tax.trustedtaxpayers.core.entity.BaseEntity;
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
+import ir.sootzani.core.entity.BaseEntity;
+import ir.sootzani.enums.SettingGroupType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;

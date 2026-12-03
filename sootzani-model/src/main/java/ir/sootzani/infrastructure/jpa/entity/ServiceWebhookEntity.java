@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.entity;
+package ir.sootzani.infrastructure.jpa.entity;
 
-import ir.tax.trustedtaxpayers.core.entity.BaseEntity;
-import ir.tax.trustedtaxpayers.core.util.RawUuidConverter;
+import ir.sootzani.core.entity.BaseEntity;
+import ir.sootzani.core.util.RawUuidConverter;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;

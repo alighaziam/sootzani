@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.entity;
+package ir.sootzani.infrastructure.jpa.entity;
 
-import ir.tax.trustedtaxpayers.enums.FieldRequirementType;
-import ir.tax.trustedtaxpayers.enums.FieldSection;
-import ir.tax.trustedtaxpayers.core.util.RawUuidConverter;
+import ir.sootzani.enums.FieldRequirementType;
+import ir.sootzani.enums.FieldSection;
+import ir.sootzani.core.util.RawUuidConverter;
 import jakarta.persistence.*;
 import lombok.*;
 
