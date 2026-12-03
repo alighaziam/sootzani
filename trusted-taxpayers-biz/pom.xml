@@ -69,32 +69,7 @@
             <groupId>ir.tax</groupId>
             <artifactId>trusted-taxpayers-model</artifactId>
             <version>0.0.1-SNAPSHOT</version>
-        </dependency>
-        
-        <!-- Tax Collect Data SDK Dependencies -->
-        <dependency>
-            <groupId>ir.tax.sdk</groupId>
-            <artifactId>content</artifactId>
-            <version>${tax.sdk.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../java/content-${tax.sdk.version}.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>ir.tax.sdk</groupId>
-            <artifactId>transfer</artifactId>
-            <version>${tax.sdk.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../java/transfer-${tax.sdk.version}.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>ir.tax.sdk</groupId>
-            <artifactId>utils</artifactId>
-            <version>${tax.sdk.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../java/utils-${tax.sdk.version}.jar</systemPath>
-        </dependency>
-        
-        <!-- Jackson for JSON -->
+        </dependency>\n        <!-- Jackson for JSON -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
