@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.core.service;
+package ir.sootzani.core.service;
 
-import ir.tax.trustedtaxpayers.core.repository.BaseRepository;
+import ir.sootzani.core.repository.BaseRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.Cursor;

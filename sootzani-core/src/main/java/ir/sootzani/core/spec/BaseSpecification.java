@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.spec;
+package ir.sootzani.core.spec;
 
 import jakarta.persistence.criteria.*;
 import org.springframework.data.jpa.domain.Specification;

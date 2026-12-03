@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.service;
+package ir.sootzani.core.service;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -31,7 +31,7 @@ public interface BaseService<T, ID> {
      * @param id شناسه Entity
      * @param entity Entity با مقادیر جدید
      * @return Entity به‌روزرسانی شده
-     * @throws ir.tax.trustedtaxpayers.core.exception.ResourceNotFoundException اگر Entity یافت نشود
+     * @throws ir.sootzani.core.exception.ResourceNotFoundException اگر Entity یافت نشود
      */
     T update(ID id, T entity);
 
@@ -39,7 +39,7 @@ public interface BaseService<T, ID> {
      * حذف یک Entity با شناسه
      * 
      * @param id شناسه Entity
-     * @throws ir.tax.trustedtaxpayers.core.exception.ResourceNotFoundException اگر Entity یافت نشود
+     * @throws ir.sootzani.core.exception.ResourceNotFoundException اگر Entity یافت نشود
      */
     void deleteById(ID id);
 

@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.core.service;
+package ir.sootzani.core.service;
 
-import ir.tax.trustedtaxpayers.core.exception.ResourceNotFoundException;
-import ir.tax.trustedtaxpayers.core.repository.BaseRepository;
+import ir.sootzani.core.exception.ResourceNotFoundException;
+import ir.sootzani.core.repository.BaseRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

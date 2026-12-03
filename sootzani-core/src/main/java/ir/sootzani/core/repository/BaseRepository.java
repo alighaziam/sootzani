@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.repository;
+package ir.sootzani.core.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

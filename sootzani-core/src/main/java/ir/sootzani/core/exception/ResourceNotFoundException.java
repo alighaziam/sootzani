@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.exception;
+package ir.sootzani.core.exception;
 
 import java.io.Serial;
 

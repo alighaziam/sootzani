@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.spec;
+package ir.sootzani.core.spec;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
