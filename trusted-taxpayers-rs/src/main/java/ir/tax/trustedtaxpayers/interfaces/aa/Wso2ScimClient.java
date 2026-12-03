@@ -34,18 +34,22 @@ public class Wso2ScimClient {
         this.restClient = builder.build();
     }
 
-    public ScimUserPage searchUsers(String accessToken, int page, int size, String search, String status) {
+    public ScimUserPage searchUsers(String accessToken, int page, int size, String search, String status, String sortBy, String sortOrder) {
         requireConfigured();
         int safePage = Math.max(0, page);
         int safeSize = Math.min(100, Math.max(1, size));
         int startIndex = safePage * safeSize + 1;
         String filter = buildFilter(search, status);
+        String safeSortBy = allowedSortField(sortBy);
+        String safeSortOrder = "descending".equalsIgnoreCase(sortOrder) ? "descending" : "ascending";
 
         JsonNode response = restClient.get()
                 .uri(uriBuilder -> {
                     var builder = uriBuilder.path(basePath() + "/Users")
                             .queryParam("startIndex", startIndex)
-                            .queryParam("count", safeSize);
+                            .queryParam("count", safeSize)
+                            .queryParam("sortBy", safeSortBy)
+                            .queryParam("sortOrder", safeSortOrder);
                     if (!filter.isBlank()) {
                         builder.queryParam("filter", filter);
                     }
@@ -89,6 +93,13 @@ public class Wso2ScimClient {
         if (baseUrl.isBlank()) {
             throw new IllegalStateException("Configure AA_WSO2_SCIM_BASE_URL with the WSO2 SCIM 2.0 base URL.");
         }
+    }
+
+    private String allowedSortField(String requested) {
+        return switch (requested == null ? "userName" : requested) {
+            case "displayName", "emails.value", "active" -> requested;
+            default -> "userName";
+        };
     }
 
     private String buildFilter(String search, String status) {
