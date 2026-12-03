@@ -1,16 +1,16 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.dto.FormSchemaDto;
-import ir.tax.trustedtaxpayers.application.rate.RateLimitToggleService;
-import ir.tax.trustedtaxpayers.application.service.FormSchemaService;
-import ir.tax.trustedtaxpayers.application.service.SettingService;
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SettingEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.CircuitBreakerConfigDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.RateLimitConfigDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ServiceInfoDto;
+import ir.sootzani.application.dto.FormSchemaDto;
+import ir.sootzani.application.rate.RateLimitToggleService;
+import ir.sootzani.application.service.FormSchemaService;
+import ir.sootzani.application.service.SettingService;
+import ir.sootzani.enums.SettingGroupType;
+import ir.sootzani.infrastructure.jpa.entity.SettingEntity;
+import ir.sootzani.interfaces.rest.dto.CircuitBreakerConfigDto;
+import ir.sootzani.interfaces.rest.dto.RateLimitConfigDto;
+import ir.sootzani.interfaces.rest.dto.ServiceInfoDto;
 import org.springframework.context.ApplicationContext;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -236,7 +236,7 @@ public class SettingController {
         for (Object controller : restControllers.values()) {
             String classFqn = controller.getClass().getName();
             // فقط Controller های داخل package interfaces.rest را در نظر بگیریم
-            if (classFqn.startsWith("ir.tax.trustedtaxpayers.interfaces.rest")) {
+            if (classFqn.startsWith("ir.sootzani.interfaces.rest")) {
                 serviceClassNames.add(classFqn);
             }
         }
@@ -392,7 +392,7 @@ public class SettingController {
                             schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = java.util.Map.class),
                             examples = @io.swagger.v3.oas.annotations.media.ExampleObject(
                                     name = "نمونه درخواست",
-                                    value = "{\n  \"classFqn\": \"ir.tax.trustedtaxpayers.application.service.InvoiceByTemplateService\",\n  \"serviceEnabled\": true,\n  \"servicePath\": \"/api/invoices/by-template\",\n  \"rateEnabled\": true,\n  \"cbEnabled\": true,\n  \"cacheEnabled\": true\n}"
+                                    value = "{\n  \"classFqn\": \"ir.sootzani.application.service.InvoiceByTemplateService\",\n  \"serviceEnabled\": true,\n  \"servicePath\": \"/api/invoices/by-template\",\n  \"rateEnabled\": true,\n  \"cbEnabled\": true,\n  \"cacheEnabled\": true\n}"
                             )
                     )
             )
@@ -499,7 +499,7 @@ public class SettingController {
                             responseCode = "500",
                             description = "خطا در تولید Schema",
                             content = @io.swagger.v3.oas.annotations.media.Content(
-                                    schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse.class)
+                                    schema = @io.swagger.v3.oas.annotations.media.Schema(implementation = ir.sootzani.interfaces.rest.dto.ErrorResponse.class)
                             )
                     )
             }

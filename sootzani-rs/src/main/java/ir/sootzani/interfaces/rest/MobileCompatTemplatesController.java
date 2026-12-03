@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.TemplateService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity;
+import ir.sootzani.application.service.TemplateService;
+import ir.sootzani.infrastructure.jpa.entity.TemplateEntity;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;

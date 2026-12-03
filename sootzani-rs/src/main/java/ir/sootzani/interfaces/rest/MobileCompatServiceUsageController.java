@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.AuditLogRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceUsageRepository;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.infrastructure.jpa.repository.AuditLogRepository;
+import ir.sootzani.infrastructure.jpa.repository.ServiceUsageRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;

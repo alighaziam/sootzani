@@ -1,15 +1,15 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessBatchService;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessService;
-import ir.tax.trustedtaxpayers.application.service.ServiceQuotaInfo;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceUsageEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SubscriptionPlanServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceUsageRepository;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.*;
+import ir.sootzani.application.service.ServiceAccessBatchService;
+import ir.sootzani.application.service.ServiceAccessService;
+import ir.sootzani.application.service.ServiceQuotaInfo;
+import ir.sootzani.infrastructure.jpa.entity.ServiceEntity;
+import ir.sootzani.infrastructure.jpa.entity.ServiceUsageEntity;
+import ir.sootzani.infrastructure.jpa.entity.SubscriptionPlanServiceEntity;
+import ir.sootzani.infrastructure.jpa.repository.ServiceUsageRepository;
+import ir.sootzani.interfaces.rest.dto.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.ResponseEntity;

@@ -1,11 +1,11 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.biz.service.OutboxDispatcher;
-import ir.tax.trustedtaxpayers.biz.service.OutboxService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.OutboxMessageEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.OutboxMessageRepository;
+import ir.sootzani.biz.service.OutboxDispatcher;
+import ir.sootzani.biz.service.OutboxService;
+import ir.sootzani.infrastructure.jpa.entity.OutboxMessageEntity;
+import ir.sootzani.infrastructure.jpa.repository.OutboxMessageRepository;
 import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
