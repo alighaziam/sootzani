@@ -4,15 +4,9 @@ import ir.sootzani.application.security.JwtService;
 import ir.sootzani.application.rate.RateLimited;
 import org.springframework.security.access.prepost.PreAuthorize;
 import ir.sootzani.application.service.SettingService;
-import ir.sootzani.infrastructure.jpa.repository.TaxpayerRepository;
 import ir.sootzani.application.service.UserAuthenticationService;
 import ir.sootzani.enums.SettingGroupType;
 import ir.sootzani.infrastructure.jpa.entity.SettingEntity;
-import ir.sootzani.infrastructure.jpa.entity.TaxpayerEntity;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -32,16 +26,13 @@ public class MobileCompatController {
 
     private static final long ACCESS_TOKEN_TTL_MS = 3_600_000L;
 
-    private final TaxpayerRepository taxpayerRepository;
     private final SettingService settingService;
     private final UserAuthenticationService authenticationService;
     private final JwtService jwtService;
 
-    public MobileCompatController(TaxpayerRepository taxpayerRepository,
-                                  SettingService settingService,
+    public MobileCompatController(SettingService settingService,
                                   UserAuthenticationService authenticationService,
                                   JwtService jwtService) {
-        this.taxpayerRepository = taxpayerRepository;
         this.settingService = settingService;
         this.authenticationService = authenticationService;
         this.jwtService = jwtService;
@@ -129,52 +120,6 @@ public class MobileCompatController {
         settingService.save(entity);
         return ResponseEntity.ok(Map.of("ok", true));
     }
-
-    @PreAuthorize("hasAuthority('ADMIN')")
-    @GetMapping("/api/taxpayers")
-    public ResponseEntity<Map<String, Object>> listTaxpayers(
-            @RequestHeader(value = "Authorization", required = false) String auth,
-            @RequestParam(defaultValue = "1") int page,
-            @RequestParam(defaultValue = "20") int pageSize,
-            @RequestParam(defaultValue = "id") String sort,
-            @RequestParam(defaultValue = "DESC") String order,
-            @RequestParam(required = false) String q) {
-        if (!MobileCompatSecurity.isAuthenticated()) {
-            return ResponseEntity.status(401).body(Map.of("error", "unauthorized"));
-        }
-        int safePage = Math.max(1, page) - 1;
-        int safeSize = Math.min(100, Math.max(1, pageSize));
-        Sort.Direction direction = "ASC".equalsIgnoreCase(order)
-                ? Sort.Direction.ASC : Sort.Direction.DESC;
-        String sortProperty = switch (sort) {
-            case "national_id" -> "nationalId";
-            case "name" -> "name";
-            case "is_active" -> "isActive";
-            case "created_at" -> "createdOn";
-            default -> "id";
-        };
-        Pageable pageable = PageRequest.of(safePage, safeSize, Sort.by(direction, sortProperty));
-        String query = q == null || q.isBlank() ? null : q.trim();
-        Page<TaxpayerEntity> result = taxpayerRepository.findForMobileSearch(query, pageable);
-
-        List<Map<String, Object>> items = result.getContent().stream().map(t -> {
-            Map<String, Object> item = new HashMap<>();
-            item.put("id", t.getId());
-            item.put("national_id", t.getNationalId());
-            item.put("taxpayer_no", t.getTaxId());
-            item.put("name", t.getName());
-            item.put("is_active", Boolean.TRUE.equals(t.getIsActive()));
-            return item;
-        }).toList();
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("items", items);
-        response.put("page", result.getNumber() + 1);
-        response.put("pageSize", result.getSize());
-        response.put("total", result.getTotalElements());
-        return ResponseEntity.ok(response);
-    }
-
 
     private String currentActor() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();

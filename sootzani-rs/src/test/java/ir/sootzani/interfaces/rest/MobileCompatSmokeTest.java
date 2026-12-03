@@ -1,8 +1,6 @@
 package ir.sootzani.interfaces.rest;
 
-import ir.gov.tax.tpis.sdk.content.api.TaxApi;
 import ir.sootzani.application.security.JwtService;
-import ir.sootzani.config.TaxSdkProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,12 +8,14 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -31,35 +31,13 @@ class MobileCompatSmokeTest {
     @Autowired
     private JwtService jwtService;
 
-    @MockBean
-    private TaxApi taxApi;
-
-    @MockBean
-    private TaxSdkProperties taxSdkProperties;
+    @Autowired
+    private RequestMappingHandlerMapping requestMappingHandlerMapping;
 
     private String authorization(String... roles) {
         String token = jwtService.generate("mobile-test-user", 60_000L,
                 Map.of("roles", List.of(roles)));
         return "Bearer " + token;
-    }
-
-    private String authorization() {
-        return authorization("ADMIN", "USER");
-    }
-
-    @Test
-    @DisplayName("Taxpayers endpoint rejects unauthenticated requests")
-    void taxpayersUnauthorized() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/taxpayers"))
-                .andExpect(status().isUnauthorized());
-    }
-
-    @Test
-    @DisplayName("Taxpayers endpoint accepts a valid JWT")
-    void taxpayersListOk() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/taxpayers")
-                        .header(HttpHeaders.AUTHORIZATION, authorization()))
-                .andExpect(status().isOk());
     }
 
     @Test
@@ -81,30 +59,6 @@ class MobileCompatSmokeTest {
     }
 
     @Test
-    @DisplayName("Taxpayer list requires administrator authority")
-    void taxpayersRequireAdmin() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/taxpayers")
-                        .header(HttpHeaders.AUTHORIZATION, authorization("USER")))
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
-    @DisplayName("Invoices list accepts a valid JWT")
-    void invoicesListOk() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/invoices")
-                        .header(HttpHeaders.AUTHORIZATION, authorization()))
-                .andExpect(status().isOk());
-    }
-
-    @Test
-    @DisplayName("Invoice listing requires administrator authority")
-    void invoicesRequireAdmin() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/invoices")
-                        .header(HttpHeaders.AUTHORIZATION, authorization("USER")))
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
     @DisplayName("Role assignment requires administrator authority")
     void roleAssignmentRequiresAdmin() throws Exception {
         mockMvc.perform(post("/mobile-compat/api/user-roles/assign")
@@ -115,36 +69,10 @@ class MobileCompatSmokeTest {
     }
 
     @Test
-    @DisplayName("Global service usage report requires administrator authority")
-    void serviceUsageRequiresAdmin() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/service-usage/summary")
-                        .header(HttpHeaders.AUTHORIZATION, authorization("USER")))
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
-    @DisplayName("Template creation requires administrator authority")
-    void templateCreationRequiresAdmin() throws Exception {
-        mockMvc.perform(post("/mobile-compat/api/templates")
-                        .header(HttpHeaders.AUTHORIZATION, authorization("USER"))
-                        .contentType("application/json")
-                        .content("{\"code\":\"MOBILE_TEST\",\"name\":\"Test\"}"))
-                .andExpect(status().isForbidden());
-    }
-
-    @Test
-    @DisplayName("Roles list accepts a valid JWT")
+    @DisplayName("Roles list remains available to authenticated users")
     void rolesListOk() throws Exception {
         mockMvc.perform(get("/mobile-compat/api/user-roles/roles")
-                        .header(HttpHeaders.AUTHORIZATION, authorization()))
-                .andExpect(status().isOk());
-    }
-
-    @Test
-    @DisplayName("Templates list accepts a valid JWT")
-    void templatesListOk() throws Exception {
-        mockMvc.perform(get("/mobile-compat/api/templates")
-                        .header(HttpHeaders.AUTHORIZATION, authorization()))
+                        .header(HttpHeaders.AUTHORIZATION, authorization("ADMIN", "USER")))
                 .andExpect(status().isOk());
     }
 
@@ -153,5 +81,22 @@ class MobileCompatSmokeTest {
     void outboxUnauthorized() throws Exception {
         mockMvc.perform(get("/mobile-compat/api/outbox/messages"))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    @DisplayName("Taxpayer, invoice, subscription, template and TSP routes are not registered")
+    void legacyTaxRoutesAreNotRegistered() {
+        Set<String> mappings = requestMappingHandlerMapping.getHandlerMethods().keySet().stream()
+                .flatMap(info -> info.getPatternValues().stream())
+                .map(String::toLowerCase)
+                .collect(java.util.stream.Collectors.toSet());
+
+        assertThat(mappings).noneMatch(path ->
+                path.contains("taxpayer")
+                        || path.contains("invoice")
+                        || path.contains("draft")
+                        || path.contains("subscription")
+                        || path.contains("/tsp")
+                        || path.contains("template"));
     }
 }

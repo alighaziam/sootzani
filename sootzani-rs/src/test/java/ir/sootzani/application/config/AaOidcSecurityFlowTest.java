@@ -3,7 +3,6 @@ package ir.sootzani.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.sootzani.application.security.JwtService;
-import ir.sootzani.externalService.config.TaxpayerSystemConfigProperties;
 import ir.sootzani.interfaces.rest.AaPanelController;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
@@ -68,12 +67,7 @@ class AaOidcSecurityFlowTest {
 
     @MockBean
     private JwtService jwtService;
-
-    // Isolate the OIDC/security slice from the application's external taxpayer service.
-    @MockBean
-    private TaxpayerSystemConfigProperties taxpayerSystemConfigProperties;
-
-    @Test
+@Test
     void unauthenticatedBrowserPageStartsOidcAuthorization() throws Exception {
         mockMvc.perform(get("/aa/"))
                 .andExpect(status().is3xxRedirection())

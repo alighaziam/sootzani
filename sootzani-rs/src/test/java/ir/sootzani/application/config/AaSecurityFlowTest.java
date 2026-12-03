@@ -3,7 +3,6 @@ package ir.sootzani.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.sootzani.application.security.JwtService;
-import ir.sootzani.externalService.config.TaxpayerSystemConfigProperties;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
@@ -44,10 +43,7 @@ class AaSecurityFlowTest {
 
     // ApplicationConfig may be discovered by the application test slice; keep its
     // external-system dependency isolated from these security-boundary tests.
-    @MockBean
-    private TaxpayerSystemConfigProperties taxpayerSystemConfigProperties;
-
-    @Test
+@Test
     void unauthenticatedBrowserPageWithoutOidcProfileIsUnauthorized() throws Exception {
         mockMvc.perform(get("/aa/"))
                 .andExpect(status().isUnauthorized());
