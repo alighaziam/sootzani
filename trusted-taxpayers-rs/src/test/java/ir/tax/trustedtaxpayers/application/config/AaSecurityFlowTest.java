@@ -18,11 +18,14 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -60,9 +63,11 @@ class AaSecurityFlowTest {
     void authenticatedUserWithoutAdminAuthorityIsForbidden() throws Exception {
         when(jwtService.parse("user-token")).thenReturn(claims("USER"));
 
-        mockMvc.perform(get("/api/users/security-probe")
+        MvcResult result = mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer user-token"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isForbidden())
+                .andReturn();
+        assertProbeHandler(result, "protectedResource");
     }
 
     @Test
@@ -72,7 +77,16 @@ class AaSecurityFlowTest {
         MvcResult result = mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer admin-token"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("ok"));
+                .andExpect(content().string("ok"))
+                .andReturn();
+        assertProbeHandler(result, "protectedResource");
+    }
+
+    private void assertProbeHandler(MvcResult result, String expectedMethod) {
+        assertThat(result.getHandler()).isInstanceOf(HandlerMethod.class);
+        HandlerMethod handler = (HandlerMethod) result.getHandler();
+        assertThat(handler.getBeanType()).isEqualTo(SecurityProbeController.class);
+        assertThat(handler.getMethod().getName()).isEqualTo(expectedMethod);
     }
 
     private Claims claims(String role) {
