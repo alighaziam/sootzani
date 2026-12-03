@@ -70,6 +70,14 @@ services:
       OAUTH2_JWK_SET_URI: ${OAUTH2_JWK_SET_URI:?Set the trusted OAuth2 JWK set URL}
       OAUTH2_CLIENT_ID: ${OAUTH2_CLIENT_ID:?Set the OAuth2 client ID}
       OAUTH2_CLIENT_SECRET: ${OAUTH2_CLIENT_SECRET:?Set the OAuth2 client secret}
+      OAUTH2_CLIENT_SCOPES: ${OAUTH2_CLIENT_SCOPES:-openid,profile,email}
+      APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:?Set the public application base URL}
+      MAIL_HOST: ${MAIL_HOST:?Set the SMTP host}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:?Set the SMTP username}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:?Set the SMTP password}
+      AA_SESSION_COOKIE_SECURE: ${AA_SESSION_COOKIE_SECURE:-true}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
       
       # Redis configuration
       SPRING_REDIS_HOST: redis
@@ -82,7 +90,7 @@ services:
       RATE_LIMIT_ENABLED: true
       
       # Spring profile
-      SPRING_PROFILES_ACTIVE: prod
+      SPRING_PROFILES_ACTIVE: prod,aa-oidc
       
       # Server port
       SERVER_PORT: 8080

@@ -1,56 +1,50 @@
 # A&A — مدیریت کاربران
 
-## وضعیت شاخه و پایه پروژه
-- این شاخه روی snapshot واقعی `main` بازسازی شده است؛ در commit قبلی فقط فایل‌های UI وجود داشت و فایل‌های اصلی پروژه در snapshot شاخه نبودند.
-- پایه فعلی پروژه multi-module Maven و Java 17 / Spring Boot 3.4.5 است.
-- API جست‌وجوی کاربران: `POST /api/users/search?page=&size=&sortBy=&asc=` با بدنه آرایه‌ای از معیارهای فیلتر و پاسخ `SearchResult(items,total,page,size)`.
-- DTO موجود فقط شامل `id`, `username`, `email`, `status`, `active` است. نام و نام خانوادگی، نقش، آخرین ورود، تلفن و آواتار واقعی در این DTO وجود ندارند؛ UI آن‌ها را جعل نمی‌کند.
-- جزئیات کاربر از `GET /api/users/{id}` دریافت می‌شود.
-- API فعالیت کاربر `GET /api/users/{id}/activity` وجود دارد، اما پاسخ آن فهرست بدون پارامتر صفحه‌بندی است. تا زمانی که قرارداد صفحه‌بندی سمت سرور برای آن افزوده نشود، در UI جدول فعالیتِ بدون صفحه‌بندی یا برش مرورگری ساخته نشده است.
+## ساختار و قراردادهای موجود
 
-## مرجع بصری
-- لینک‌های پنج تصویر مرجع در محیط اجرای این بررسی قابل دریافت/نمایش نبودند. چیدمان فعلی بر اساس مشخصات متنی کامل ارائه‌شده در درخواست پیاده‌سازی شده است؛ بنابراین تطبیق پیکسلی با خود تصاویر تأیید نشده است.
+- شاخهٔ پیاده‌سازی: `a&a`، مقصد PR: `main` در همین ریپو.
+- بک‌اند فعلی یک پروژهٔ multi-module Maven با Java 17 و Spring Boot است. A&A به‌عنوان لایهٔ مدیریت کاربران روی domain و persistence موجود سوار می‌شود؛ سرویس‌های جست‌وجو، نقش و DTOهای کاربر از همین بک‌اند استفاده می‌شوند.
+- API BFF جست‌وجو: `POST /aa/api/users/search?page=&size=&sortBy=&asc=` با بدنهٔ آرایه‌ای از معیارهای فیلتر و پاسخ `SearchResult(items,total,page,size)`.
+- API جزئیات: `GET /aa/api/users/{id}`.
+- DTO موجود فقط شامل `id`, `username`, `email`, `status`, `active` است. UI فیلدهای ساختگی مانند نام کامل، نقش، تلفن، آخرین ورود یا آواتار واقعی اضافه نمی‌کند.
+- API فعالیت کاربر `GET /api/users/{id}/activity` صفحه‌بندی سمت سرور ندارد؛ بنابراین جدول فعالیت با صفحه‌بندی سمت مرورگر ساخته نشده است.
 
-## پیاده‌سازی رابط
-- پنل RTL با منوی سمت راست، سربرگ باریک، پس‌زمینه روشن و پنل‌های اداری فشرده.
-- نمای جدولی و کارتی از یک آرایه داده و یک درخواست API استفاده می‌کنند. کارت‌ها در عرض بزرگ چهار ستون دارند و در عرض‌های کمتر به سه، دو و یک ستون کاهش می‌یابند.
-- ستون‌ها فقط از DTO واقعی ساخته شده‌اند: نام کاربری، ایمیل، وضعیت، فعال‌بودن حساب، شناسه و عملیات.
-- جست‌وجو بر اساس وجود علامت @ بین فیلدهای واقعی username و email انتخاب می‌کند؛ API فعلی قرارداد OR ندارد، بنابراین دو فیلتر هم‌زمان ارسال نمی‌شوند.
-- فیلتر وضعیت و صفحه‌بندی فهرست در سرور انجام می‌شود.
-- پارامترهای صفحه، اندازه، جست‌وجو، وضعیت، نما، مرتب‌سازی و شناسه کاربر در URL نگهداری می‌شوند. تغییر نما صفحه را تغییر نمی‌دهد؛ تغییر فیلتر/جست‌وجو/اندازه صفحه را صفر می‌کند؛ بازگشت از جزئیات وضعیت فهرست را از URL بازسازی می‌کند.
-- صفحه جزئیات یک خلاصه افقی و دو پنل دارد. پنل اطلاعات پایه فقط خواندنی است؛ پنل مرتبط توضیح می‌دهد که API موجود برای جدول مرتبط، صفحه‌بندی سمت سرور ارائه نمی‌کند. هیچ عملیات ذخیره‌سازی یا فیلد ساختگی اضافه نشده است.
-- حالت‌های بارگذاری، خالی، خطای سرویس، 401 و 403 از هم تفکیک شده‌اند. در profile نشست OIDC، رابط ابتدا توکن CSRF را از `/api/aa/csrf` می‌گیرد و سپس آن را در header درخواست جست‌وجو می‌فرستد؛ عملیات داده‌ای همچنان فقط خواندنی است.
+## فرانت Angular
 
-## ورود، نشست و امنیت
+- سورس Angular 20 در `trusted-taxpayers-ui/` قرار دارد و رابط فارسی RTL، نمای جدولی/کارتی، جست‌وجو، فیلتر وضعیت، صفحه‌بندی سمت سرور و جزئیات فقط‌خواندنی را ارائه می‌کند.
+- `UserApiService` فقط از BFFهای موجود `/aa/api/csrf`, `/aa/api/users/search` و `/aa/api/users/{id}` استفاده می‌کند.
+- Angular از XSRF پیش‌فرض خود با cookie برابر `XSRF-TOKEN` و header برابر `X-XSRF-TOKEN` استفاده می‌کند.
+- `npm test` تست قرارداد درخواست صفحه‌بندی‌شده و دریافت CSRF را اجرا می‌کند.
+- `npm run build` خروجی production را می‌سازد و با `scripts/copy-to-spring.js` در `trusted-taxpayers-rs/src/main/resources/static/aa/` کپی می‌کند.
+- `AaPanelController` مسیر `GET /aa/` را به `/aa/index.html` forward می‌کند. مسیر صفحه و فایل‌های Angular زیر همان زنجیرهٔ امنیتی مرورگر قرار دارند. فایل خطای امن `/aa/error.html` در public assets فرانت نگهداری می‌شود.
 
-- زنجیرهٔ JWT قدیمی به‌عنوان مسیر پیش‌فرض حفظ شده است. فعال‌کردن ورود مرورگری A&A با profile اختیاری `aa-oidc` انجام می‌شود؛ زنجیرهٔ مرورگر برای `/aa/**`، شروع ورود و callbackهای OAuth2 نشست‌دار است. APIهای موجود در `/api/users/**` و `/api/v1/users/**` در زنجیره‌ای مستقل با `STATELESS` باقی می‌مانند.
-- ورود مرورگری از `oauth2Login` استاندارد Spring Security استفاده می‌کند؛ فرم سفارشی دریافت رمز عبور ساخته نشده است. issuer از OIDC discovery خوانده می‌شود و endpointهای WSO2 در کد hardcode نشده‌اند.
-- رابط مرورگری A&A از BFFهای نشست‌دار و محافظت‌شده با CSRF در `/aa/api/users/**` استفاده می‌کند. این BFFها فقط جست‌وجوی صفحه‌بندی‌شده و جزئیات فقط‌خواندنی را به use caseهای فعلی وصل می‌کنند. APIهای `/api/users/**` و `/api/v1/users/**` فقط JWT موجود در هدر Bearer را می‌پذیرند؛ نشست OIDC به‌تنهایی برای آن‌ها کافی نیست. مجوزهای `@PreAuthorize("hasAuthority('ADMIN')")` حفظ شده‌اند.
-- نام claim نقش از `OAUTH2_ROLES_CLAIM` (پیش‌فرض `roles`) قابل تنظیم است. فقط مقدار صریح `ADMIN` یا `ROLE_ADMIN` به authority موردنیاز برنامه نگاشت می‌شود؛ نبودن claim یا نقش معتبر به دسترسی ADMIN منجر نمی‌شود.
-- CSRF برای مسیرهای مرورگر و BFF در `/aa/**` فعال است. توکن از `/aa/api/csrf` دریافت می‌شود، در کوکی `XSRF-TOKEN` قرار می‌گیرد و رابط آن را در header `X-XSRF-TOKEN` می‌فرستد. زنجیرهٔ API با `STATELESS` است و CSRF نشست در آن غیرفعال است؛ احراز هویت آن فقط با Bearer JWT انجام می‌شود.
-- خطای callback یا احراز هویت OIDC به صفحه عمومی و امن `/aa/error.html` هدایت می‌شود؛ متن خطا، token و اطلاعات حساس نمایش داده نمی‌شوند.
-- خروج از طریق `OidcClientInitiatedLogoutSuccessHandler` و metadata مربوط به OIDC انجام می‌شود؛ در صورت ارائهٔ `end_session_endpoint` توسط issuer، خروج از نشست IdP نیز آغاز می‌شود.
-- profile پیش‌فرض برای سازگاری با مصرف‌کنندگان فعلی JWT باقی می‌ماند. برای فعال‌کردن SSO مرورگری، profile و متغیرهای زیر باید در محیط اجرا تنظیم شوند:
+## Build و Compose
 
-| متغیر | کاربرد |
-|---|---|
-| `SPRING_PROFILES_ACTIVE=aa-oidc` | فعال‌سازی ورود مرورگری A&A |
-| `OAUTH2_ISSUER_URI` | issuer دقیق منتشرشده در OIDC discovery |
-| `OAUTH2_CLIENT_ID` | شناسه client ثبت‌شده در WSO2 |
-| `OAUTH2_CLIENT_SECRET` | secret همان client؛ فقط در secret store محیط |
-| `OAUTH2_ROLES_CLAIM` | نام claim نقش در ID token یا UserInfo؛ پیش‌فرض `roles` |
-| `OAUTH2_CLIENT_SCOPES` | scopeهای ثبت‌شده؛ پیش‌فرض `openid,profile,email` |
-| `AA_SESSION_TIMEOUT` | طول عمر نشست؛ پیش‌فرض ۳۰ دقیقه |
-| `AA_SESSION_COOKIE_SECURE` | در محیط HTTPS مقدار `true`؛ برای HTTP محلی فقط با آگاهی مقدار `false` |
+- GitHub Actions ابتدا Node.js 20 را نصب می‌کند، `npm install`, `npm test` و `npm run build` را اجرا می‌کند؛ سپس تست‌های امنیتی A&A و `mvn clean verify` را اجرا می‌کند.
+- workflow بررسی می‌کند `index.html`, فایل bundle جاوااسکریپت و `error.html` واقعاً داخل JAR اجرایی Spring Boot بسته‌بندی شده باشند.
+- `Dockerfile.backend` دو مرحلهٔ build دارد: Angular با Node 20 و سپس Maven/Spring Boot؛ خروجی Angular قبل از ساخت JAR در static resources قرار می‌گیرد.
+- Compose سرویس frontend مجزا ندارد؛ سرویس backend خروجی Angular را روی همان origin سرو می‌کند. پورت عمومی پیش‌فرض `80` به پورت داخلی Spring Boot یعنی `8080` متصل است.
+- پروفایل Compose باید `prod,aa-oidc` باشد تا هم تنظیمات production و هم زنجیرهٔ ورود مرورگری A&A فعال باشند.
+- متغیرهای `APP_PUBLIC_BASE_URL`، `MAIL_HOST`، `MAIL_USERNAME` و `MAIL_PASSWORD` برای پیکربندی production الزامی هستند. مقادیر محرمانه باید فقط از secret store یا فایل محیط امن تأمین شوند.
+- برای WSO2، `OAUTH2_ISSUER_URI`, `OAUTH2_CLIENT_ID`, `OAUTH2_CLIENT_SECRET` و در صورت نیاز `OAUTH2_JWK_SET_URI` از محیط دریافت می‌شوند. redirect URI ثبت‌شده در WSO2 باید دقیقاً `{baseUrl}/login/oauth2/code/tsp-client` باشد و با origin واقعی مرورگر مطابقت کند.
 
-- مسیرهای مرورگر: `/aa/**` و BFFهای `/aa/api/**` با نشست OIDC محافظت می‌شوند؛ مسیرهای API موجود `/api/users/**` و `/api/v1/users/**` با `STATELESS` و Bearer JWT باقی می‌مانند. redirect URI موردنیاز برای ثبت client در WSO2 برابر `{baseUrl}/login/oauth2/code/tsp-client` است. دامنه و پروتکل باید با آدرس واقعی سرویس یکسان باشند.
+## ورود و امنیت
 
-## تست و Build
-- فرمان CI: `mvn --batch-mode --no-transfer-progress clean verify` روی Java 17؛ بررسی نحوی فرانت با `node --check trusted-taxpayers-rs/src/main/resources/static/aa/aa.js`.
-- آخرین اجرای CI روی commit `942739163499a35238630fe9fb569d535c2b08d0`، run شماره `47021597917`: **BUILD SUCCESS**. مرحلهٔ بررسی نحوی JavaScript و همهٔ ماژول‌های Maven موفق شدند.
-- در ماژول `trusted-taxpayers-rs`، ۵۱ تست اجرا شد؛ ۰ failure و ۰ error. دو مجموعهٔ امنیتی A&A شامل ۱۳ تست OIDC/BFF و ۴ تست JWT بودند و همگی موفق شدند.
-- CodeQL روی همان commit در run شماره `47021598075` موفق شد.
-- تست‌های Mock مسیر redirect پنل و BFF، API بدون Bearer (401)، API با Bearer فاقد ADMIN (403)، API با Bearer ADMIN، ردکردن نشست OIDC در API بدون Bearer (401)، دسترسی نشست OIDC به BFF، CSRF اجباری/معتبر در BFF و نگاشت claim نقش را پوشش می‌دهند.
-- هیچ اتصال واقعی به WSO2 انجام نشده است. تست Mock رفتار Spring Security و قرارداد claim قابل‌تنظیم را می‌سنجد و تأیید callback واقعی، discovery واقعی، نقش‌های واقعی WSO2، بازشدن فهرست با WSO2 یا logout واقعی محسوب نمی‌شود.
-## خارج از محدوده
-دعوت کاربر، ثبت کسب‌وکار، درخواست دسترسی، کارتابل و API Gateway در این مرحله پیاده‌سازی نشده‌اند.
+- ورود مرورگری از `oauth2Login` استاندارد Spring Security و profile اختیاری `aa-oidc` استفاده می‌کند؛ فرم دریافت رمز عبور سفارشی وجود ندارد.
+- مسیرهای `/aa/**`, `/oauth2/**`, `/login/oauth2/**` و `/logout` از نشست مرورگر استفاده می‌کنند.
+- `AaUserBffController` فقط جست‌وجو و جزئیات فقط‌خواندنی را ارائه می‌کند و `@PreAuthorize("hasAuthority('ADMIN')")` را حفظ می‌کند.
+- APIهای موجود `/api/users/**` و `/api/v1/users/**` در زنجیرهٔ جداگانهٔ `STATELESS` باقی می‌مانند و فقط Bearer JWT را می‌پذیرند؛ نشست OIDC جایگزین Bearer JWT نمی‌شود.
+- claim نقش با `OAUTH2_ROLES_CLAIM` (پیش‌فرض `roles`) تعیین می‌شود. فقط `ADMIN` یا `ROLE_ADMIN` authority لازم را ایجاد می‌کند.
+- CSRF برای مسیرهای مرورگر و BFF فعال است. APIهای stateless همچنان CSRF نشست ندارند.
+- در محیط HTTPS مقدار `AA_SESSION_COOKIE_SECURE=true) باشد. برای HTTP محلی فقط با آگاهی و به‌صورت موقت می‌توان آن را false کرد.
+
+## وضعیت آزمون
+
+- تست‌های Angular، build production، تست‌های امنیتی Spring و `mvn clean verify` باید روی آخرین commit PR سبز باشند.
+- تست‌های Mock می‌توانند رفتار redirect و مجوزها را بررسی کنند؛ جایگزین تست واقعی discovery، authorization-code callback، role claims یا logout با WSO2 نیستند.
+- اتصال واقعی WSO2 تا آماده‌شدن محیط آزمایشی در وضعیت «در انتظار محیط آزمایشی» باقی می‌ماند و شرط Merge نیست.
+
+## مرز دامنه و داده
+
+- این شاخه همان بک‌اند چندماژولی موجود را حفظ می‌کند؛ A&A از مدل کاربر و persistence موجود استفاده می‌کند.
+- حذف wholesale ماژول‌های `trusted-taxpayers-*` بدون استخراج وابستگی‌های کاربر/نقش و طراحی مهاجرت schema، باعث شکستن BFF و persistence می‌شود. در این PR فقط پنل دستی جایگزین و سرویس frontend تکراری Compose حذف شده‌اند؛ هیچ دیتابیس یا migration عملیاتی تغییر نکرده است.
