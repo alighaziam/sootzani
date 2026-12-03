@@ -55,16 +55,23 @@ public class AaUsersController {
             ScimUserPage result = scimClient.searchUsers(
                     client.getAccessToken().getTokenValue(), safePage, safeSize, q, status, sortBy, sortOrder);
             model.addAttribute("users", result.users());
-            model.addAttribute("total", result.totalResults());
-            model.addAttribute("totalPages", Math.max(1, (int) Math.ceil((double) result.totalResults() / safeSize)));
-            model.addAttribute("firstResult", result.totalResults() == 0 ? 0 : result.startIndex());
-            model.addAttribute("lastResult", Math.min(result.startIndex() + result.users().size() - 1, result.totalResults()));
+            boolean totalKnown = result.totalResults() != null;
+            long total = totalKnown ? result.totalResults() : 0L;
+            int totalPages = totalKnown ? Math.max(1, (int) Math.ceil((double) total / safeSize)) : -1;
+            model.addAttribute("totalKnown", totalKnown);
+            model.addAttribute("total", total);
+            model.addAttribute("totalPages", totalPages);
+            model.addAttribute("firstResult", result.users().isEmpty() ? 0 : result.startIndex());
+            model.addAttribute("lastResult", result.users().isEmpty() ? 0 : result.startIndex() + result.users().size() - 1);
+            model.addAttribute("hasNext", totalKnown ? safePage + 1 < totalPages : result.users().size() == safeSize);
         } catch (IllegalStateException | RestClientException ex) {
             model.addAttribute("serviceError", "ارتباط با سرویس هویت برقرار نشد. تنظیمات WSO2 و دسترسی SCIM را بررسی کنید.");
             model.addAttribute("serviceErrorDetail", ex.getMessage());
             model.addAttribute("users", java.util.List.of());
+            model.addAttribute("totalKnown", false);
             model.addAttribute("total", 0);
-            model.addAttribute("totalPages", 1);
+            model.addAttribute("totalPages", -1);
+            model.addAttribute("hasNext", false);
             model.addAttribute("firstResult", 0);
             model.addAttribute("lastResult", 0);
         }
