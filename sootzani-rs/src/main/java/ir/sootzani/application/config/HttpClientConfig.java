@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;

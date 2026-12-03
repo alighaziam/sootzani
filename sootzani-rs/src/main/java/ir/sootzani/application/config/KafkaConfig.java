@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.consumer.ConsumerConfig;

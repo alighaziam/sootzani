@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 /**
  * Author: Behzad Farajpour
@@ -6,15 +6,15 @@ package ir.tax.trustedtaxpayers.application.config;
  * Email: farajpour-b@hamfekrangroup.ir
  */
 
-import ir.tax.trustedtaxpayers.application.usecase.AssignRoleUseCase;
-import ir.tax.trustedtaxpayers.application.usecase.CreateUserUseCase;
-import ir.tax.trustedtaxpayers.application.usecase.SearchTaxpayersUseCase;
-import ir.tax.trustedtaxpayers.application.usecase.SearchUsersUseCase;
-import ir.tax.trustedtaxpayers.core.util.UuidStringConverter;
-import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
-import ir.tax.trustedtaxpayers.interfaces.rest.config.UuidArgumentResolver;
-import ir.tax.trustedtaxpayers.model.ports.TaxpayerQueryPort;
-import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
+import ir.sootzani.application.usecase.AssignRoleUseCase;
+import ir.sootzani.application.usecase.CreateUserUseCase;
+import ir.sootzani.application.usecase.SearchTaxpayersUseCase;
+import ir.sootzani.application.usecase.SearchUsersUseCase;
+import ir.sootzani.core.util.UuidStringConverter;
+import ir.sootzani.externalService.config.TaxpayerSystemConfigProperties;
+import ir.sootzani.interfaces.rest.config.UuidArgumentResolver;
+import ir.sootzani.model.ports.TaxpayerQueryPort;
+import ir.sootzani.model.ports.UserQueryPort;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.context.annotation.Bean;
@@ -70,12 +70,12 @@ public class ApplicationConfig implements AsyncConfigurer, WebMvcConfigurer {
     }
 
     @Bean
-    public CreateUserUseCase createUserUseCase(ir.tax.trustedtaxpayers.application.service.UserRoleService userRoleService) {
+    public CreateUserUseCase createUserUseCase(ir.sootzani.application.service.UserRoleService userRoleService) {
         return new CreateUserUseCase(userRoleService);
     }
 
     @Bean
-    public AssignRoleUseCase assignRoleUseCase(ir.tax.trustedtaxpayers.application.service.UserRoleService userRoleService) {
+    public AssignRoleUseCase assignRoleUseCase(ir.sootzani.application.service.UserRoleService userRoleService) {
         return new AssignRoleUseCase(userRoleService);
     }
     

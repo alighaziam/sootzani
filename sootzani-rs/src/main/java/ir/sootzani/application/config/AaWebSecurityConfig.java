@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
-import ir.tax.trustedtaxpayers.application.security.JwtAuthFilter;
+import ir.sootzani.application.security.JwtAuthFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

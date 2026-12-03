@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import io.grpc.ForwardingServerCall;
 import io.grpc.ForwardingServerCallListener;
