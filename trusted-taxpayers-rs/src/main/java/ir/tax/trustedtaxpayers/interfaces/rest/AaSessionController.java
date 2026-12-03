@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 @RestController
-@Profile("aa-oidc")
+@Profile({"aa-oidc", "aa-oidc-test"})
 public class AaSessionController {
 
     @GetMapping("/api/aa/csrf")
