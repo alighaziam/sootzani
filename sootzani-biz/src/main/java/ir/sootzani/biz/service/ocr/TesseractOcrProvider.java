@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.biz.service.ocr;
+package ir.sootzani.biz.service.ocr;
 
-import ir.tax.trustedtaxpayers.beans.dto.tax.OcrUploadResponse;
+import ir.sootzani.beans.dto.tax.OcrUploadResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.Ordered;

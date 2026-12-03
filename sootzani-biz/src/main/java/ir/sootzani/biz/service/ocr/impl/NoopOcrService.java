@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.biz.service.ocr.impl;
+package ir.sootzani.biz.service.ocr.impl;
 
-import ir.tax.trustedtaxpayers.beans.dto.tax.OcrUploadResponse;
-import ir.tax.trustedtaxpayers.biz.service.ocr.OcrService;
+import ir.sootzani.beans.dto.tax.OcrUploadResponse;
+import ir.sootzani.biz.service.ocr.OcrService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;

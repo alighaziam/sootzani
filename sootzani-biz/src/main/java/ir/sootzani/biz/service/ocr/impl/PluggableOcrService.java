@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.biz.service.ocr.impl;
+package ir.sootzani.biz.service.ocr.impl;
 
-import ir.tax.trustedtaxpayers.beans.dto.tax.OcrUploadResponse;
-import ir.tax.trustedtaxpayers.biz.service.ocr.OcrFieldExtractionService;
-import ir.tax.trustedtaxpayers.biz.service.ocr.OcrProvider;
-import ir.tax.trustedtaxpayers.biz.service.ocr.OcrService;
+import ir.sootzani.beans.dto.tax.OcrUploadResponse;
+import ir.sootzani.biz.service.ocr.OcrFieldExtractionService;
+import ir.sootzani.biz.service.ocr.OcrProvider;
+import ir.sootzani.biz.service.ocr.OcrService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Primary;

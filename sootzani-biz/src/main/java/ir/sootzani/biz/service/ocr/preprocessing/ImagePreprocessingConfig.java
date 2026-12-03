@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.biz.service.ocr.preprocessing;
+package ir.sootzani.biz.service.ocr.preprocessing;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
