@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.application.usecase;
+package ir.sootzani.application.usecase;
 
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.application.SearchResult;
-import ir.tax.trustedtaxpayers.beans.model.UserSummary;
-import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.application.SearchResult;
+import ir.sootzani.beans.model.UserSummary;
+import ir.sootzani.model.ports.UserQueryPort;
 
 import java.util.List;
 

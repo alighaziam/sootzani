@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.service.annotation;
+package ir.sootzani.application.service.annotation;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.application.service.aspect;
+package ir.sootzani.application.service.aspect;
 
-import ir.tax.trustedtaxpayers.application.exception.ServiceAccessException;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessAuditService;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessMetrics;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessService;
-import ir.tax.trustedtaxpayers.application.service.ServiceQuotaInfo;
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
-import ir.tax.trustedtaxpayers.application.service.annotation.RequiresService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserInvoicePreferenceRepository;
+import ir.sootzani.application.exception.ServiceAccessException;
+import ir.sootzani.application.service.ServiceAccessAuditService;
+import ir.sootzani.application.service.ServiceAccessMetrics;
+import ir.sootzani.application.service.ServiceAccessService;
+import ir.sootzani.application.service.ServiceQuotaInfo;
+import ir.sootzani.application.service.UserRoleService;
+import ir.sootzani.application.service.annotation.RequiresService;
+import ir.sootzani.infrastructure.jpa.repository.UserInvoicePreferenceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -108,8 +108,8 @@ public class ServiceAccessAspect {
         }
     }
 
-    @Before("@annotation(ir.tax.trustedtaxpayers.application.service.annotation.RequiresService) || " +
-            "@within(ir.tax.trustedtaxpayers.application.service.annotation.RequiresService)")
+    @Before("@annotation(ir.sootzani.application.service.annotation.RequiresService) || " +
+            "@within(ir.sootzani.application.service.annotation.RequiresService)")
     public void checkServiceAccess(JoinPoint joinPoint) {
         // Periodic cache cleanup to prevent memory leaks
         cleanupExpiredCacheEntries();

@@ -1,15 +1,15 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ir.tax.trustedtaxpayers.core.exception.ResourceNotFoundException;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.UserEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.UserRoleEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.RoleRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserRoleRepository;
+import ir.sootzani.core.exception.ResourceNotFoundException;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.infrastructure.jpa.entity.RoleEntity;
+import ir.sootzani.infrastructure.jpa.entity.UserEntity;
+import ir.sootzani.infrastructure.jpa.entity.UserRoleEntity;
+import ir.sootzani.infrastructure.jpa.repository.RoleRepository;
+import ir.sootzani.infrastructure.jpa.repository.UserRepository;
+import ir.sootzani.infrastructure.jpa.repository.UserRoleRepository;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;

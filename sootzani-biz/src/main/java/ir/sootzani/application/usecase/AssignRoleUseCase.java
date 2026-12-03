@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.application.usecase;
+package ir.sootzani.application.usecase;
 
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
+import ir.sootzani.application.service.UserRoleService;
 
 import java.util.UUID;
 
