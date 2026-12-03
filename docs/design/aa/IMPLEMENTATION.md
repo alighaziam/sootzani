@@ -28,6 +28,7 @@
 - `/api/users/**` و `/api/v1/users/**` در profile مربوط به A&A هم نشست OIDC و هم Bearer JWT موجود را می‌پذیرند. مجوزهای `@PreAuthorize("hasAuthority('ADMIN')")` حفظ شده‌اند.
 - نام claim نقش از `OAUTH2_ROLES_CLAIM` (پیش‌فرض `roles`) قابل تنظیم است. فقط مقدار صریح `ADMIN` یا `ROLE_ADMIN` به authority موردنیاز برنامه نگاشت می‌شود؛ نبودن claim یا نقش معتبر به دسترسی ADMIN منجر نمی‌شود.
 - CSRF برای درخواست‌های مبتنی بر نشست فعال است. توکن در کوکی `XSRF-TOKEN` قرار می‌گیرد و رابط آن را در header `X-XSRF-TOKEN` می‌فرستد. درخواست دارای Bearer JWT از CSRF نشست مستثنا است؛ زنجیرهٔ قدیمی JWT بدون تغییر باقی مانده است.
+- خطای callback یا احراز هویت OIDC به صفحه عمومی و امن `/aa/error.html` هدایت می‌شود؛ متن خطا، token و اطلاعات حساس نمایش داده نمی‌شوند.
 - خروج از طریق `OidcClientInitiatedLogoutSuccessHandler` و metadata مربوط به OIDC انجام می‌شود؛ در صورت ارائهٔ `end_session_endpoint` توسط issuer، خروج از نشست IdP نیز آغاز می‌شود.
 - profile پیش‌فرض برای سازگاری با مصرف‌کنندگان فعلی JWT باقی می‌ماند. برای فعال‌کردن SSO مرورگری، profile و متغیرهای زیر باید در محیط اجرا تنظیم شوند:
 
