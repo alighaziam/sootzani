@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.filters;
+package ir.sootzani.interfaces.rest.filters;
 
 /**
  * Author: Behzad Farajpour

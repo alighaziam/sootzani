@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.mapper;
+package ir.sootzani.interfaces.rest.mapper;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TrustedServiceProviderEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.TrustedServiceProviderDto;
+import ir.sootzani.infrastructure.jpa.entity.TrustedServiceProviderEntity;
+import ir.sootzani.interfaces.rest.dto.TrustedServiceProviderDto;
 import org.springframework.stereotype.Component;
 
 @Component

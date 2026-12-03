@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.listeners;
+package ir.sootzani.interfaces.rest.listeners;
 
-import ir.tax.trustedtaxpayers.interfaces.rest.events.EntityCreatedEvent;
-import ir.tax.trustedtaxpayers.interfaces.rest.events.EntityUpdatedEvent;
-import ir.tax.trustedtaxpayers.interfaces.rest.events.EntityDeletedEvent;
+import ir.sootzani.interfaces.rest.events.EntityCreatedEvent;
+import ir.sootzani.interfaces.rest.events.EntityUpdatedEvent;
+import ir.sootzani.interfaces.rest.events.EntityDeletedEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.event.EventListener;
@@ -11,10 +11,10 @@ import org.springframework.stereotype.Component;
 @Component
 public class AuditEventListener {
     private static final Logger log = LoggerFactory.getLogger(AuditEventListener.class);
-    private final ir.tax.trustedtaxpayers.interfaces.rest.audit.DbAuditLogger dbAuditLogger;
+    private final ir.sootzani.interfaces.rest.audit.DbAuditLogger dbAuditLogger;
     private final com.fasterxml.jackson.databind.ObjectMapper objectMapper = new com.fasterxml.jackson.databind.ObjectMapper();
 
-    public AuditEventListener(ir.tax.trustedtaxpayers.interfaces.rest.audit.DbAuditLogger dbAuditLogger) {
+    public AuditEventListener(ir.sootzani.interfaces.rest.audit.DbAuditLogger dbAuditLogger) {
         this.dbAuditLogger = dbAuditLogger;
     }
 

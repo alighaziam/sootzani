@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.mapper;
+package ir.sootzani.interfaces.rest.mapper;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.AuditLogDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.CreateAuditLogRequest;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.interfaces.rest.dto.AuditLogDto;
+import ir.sootzani.interfaces.rest.dto.CreateAuditLogRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

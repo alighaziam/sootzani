@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.mapper;
+package ir.sootzani.interfaces.rest.mapper;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto;
+import ir.sootzani.infrastructure.jpa.entity.RoleEntity;
+import ir.sootzani.interfaces.rest.dto.RoleDto;
 import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
