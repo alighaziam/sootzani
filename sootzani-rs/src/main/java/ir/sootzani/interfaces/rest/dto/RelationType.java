@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
 /**
  * Enum برای انواع رابطه‌های JPA بین Entity ها
