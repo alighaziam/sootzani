@@ -26,6 +26,7 @@ import java.util.List;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 @WebMvcTest(controllers = AaSecurityFlowTest.SecurityProbeController.class,
         excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
@@ -70,7 +71,8 @@ class AaSecurityFlowTest {
 
         mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer admin-token"))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().string("ok"));
     }
 
     private Claims claims(String role) {
@@ -91,10 +93,10 @@ class AaSecurityFlowTest {
     }
 
     @RestController
-    static class SecurityProbeController {
+    public static class SecurityProbeController {
         @GetMapping("/api/users/security-probe")
         @PreAuthorize("hasAuthority('ADMIN')")
-        String protectedResource() {
+        public String protectedResource() {
             return "ok";
         }
     }
