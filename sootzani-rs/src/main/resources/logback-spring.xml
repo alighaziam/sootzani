@@ -43,7 +43,7 @@
     <logger name="org.hibernate.SQL" level="WARN"/>
     <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="WARN"/>
     <logger name="org.springframework" level="INFO"/>
-    <logger name="ir.tax.trustedtaxpayers" level="DEBUG"/>
+    <logger name="ir.sootzani" level="DEBUG"/>
 
     <!-- Root Logger -->
     <root level="INFO">
