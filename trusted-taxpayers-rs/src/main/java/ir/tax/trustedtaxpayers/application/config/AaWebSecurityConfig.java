@@ -46,6 +46,7 @@ public class AaWebSecurityConfig {
                         .requestMatchers("/aa/error.html").permitAll()
                         .anyRequest().authenticated())
                 .oauth2Login(oauth2 -> oauth2
+                        .loginPage("/oauth2/authorization/tsp-client")
                         .failureUrl("/aa/error.html")
                         .userInfoEndpoint(
                         userInfo -> userInfo.userAuthoritiesMapper(aaAuthoritiesMapper)))
