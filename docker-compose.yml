@@ -89,6 +89,7 @@ services:
       
       # OAuth2 configuration (update with your values)
     ports:
+      - "80:8080"
       - "8080:8080"
     depends_on:
       oracle-db:
@@ -105,22 +106,6 @@ services:
       - tsp-network
     restart: unless-stopped
 
-  # Frontend
-  frontend:
-    build:
-      context: ./trusted-taxpayers-ui
-      dockerfile: Dockerfile
-    container_name: tsp-frontend
-    ports:
-      - "80:80"
-    depends_on:
-      - backend
-    environment:
-      # API URL - will be set via nginx or environment
-      API_URL: http://backend:8080
-    networks:
-      - tsp-network
-    restart: unless-stopped
 
 volumes:
   oracle-data:
