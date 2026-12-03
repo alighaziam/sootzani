@@ -1,11 +1,11 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TrustedServiceProviderEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TrustedServiceProviderRepository;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.TrustedServiceProviderDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.mapper.TrustedServiceProviderMapper;
+import ir.sootzani.infrastructure.jpa.entity.TrustedServiceProviderEntity;
+import ir.sootzani.infrastructure.jpa.repository.TrustedServiceProviderRepository;
+import ir.sootzani.interfaces.rest.dto.TrustedServiceProviderDto;
+import ir.sootzani.interfaces.rest.mapper.TrustedServiceProviderMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;

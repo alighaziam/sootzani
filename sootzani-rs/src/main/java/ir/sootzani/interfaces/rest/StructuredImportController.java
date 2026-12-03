@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.biz.service.DraftInvoiceService;
-import ir.tax.trustedtaxpayers.biz.service.StructuredImportService;
+import ir.sootzani.biz.service.DraftInvoiceService;
+import ir.sootzani.biz.service.StructuredImportService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;

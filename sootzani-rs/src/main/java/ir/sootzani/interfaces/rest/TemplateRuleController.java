@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -6,11 +6,11 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.TemplateRuleService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateRuleEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateRuleRepository;
-import ir.tax.trustedtaxpayers.interfaces.dto.ElectronicInvoiceDtos;
-import ir.tax.trustedtaxpayers.interfaces.mapper.ElectronicInvoiceMapper;
+import ir.sootzani.application.service.TemplateRuleService;
+import ir.sootzani.infrastructure.jpa.entity.TemplateRuleEntity;
+import ir.sootzani.infrastructure.jpa.repository.TemplateRuleRepository;
+import ir.sootzani.interfaces.dto.ElectronicInvoiceDtos;
+import ir.sootzani.interfaces.mapper.ElectronicInvoiceMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

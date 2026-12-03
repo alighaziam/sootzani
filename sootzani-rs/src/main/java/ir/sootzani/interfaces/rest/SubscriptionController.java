@@ -1,15 +1,15 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessService;
-import ir.tax.trustedtaxpayers.application.service.SubscriptionService;
-import ir.tax.trustedtaxpayers.application.service.CurrentUserTaxpayerResolverService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SubscriptionPlanEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SubscriptionPlanServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.*;
+import ir.sootzani.application.service.ServiceAccessService;
+import ir.sootzani.application.service.SubscriptionService;
+import ir.sootzani.application.service.CurrentUserTaxpayerResolverService;
+import ir.sootzani.infrastructure.jpa.entity.ServiceEntity;
+import ir.sootzani.infrastructure.jpa.entity.SubscriptionPlanEntity;
+import ir.sootzani.infrastructure.jpa.entity.SubscriptionPlanServiceEntity;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
+import ir.sootzani.interfaces.rest.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -184,11 +184,11 @@ public class SubscriptionController {
         List<SubscriptionPlanServiceEntity> planServices = serviceAccessService.getEnabledPlanServices(entity.getId());
         
         // تبدیل به DTO
-        List<ir.tax.trustedtaxpayers.interfaces.rest.dto.SubscriptionPlanServiceDto> planServicesDto = 
+        List<ir.sootzani.interfaces.rest.dto.SubscriptionPlanServiceDto> planServicesDto = 
                 planServices.stream()
                 .map(ps -> {
                     ServiceEntity service = ps.getService();
-                    return new ir.tax.trustedtaxpayers.interfaces.rest.dto.SubscriptionPlanServiceDto(
+                    return new ir.sootzani.interfaces.rest.dto.SubscriptionPlanServiceDto(
                             ps.getId(),
                             ps.getPlan().getId(),
                             entity.getCode(),
