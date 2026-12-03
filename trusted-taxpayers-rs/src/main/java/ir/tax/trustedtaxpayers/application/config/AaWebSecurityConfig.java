@@ -20,8 +20,6 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
-import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
-import org.springframework.security.web.util.matcher.RequestMatcher;
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
@@ -30,8 +28,6 @@ import java.util.Set;
 @Configuration
 @Profile({"aa-oidc", "aa-oidc-test"})
 public class AaWebSecurityConfig {
-
-    private static final Set<String> SAFE_METHODS = Set.of("GET", "HEAD", "TRACE", "OPTIONS");
 
     @Bean
     @Order(1)
@@ -137,13 +133,4 @@ public class AaWebSecurityConfig {
         return repository;
     }
 
-    private static RequestMatcher aaCsrfMatcher() {
-        return request -> {
-            if (SAFE_METHODS.contains(request.getMethod())) {
-                return false;
-            }
-            String authorization = request.getHeader("Authorization");
-            return authorization == null || !authorization.startsWith("Bearer ");
-        };
-    }
 }
