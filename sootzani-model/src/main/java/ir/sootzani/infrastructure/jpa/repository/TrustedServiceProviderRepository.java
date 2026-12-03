@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.repository;
+package ir.sootzani.infrastructure.jpa.repository;
 
-import ir.tax.trustedtaxpayers.core.repository.BaseRepository;
+import ir.sootzani.core.repository.BaseRepository;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TrustedServiceProviderEntity;
+import ir.sootzani.infrastructure.jpa.entity.TrustedServiceProviderEntity;
 
 import java.util.List;
 import java.util.Optional;

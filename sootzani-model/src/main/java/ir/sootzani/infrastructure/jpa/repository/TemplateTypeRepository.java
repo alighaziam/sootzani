@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.repository;
+package ir.sootzani.infrastructure.jpa.repository;
 
-import ir.tax.trustedtaxpayers.core.repository.BaseRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTypeEntity;
+import ir.sootzani.core.repository.BaseRepository;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTypeEntity;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Repository;
 
