@@ -12,7 +12,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +26,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/taxpayer-tax-products")
 @Tag(name = "Taxpayer Tax Product Management", description = "مدیریت رابطه بین مودی مالیاتی و محصول مالیاتی")
-@PreAuthorize("hasAuthority('ADMIN')")
 @RequiredArgsConstructor
 public class TaxpayerTaxProductController {
     
