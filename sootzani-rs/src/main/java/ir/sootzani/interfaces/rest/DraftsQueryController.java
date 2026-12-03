@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ElectronicInvoiceSystemEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceHeaderRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceSystemRepository;
+import ir.sootzani.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
+import ir.sootzani.infrastructure.jpa.entity.ElectronicInvoiceSystemEntity;
+import ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceHeaderRepository;
+import ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceSystemRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

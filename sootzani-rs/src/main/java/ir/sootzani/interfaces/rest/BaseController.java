@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 /**
  * Author: Behzad Farajpour
@@ -14,15 +14,15 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import ir.tax.trustedtaxpayers.application.dto.FormSchemaDto;
-import ir.tax.trustedtaxpayers.application.rate.RateLimited;
-import ir.tax.trustedtaxpayers.application.service.FormSchemaService;
-import ir.tax.trustedtaxpayers.core.repository.BaseRepository;
-import ir.tax.trustedtaxpayers.core.service.BaseService;
-import ir.tax.trustedtaxpayers.core.spec.BaseSpecification;
-import ir.tax.trustedtaxpayers.core.spec.FilterRequest;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse;
-import ir.tax.trustedtaxpayers.interfaces.rest.util.PaginationHeaderUtil;
+import ir.sootzani.application.dto.FormSchemaDto;
+import ir.sootzani.application.rate.RateLimited;
+import ir.sootzani.application.service.FormSchemaService;
+import ir.sootzani.core.repository.BaseRepository;
+import ir.sootzani.core.service.BaseService;
+import ir.sootzani.core.spec.BaseSpecification;
+import ir.sootzani.core.spec.FilterRequest;
+import ir.sootzani.interfaces.rest.dto.ErrorResponse;
+import ir.sootzani.interfaces.rest.util.PaginationHeaderUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -53,7 +53,7 @@ public abstract class BaseController<T, ID> {
     protected final BaseService<T, ID> service;
     protected final BaseRepository<T, ID> repository;
     @Autowired(required = false)
-    protected ir.tax.trustedtaxpayers.interfaces.rest.util.ReportExporter reportExporter;
+    protected ir.sootzani.interfaces.rest.util.ReportExporter reportExporter;
     @Autowired(required = false)
     protected org.springframework.context.ApplicationEventPublisher eventPublisher;
     
@@ -153,7 +153,7 @@ public abstract class BaseController<T, ID> {
             ID id) {
         return service.findById(id)
                 .map(ResponseEntity::ok)
-                .orElseThrow(() -> new ir.tax.trustedtaxpayers.application.exception.ResourceNotFoundException("رکورد با شناسه " + id + " یافت نشد"));
+                .orElseThrow(() -> new ir.sootzani.application.exception.ResourceNotFoundException("رکورد با شناسه " + id + " یافت نشد"));
     }
 
     @Operation(
@@ -460,7 +460,7 @@ public abstract class BaseController<T, ID> {
     protected T transformBeforeCreate(T entity) { return entity; }
     protected void postCreate(T createdEntity) {
         if (eventPublisher != null) {
-            eventPublisher.publishEvent(new ir.tax.trustedtaxpayers.interfaces.rest.events.EntityCreatedEvent<>(getEntityClass(), createdEntity));
+            eventPublisher.publishEvent(new ir.sootzani.interfaces.rest.events.EntityCreatedEvent<>(getEntityClass(), createdEntity));
         }
     }
 
@@ -468,14 +468,14 @@ public abstract class BaseController<T, ID> {
     protected T transformBeforeUpdate(ID id, T entity) { return entity; }
     protected void postUpdate(ID id, T updatedEntity) {
         if (eventPublisher != null) {
-            eventPublisher.publishEvent(new ir.tax.trustedtaxpayers.interfaces.rest.events.EntityUpdatedEvent<>(getEntityClass(), id, updatedEntity));
+            eventPublisher.publishEvent(new ir.sootzani.interfaces.rest.events.EntityUpdatedEvent<>(getEntityClass(), id, updatedEntity));
         }
     }
 
     protected void preDelete(ID id) {}
     protected void postDelete(ID id) {
         if (eventPublisher != null) {
-            eventPublisher.publishEvent(new ir.tax.trustedtaxpayers.interfaces.rest.events.EntityDeletedEvent<>(getEntityClass(), id));
+            eventPublisher.publishEvent(new ir.sootzani.interfaces.rest.events.EntityDeletedEvent<>(getEntityClass(), id));
         }
     }
 

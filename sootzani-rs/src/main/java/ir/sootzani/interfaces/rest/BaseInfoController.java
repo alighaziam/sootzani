@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 /**
  * Author: Behzad Farajpour
@@ -12,9 +12,9 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.BaseInfoService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.BaseInfoEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.BaseInfoRepository;
+import ir.sootzani.application.service.BaseInfoService;
+import ir.sootzani.infrastructure.jpa.entity.BaseInfoEntity;
+import ir.sootzani.infrastructure.jpa.repository.BaseInfoRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

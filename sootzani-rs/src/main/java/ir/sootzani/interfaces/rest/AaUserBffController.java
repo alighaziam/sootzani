@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
-import ir.tax.trustedtaxpayers.application.SearchResult;
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
-import ir.tax.trustedtaxpayers.application.usecase.SearchUsersUseCase;
-import ir.tax.trustedtaxpayers.core.spec.FilterRequest;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.UserDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.mapper.UserMapper;
-import ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter;
+import ir.sootzani.application.SearchResult;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.application.service.UserRoleService;
+import ir.sootzani.application.usecase.SearchUsersUseCase;
+import ir.sootzani.core.spec.FilterRequest;
+import ir.sootzani.interfaces.rest.dto.UserDto;
+import ir.sootzani.interfaces.rest.mapper.UserMapper;
+import ir.sootzani.interfaces.rest.util.FilterCriteriaConverter;
 import org.springframework.context.annotation.Profile;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

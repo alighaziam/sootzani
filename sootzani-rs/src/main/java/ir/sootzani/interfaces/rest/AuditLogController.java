@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -6,12 +6,12 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.AuditLogService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.AuditLogRepository;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.AuditLogDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse;
-import ir.tax.trustedtaxpayers.interfaces.rest.mapper.AuditLogMapper;
+import ir.sootzani.application.service.AuditLogService;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.infrastructure.jpa.repository.AuditLogRepository;
+import ir.sootzani.interfaces.rest.dto.AuditLogDto;
+import ir.sootzani.interfaces.rest.dto.ErrorResponse;
+import ir.sootzani.interfaces.rest.mapper.AuditLogMapper;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;

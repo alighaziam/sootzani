@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SubscriptionPlanServiceEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.SubscriptionPlanServiceDto;
+import ir.sootzani.application.service.ServiceAccessService;
+import ir.sootzani.infrastructure.jpa.entity.SubscriptionPlanServiceEntity;
+import ir.sootzani.interfaces.rest.dto.SubscriptionPlanServiceDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
