@@ -5,7 +5,7 @@ spring:
         registration:
           tsp-client:
             provider: tsp-provider
-            client-id: ${OAUTH2_CLIENT_ID:trusted-taxpayers-client}
+            client-id: ${OAUTH2_CLIENT_ID:sootzani-client}
             client-secret: ${OAUTH2_CLIENT_SECRET}
             scope: ${OAUTH2_CLIENT_SCOPES:openid,profile,email}
             authorization-grant-type: authorization_code

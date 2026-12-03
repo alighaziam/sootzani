@@ -13,7 +13,7 @@ spring:
       ddl-auto: none
       # Use custom naming strategy for Oracle to preserve uppercase table names
       naming:
-        physical-strategy: ir.tax.trustedtaxpayers.application.config.OracleNamingStrategy
+        physical-strategy: ir.sootzani.application.config.OracleNamingStrategy
     properties:
       hibernate:
         dialect: org.hibernate.dialect.OracleDialect
@@ -84,13 +84,13 @@ spring:
       resourceserver:
         jwt:
           # JWK Set URI for token validation
-          jwk-set-uri: ${OAUTH2_JWK_SET_URI:http://localhost:8080/trusted-taxpayers-rs-1.0/auth/realms/master/protocol/openid-connect/certs}
+          jwk-set-uri: ${OAUTH2_JWK_SET_URI:http://localhost:8080/sootzani-rs-1.0/auth/realms/master/protocol/openid-connect/certs}
           # Issuer URI
-          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/trusted-taxpayers-rs-1.0/auth/realms/master}
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/sootzani-rs-1.0/auth/realms/master}
 #      client:
 #        registration:
 #          tsp-client:
-#            client-id: ${OAUTH2_CLIENT_ID:trusted-taxpayers-client}
+#            client-id: ${OAUTH2_CLIENT_ID:sootzani-client}
 #            client-secret: ${OAUTH2_CLIENT_SECRET:changeit}
 #            scope: openid
 #            authorization-grant-type: authorization_code
@@ -98,7 +98,7 @@ spring:
 #            provider: tsp-provider
 #        provider:
 #          tsp-provider:
-#            issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/trusted-taxpayers-rs-1.0/auth/realms/master}
+#            issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/sootzani-rs-1.0/auth/realms/master}
 vat:
   type1:
     b2c-rate: 9
@@ -145,7 +145,7 @@ management:
       prometheus:
         enabled: true
     tags:
-      application: trusted-taxpayers
+      application: sootzani
 
 # Rate Limiting Toggle (برای حذف وابستگی به Redis در محیط‌های فاقد رِدیس)
 rate:
@@ -227,7 +227,7 @@ ocr:
 security:
   oauth2:
     client:
-      client-id: ${OAUTH2_CLIENT_ID:trusted-taxpayers-client}
+      client-id: ${OAUTH2_CLIENT_ID:sootzani-client}
       client-secret: ${OAUTH2_CLIENT_SECRET:changeit}
       username: ${OAUTH2_USERNAME:tsp_client}
       password: ${OAUTH2_PASSWORD:changeit}

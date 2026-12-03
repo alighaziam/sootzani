@@ -25,7 +25,7 @@ spring:
       ddl-auto: validate
       # Use custom naming strategy for Oracle to preserve uppercase table names
       naming:
-        physical-strategy: ir.tax.trustedtaxpayers.application.config.OracleNamingStrategy
+        physical-strategy: ir.sootzani.application.config.OracleNamingStrategy
     properties:
       hibernate:
         dialect: org.hibernate.dialect.OracleDialect
