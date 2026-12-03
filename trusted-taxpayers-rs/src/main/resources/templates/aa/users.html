@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${pageTitle} + ' | Sootzani'">مدیریت کاربران | Sootzani</title>
+  <link rel="stylesheet" th:href="@{/aa/aa.css}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" th:href="@{/aa/users}"><span class="brand-mark">S</span><span>sootzani</span></a>
+    <div class="sidebar-caption">مدیریت دسترسی و هویت</div>
+    <a class="nav-link active" th:href="@{/aa/users}"><span>◫</span> مدیریت کاربران</a>
+    <div class="sidebar-foot">A&amp;A · Access &amp; Administration</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar">
+      <div><span class="eyebrow">A&amp;A / کاربران</span><h1>مدیریت کاربران</h1></div>
+      <div class="user-menu"><span class="avatar" th:text="${#strings.substring(principalName,0,1)}">U</span><span th:text="${principalName}">کاربر واردشده</span>
+        <form th:action="@{/logout}" method="post"><button class="logout" type="submit">خروج</button></form>
+      </div>
+    </header>
+    <section class="content">
+      <div class="intro-row"><div><h2>کاربران سازمان</h2><p>فهرست هویت‌ها از WSO2 Identity Server دریافت می‌شود.</p></div>
+        <div class="view-switch"><a th:classappend="${usersView == 'table'} ? ' selected'" th:href="@{/aa/users(q=${search},status=${status},page=${page},size=${size},view='table')}">نمای جدولی</a><a th:classappend="${usersView == 'cards'} ? ' selected'" th:href="@{/aa/users(q=${search},status=${status},page=${page},size=${size},view='cards')}">نمای کارتی</a></div>
+      </div>
+      <div class="alert error" th:if="${serviceError}"><strong>خطا در دریافت اطلاعات</strong><span th:text="${serviceError}"></span><small th:text="${serviceErrorDetail}"></small></div>
+      <form class="filters" method="get" th:action="@{/aa/users}">
+        <label class="search-field"><span>جست‌وجو</span><input type="search" name="q" th:value="${search}" placeholder="نام کاربری را وارد کنید"></label>
+        <label><span>وضعیت</span><select name="status"><option value="">همه وضعیت‌ها</option><option value="active" th:selected="${status == 'active'}">فعال</option><option value="inactive" th:selected="${status == 'inactive'}">غیرفعال</option></select></label>
+        <input type="hidden" name="view" th:value="${usersView}"><input type="hidden" name="page" value="0">
+        <label><span>تعداد در صفحه</span><select name="size"><option th:selected="${size == 10}" value="10">۱۰</option><option th:selected="${size == 20}" value="20">۲۰</option><option th:selected="${size == 50}" value="50">۵۰</option></select></label>
+        <button class="primary-button" type="submit">اعمال فیلتر</button>
+      </form>
+      <div class="results-meta" th:if="${serviceError == null}"><span th:text="'نمایش ' + ${firstResult} + ' تا ' + ${lastResult} + ' از ' + ${total} + ' کاربر'">نمایش نتایج</span><span class="source-tag">منبع: WSO2 SCIM 2.0</span></div>
+      <div class="empty-state" th:if="${serviceError == null and #lists.isEmpty(users)}"><strong>کاربری پیدا نشد</strong><span>با تغییر عبارت جست‌وجو یا فیلتر وضعیت دوباره تلاش کنید.</span></div>
+      <div class="table-wrap" th:if="${usersView == 'table' and !#lists.isEmpty(users)}">
+        <table><thead><tr><th>کاربر</th><th>ایمیل</th><th>وضعیت</th><th>گروه‌ها</th><th>جزئیات</th></tr></thead>
+          <tbody><tr th:each="user : ${users}"><td><strong th:text="${user.displayName != null ? user.displayName : user.username}">نام کاربر</strong><small class="subline" th:text="${user.username}">username</small></td><td class="ltr" th:text="${user.email != null ? user.email : '—'}">email</td><td><span class="status" th:classappend="${user.active} ? ' is-active' : ' is-inactive'" th:text="${user.active} ? 'فعال' : 'غیرفعال'">فعال</span></td><td th:text="${#strings.listJoin(user.groups, '، ')}">گروه‌ها</td><td><a class="details-link" th:href="@{/aa/users/{id}(id=${user.id})}">مشاهده</a></td></tr></tbody>
+        </table>
+      </div>
+      <div class="user-grid" th:if="${usersView == 'cards' and !#lists.isEmpty(users)}">
+        <article class="user-card" th:each="user : ${users}"><div class="card-head"><span class="avatar large" th:text="${#strings.substring(user.username,0,1)}">U</span><span class="status" th:classappend="${user.active} ? ' is-active' : ' is-inactive'" th:text="${user.active} ? 'فعال' : 'غیرفعال'">فعال</span></div><h3 th:text="${user.displayName != null ? user.displayName : user.username}">نام کاربر</h3><p class="ltr" th:text="${user.email != null ? user.email : '—'}">email</p><small th:text="${user.username}">username</small><a class="details-link" th:href="@{/aa/users/{id}(id=${user.id})}">جزئیات کاربر</a></article>
+      </div>
+      <nav class="pagination" th:if="${total > size}"><a th:if="${page > 0}" th:href="@{/aa/users(q=${search},status=${status},page=${page - 1},size=${size},view=${usersView})}">قبلی</a><span th:each="p : ${#numbers.sequence(0, totalPages - 1)}"><a th:classappend="${p == page} ? ' current'" th:href="@{/aa/users(q=${search},status=${status},page=${p},size=${size},view=${usersView})}" th:text="${p + 1}">1</a></span><a th:if="${page + 1 < totalPages}" th:href="@{/aa/users(q=${search},status=${status},page=${page + 1},size=${size},view=${usersView})}">بعدی</a></nav>
+    </section>
+  </main>
+</div>
+</body>
+</html>
