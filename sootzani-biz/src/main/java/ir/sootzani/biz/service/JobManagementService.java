@@ -19,17 +19,14 @@ import java.util.concurrent.ConcurrentHashMap;
 public class JobManagementService {
 
     private final SettingService settingService;
-    private final PatternDeferredSubmissionJob patternDeferredSubmissionJob;
     private final Optional<OutboxDispatcher> outboxDispatcher;
     private final OutboxMessageRepository outboxMessageRepository;
 
     @Autowired
     public JobManagementService(SettingService settingService,
-                                PatternDeferredSubmissionJob patternDeferredSubmissionJob,
                                 OutboxMessageRepository outboxMessageRepository,
                                 Optional<OutboxDispatcher> outboxDispatcher) {
         this.settingService = settingService;
-        this.patternDeferredSubmissionJob = patternDeferredSubmissionJob;
         this.outboxMessageRepository = outboxMessageRepository;
         this.outboxDispatcher = outboxDispatcher;
     }
@@ -41,11 +38,6 @@ public class JobManagementService {
      */
     public List<Map<String, Object>> getAllJobs() {
         List<Map<String, Object>> jobs = new ArrayList<>();
-
-        // Pattern Deferred Submission Job
-        jobs.add(getJobInfo("patternDeferredSubmission", "ارسال درخواست‌های الگوی معوق",
-                "application.pattern.deferred-dispatch.fixed-delay-ms",
-                "application.pattern.deferred-dispatch.batch-size"));
 
         // Outbox Dispatcher Job
         jobs.add(getJobInfo("outboxDispatcher", "ارسال پیام‌های Outbox",
@@ -70,9 +62,6 @@ public class JobManagementService {
     public void executeJob(String jobName) {
         log.info("Manual execution of job: {}", jobName);
         switch (jobName) {
-            case "patternDeferredSubmission":
-                patternDeferredSubmissionJob.dispatchApproved();
-                break;
             case "outboxDispatcher":
                 outboxDispatcher.ifPresentOrElse(
                     OutboxDispatcher::dispatch,
@@ -162,8 +151,6 @@ public class JobManagementService {
 
     private String getDelayKey(String jobName) {
         switch (jobName) {
-            case "patternDeferredSubmission":
-                return "application.pattern.deferred-dispatch.fixed-delay-ms";
             case "outboxDispatcher":
                 return "application.outbox.dispatcher.fixed-delay-ms";
             default:
@@ -173,8 +160,6 @@ public class JobManagementService {
 
     private String getBatchKey(String jobName) {
         switch (jobName) {
-            case "patternDeferredSubmission":
-                return "application.pattern.deferred-dispatch.batch-size";
             default:
                 return null;
         }
