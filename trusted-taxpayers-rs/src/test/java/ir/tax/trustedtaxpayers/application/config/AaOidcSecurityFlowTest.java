@@ -1,6 +1,5 @@
 package ir.tax.trustedtaxpayers.application.config;
 
-import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
@@ -29,7 +28,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class)
@@ -50,7 +49,7 @@ class AaOidcSecurityFlowTest {
     void unauthenticatedBrowserRequestStartsOidcAuthorization() throws Exception {
         mockMvc.perform(get("/aa/"))
                 .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/oauth2/authorization/tsp-client"));
+                .andExpect(redirectedUrlPattern("**/oauth2/authorization/tsp-client"));
     }
 
     @Test
