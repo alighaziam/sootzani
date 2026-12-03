@@ -31,5 +31,11 @@ jobs:
           java-version: '17'
           cache: maven
 
+      - name: Run A&A security flow test
+        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+
+      - name: Run A&A OIDC security flow test
+        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaOidcSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+
       - name: Verify all Maven modules
         run: mvn --batch-mode --no-transfer-progress clean verify
