@@ -33,6 +33,8 @@ public class AaUsersController {
             @RequestParam(defaultValue = "") String q,
             @RequestParam(defaultValue = "") String status,
             @RequestParam(defaultValue = "table") String view,
+            @RequestParam(defaultValue = "userName") String sortBy,
+            @RequestParam(defaultValue = "ascending") String sortOrder,
             @RegisteredOAuth2AuthorizedClient("tsp-client") OAuth2AuthorizedClient client,
             @AuthenticationPrincipal OidcUser principal,
             Model model) {
@@ -46,10 +48,12 @@ public class AaUsersController {
         model.addAttribute("status", status);
         model.addAttribute("page", safePage);
         model.addAttribute("size", safeSize);
+        model.addAttribute("sortBy", sortBy);
+        model.addAttribute("sortOrder", sortOrder);
         model.addAttribute("principalName", principal == null ? "" : principal.getFullName());
         try {
             ScimUserPage result = scimClient.searchUsers(
-                    client.getAccessToken().getTokenValue(), safePage, safeSize, q, status);
+                    client.getAccessToken().getTokenValue(), safePage, safeSize, q, status, sortBy, sortOrder);
             model.addAttribute("users", result.users());
             model.addAttribute("total", result.totalResults());
             model.addAttribute("totalPages", Math.max(1, (int) Math.ceil((double) result.totalResults() / safeSize)));
