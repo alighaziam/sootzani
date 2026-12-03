@@ -10,14 +10,14 @@ class ScimUserPageTest {
 
     @Test
     void convertsScimOneBasedStartIndexToZeroBasedPage() {
-        ScimUserPage page = new ScimUserPage(List.of(), 41, 20, 83);
+        ScimUserPage page = new ScimUserPage(List.of(), 41, 20, 83L);
 
         assertEquals(2, page.page(20));
     }
 
     @Test
     void firstScimPageMapsToZero() {
-        ScimUserPage page = new ScimUserPage(List.of(), 1, 10, 25);
+        ScimUserPage page = new ScimUserPage(List.of(), 1, 10, 25L);
 
         assertEquals(0, page.page(10));
     }
