@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.error;
+package ir.sootzani.interfaces.rest.error;
 
 import java.time.OffsetDateTime;
 

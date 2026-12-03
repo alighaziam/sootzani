@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.events;
+package ir.sootzani.interfaces.rest.events;
 
 public class EntityCreatedEvent<T> {
     private final Class<T> entityClass;
