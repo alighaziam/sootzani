@@ -3,6 +3,7 @@ package ir.tax.trustedtaxpayers.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
@@ -36,6 +37,11 @@ class AaSecurityFlowTest {
 
     @MockBean
     private JwtService jwtService;
+
+    // ApplicationConfig may be discovered by the application test slice; keep its
+    // external-system dependency isolated from these security-boundary tests.
+    @MockBean
+    private TaxpayerSystemConfigProperties taxpayerSystemConfigProperties;
 
     @Test
     void unauthenticatedBrowserPageWithoutOidcProfileIsUnauthorized() throws Exception {
