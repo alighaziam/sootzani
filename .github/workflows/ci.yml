@@ -70,14 +70,6 @@ jobs:
           APP_DB_USER: ci
           APP_DB_PASSWORD: ci-placeholder
           APP_JWT_SECRET: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
-          TAX_SDK_BASE_URL: https://tax.example.test
-          TAX_SDK_MEMORY_ID: ci-memory
-          TAX_SDK_CLIENT_ID: ci-client
-          TAX_SDK_PRIVATE_KEY_FILE: /tmp/ci-private-key.pem
-          TAXPAYER_SYSTEM_URL: https://taxpayer.example.test
-          TAX_CLIENT_ID: ci-tax-client
-          TAX_ORG_KEY_ID: ci-key
-          TAX_ORG_PUBLIC_KEY: ci-public-key
           CORS_ALLOWED_ORIGINS: http://localhost
           OAUTH2_ISSUER_URI: https://idp.example.test
           OAUTH2_JWK_SET_URI: https://idp.example.test/jwks
