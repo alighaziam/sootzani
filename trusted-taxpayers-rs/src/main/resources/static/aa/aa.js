@@ -67,12 +67,59 @@
     const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
     return match ? decodeURIComponent(match[1]) : null;
   }
+  async function ensureCsrfToken() {
+    let token = csrfToken();
+    if (token) return token;
+    const response = await fetch('/api/aa/csrf', {
+      credentials: 'same-origin',
+      headers: { 'Accept': 'application/json' }
+    });
+    if (response.status === 404) return null;
+    if (!response.ok) throw responseError(response);
+    token = csrfToken();
+    if (!token) throw new Error('توکن امنیتی CSRF از نشست دریافت نشد.');
+    return token;
+  }
   async function apiFetch(url, options = {}) {
     const headers = new Headers(options.headers || {});
     headers.set('Accept', 'application/json');
-    const token = csrfToken();
-    if (token && options.method && !['GET', 'HEAD', 'OPTIONS'].includes(options.method.toUpperCase())) headers.set('X-XSRF-TOKEN', token);
+    const method = (options.method || 'GET').toUpperCase();
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+      const token = await ensureCsrfToken();
+      if (token) headers.set('X-XSRF-TOKEN', token);
+    }
     return fetch(url, { credentials: 'same-origin', ...options, headers });
+  }
+  async function loadSessionInfo() {
+    try {
+      const response = await fetch('/api/aa/session', {
+        credentials: 'same-origin',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!response.ok) return;
+      const info = await response.json();
+      $('logout').hidden = info.oidcEnabled !== true;
+    } catch (_) {
+      $('logout').hidden = true;
+    }
+  }
+  async function logout() {
+    try {
+      const token = await ensureCsrfToken();
+      if (!token) throw new Error('نشست OIDC برای خروج در دسترس نیست.');
+      const form = document.createElement('form');
+      form.method = 'post';
+      form.action = '/logout';
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = '_csrf';
+      input.value = token;
+      form.appendChild(input);
+      document.body.appendChild(form);
+      form.submit();
+    } catch (error) {
+      setFeedback(error.message || 'خروج از سامانه ناموفق بود.', 'error');
+    }
   }
   function responseError(response) {
     if (response.status === 401) return new Error('احراز هویت معتبر نیست یا توکن/نشست منقضی شده است (401).');
@@ -198,6 +245,7 @@
   $('status').addEventListener('change', event => change({ status: event.target.value }));
   $('size').addEventListener('change', event => change({ size: Number(event.target.value) }));
   $('reset').addEventListener('click', () => change({ q: '', status: '', size: 20 }));
+  $('logout').addEventListener('click', logout);
   $('previous').addEventListener('click', () => { if (state.page > 0) change({ page: state.page - 1 }, false); });
   $('next').addEventListener('click', () => { if (!$('next').disabled) change({ page: state.page + 1 }, false); });
   $('back-to-list').addEventListener('click', () => {
@@ -214,6 +262,7 @@
     else showListFromHistory();
   });
   readUrl();
+  loadSessionInfo();
   render();
   if (state.userId) loadDetail(state.userId);
   else loadUsers();
