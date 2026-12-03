@@ -139,7 +139,7 @@ public class Wso2ScimClient {
                 given,
                 family,
                 email,
-                node.path("active").asBoolean(false),
+                node.hasNonNull("active") ? node.path("active").asBoolean() : null,
                 groups
         );
     }
