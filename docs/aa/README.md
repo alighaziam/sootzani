@@ -9,6 +9,7 @@ The first A&A slice is an OIDC-protected Thymeleaf console that reads users from
 | `OAUTH2_ISSUER_URI` | Issuer URI of the installed WSO2 Identity Server |
 | `OAUTH2_CLIENT_ID` | OIDC confidential client ID |
 | `OAUTH2_CLIENT_SECRET` | OIDC client secret (never commit this value) |
+| `OAUTH2_SCOPES` | OIDC scopes requested by the client, including the WSO2 SCIM read scope required by the installed version |
 | `AA_WSO2_SCIM_BASE_URL` | SCIM 2.0 base URL, e.g. `https://identity.example.org/scim2` |
 | `OAUTH2_JWK_SET_URI` | JWK endpoint used by the existing API JWT resource-server configuration |
 
