@@ -98,6 +98,12 @@ class MobileCompatSmokeTest {
                         || path.contains("subscription")
                         || path.contains("/tsp")
                         || path.contains("template")
-                        || path.startsWith("/api/enums"));
+                        || path.startsWith("/api/enums")
+                        || path.startsWith("/api/import")
+                        || path.startsWith("/external")
+                        || path.startsWith("/api/user/dashboard")
+                        || path.startsWith("/api/admin/services")
+                        || path.startsWith("/api/services")
+                        || path.startsWith("/api/service"));
     }
 }

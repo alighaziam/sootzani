@@ -180,25 +180,6 @@
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-csv</artifactId>
         </dependency>
-        <!-- XLSX parsing -->
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-ooxml</artifactId>
-            <version>5.2.5</version>
-        </dependency>
-        <!-- OCR - tess4j (optional, enable with ocr.provider=tesseract) -->
-        <dependency>
-            <groupId>net.sourceforge.tess4j</groupId>
-            <artifactId>tess4j</artifactId>
-            <version>5.11.0</version>
-            <optional>true</optional>
-        </dependency>
-        <!-- OCR - PDFBox for PDF text extraction -->
-        <dependency>
-            <groupId>org.apache.pdfbox</groupId>
-            <artifactId>pdfbox</artifactId>
-            <version>3.0.3</version>
-        </dependency>
         <!-- Bucket4j core + Redis (Redisson) for distributed rate limiting -->
         <dependency>
             <groupId>com.bucket4j</groupId>

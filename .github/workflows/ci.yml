@@ -63,6 +63,24 @@ jobs:
           jar tf "$JAR" | grep -Fq 'BOOT-INF/classes/static/aa/main-'
           jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/error.html'
 
+      - name: Verify taxpayer and invoice code and SDK are absent from the executable JAR
+        shell: bash
+        run: |
+          JAR="$(find sootzani-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
+          test -n "$JAR"
+          if jar tf "$JAR" | grep -Ei 'BOOT-INF/lib/[^/]*(tpis|tax.*sdk|trusted-tax|modian|tess4j|pdfbox|poi-ooxml)[^/]*\.jar|BOOT-INF/classes/.*(Taxpayer|ElectronicInvoice|InvoiceTransmission|TaxpayerSystemClient|TaxSdkProperties|PacketConverter|OcrUploadController|ImportUploadController|ExternalIntegrationController|AdminServiceController|DraftsController|SubscriptionController|TrustedServiceProviderController|ImportSampleController).*\.class'; then
+            echo "Taxpayer/invoice classes or SDK dependencies remain in the executable JAR"
+            exit 1
+          fi
+          if grep -RniE 'TAX_SDK|TAXPAYER_SYSTEM|TaxpayerSystemClient|tp\.tax\.gov\.ir|ir\.gov\.tax\.tpis' sootzani-rs/src/main/resources --exclude-dir=db/migration; then
+            echo "Taxpayer connection settings remain in runtime resources"
+            exit 1
+          fi
+          if grep -RniE 'ir\.gov\.tax\.tpis|tpis-sdk|tax-sdk' --include='pom.xml' .; then
+            echo "Tax SDK Maven dependency remains"
+            exit 1
+          fi
+
       - name: Validate Docker Compose configuration
         env:
           ORACLE_PWD: ci-placeholder
@@ -83,3 +101,14 @@ jobs:
 
       - name: Build backend container with Angular assets
         run: docker build --file Dockerfile.backend --tag sootzani-aa-ci .
+
+      - name: Verify Docker image contains no taxpayer or invoice SDK
+        shell: bash
+        run: |
+          CID="$(docker create sootzani-aa-ci)"
+          trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
+          docker cp "$CID:/app/app.jar" /tmp/sootzani-image.jar
+          if jar tf /tmp/sootzani-image.jar | grep -Ei 'BOOT-INF/lib/[^/]*(tpis|tax.*sdk|trusted-tax|modian|tess4j|pdfbox|poi-ooxml)[^/]*\.jar|BOOT-INF/classes/.*(Taxpayer|ElectronicInvoice|InvoiceTransmission|TaxpayerSystemClient|TaxSdkProperties|PacketConverter|OcrUploadController|ImportUploadController|ExternalIntegrationController|AdminServiceController|DraftsController|SubscriptionController|TrustedServiceProviderController|ImportSampleController).*\.class'; then
+            echo "Taxpayer/invoice classes or SDK dependencies remain in Docker image"
+            exit 1
+          fi
