@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.entity;
+package ir.sootzani.infrastructure.jpa.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
