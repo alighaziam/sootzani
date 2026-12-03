@@ -10,6 +10,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.GrantedAuthority;
@@ -110,6 +111,7 @@ class AaOidcSecurityFlowTest {
     @TestConfiguration
     static class MetricsTestConfiguration {
         @Bean
+        @Primary
         MeterRegistry meterRegistry() {
             return new SimpleMeterRegistry();
         }
