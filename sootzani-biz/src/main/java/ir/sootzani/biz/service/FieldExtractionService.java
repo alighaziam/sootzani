@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
-import ir.tax.trustedtaxpayers.biz.service.ocr.TableStructureDetector;
+import ir.sootzani.biz.service.ocr.TableStructureDetector;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

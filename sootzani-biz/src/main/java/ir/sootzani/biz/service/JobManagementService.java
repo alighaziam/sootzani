@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
-import ir.tax.trustedtaxpayers.application.service.SettingService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.OutboxMessageRepository;
+import ir.sootzani.application.service.SettingService;
+import ir.sootzani.infrastructure.jpa.repository.OutboxMessageRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.support.CronExpression;

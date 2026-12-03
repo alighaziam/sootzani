@@ -1,12 +1,12 @@
-package ir.tax.trustedtaxpayers.application.validation;
+package ir.sootzani.application.validation;
 
-import ir.tax.trustedtaxpayers.application.exception.BusinessException;
-import ir.tax.trustedtaxpayers.application.exception.ErrorCode;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateRuleEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateRuleRepository;
+import ir.sootzani.application.exception.BusinessException;
+import ir.sootzani.application.exception.ErrorCode;
+import ir.sootzani.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateRuleEntity;
+import ir.sootzani.infrastructure.jpa.repository.TemplateRepository;
+import ir.sootzani.infrastructure.jpa.repository.TemplateRuleRepository;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Field;

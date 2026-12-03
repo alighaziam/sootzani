@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.biz.impl;
+package ir.sootzani.biz.impl;
 
-import ir.tax.trustedtaxpayers.biz.GenericBiz;
-import ir.tax.trustedtaxpayers.config.TokenConfig;
+import ir.sootzani.biz.GenericBiz;
+import ir.sootzani.config.TokenConfig;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;

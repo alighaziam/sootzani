@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.biz;
+package ir.sootzani.biz;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
