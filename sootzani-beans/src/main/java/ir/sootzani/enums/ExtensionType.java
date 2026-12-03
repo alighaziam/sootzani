@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.enums;
+package ir.sootzani.enums;
 
 /**
  * نوع فیلد تکمیلی (extensionType)
