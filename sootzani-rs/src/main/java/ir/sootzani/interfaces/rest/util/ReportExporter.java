@@ -89,54 +89,6 @@ public class ReportExporter {
         }
     }
 
-    public byte[] exportTaxpayersToCsv(List<ir.sootzani.interfaces.rest.dto.TaxpayerDto> taxpayers) {
-        try {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            baos.write(0xEF); baos.write(0xBB); baos.write(0xBF);
-            try (OutputStreamWriter osw = new OutputStreamWriter(baos, StandardCharsets.UTF_8);
-                 CSVPrinter printer = new CSVPrinter(osw, CSVFormat.DEFAULT.builder()
-                         .setHeader("ID", "TaxpayerNo", "Name")
-                         .build())) {
-                for (var t : taxpayers) {
-                    printer.printRecord(
-                            t.id() == null ? "" : t.id(),
-                            t.taxId() == null ? "" : t.taxId(),
-                            t.name() == null ? "" : t.name()
-                    );
-                }
-            }
-            return baos.toByteArray();
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to export CSV", e);
-        }
-    }
-
-    public byte[] exportTaxpayersToPdf(List<ir.sootzani.interfaces.rest.dto.TaxpayerDto> taxpayers, String title) {
-        try {
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            PdfWriter writer = new PdfWriter(baos);
-            PdfDocument pdfDoc = new PdfDocument(writer);
-            Document document = new Document(pdfDoc, PageSize.A4.rotate());
-            String docTitle = (title == null || title.isBlank()) ? "Taxpayers Report" : title;
-            document.add(new Paragraph(docTitle + " - " + nowStr()).setBold());
-            float[] columnWidths = { 200f, 200f, 300f };
-            Table table = new Table(columnWidths);
-            table.addHeaderCell(new Cell().add(new Paragraph("ID")));
-            table.addHeaderCell(new Cell().add(new Paragraph("TaxpayerNo")));
-            table.addHeaderCell(new Cell().add(new Paragraph("Name")));
-            for (var t : taxpayers) {
-                table.addCell(new Cell().add(new Paragraph(t.id() == null ? "" : t.id().toString())));
-                table.addCell(new Cell().add(new Paragraph(t.taxId() == null ? "" : t.taxId())));
-                table.addCell(new Cell().add(new Paragraph(t.name() == null ? "" : t.name())));
-            }
-            document.add(table);
-            document.close();
-            return baos.toByteArray();
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to export PDF", e);
-        }
-    }
-
     public byte[] exportSettingsToCsv(List<ir.sootzani.infrastructure.jpa.entity.SettingEntity> settings) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
