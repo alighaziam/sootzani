@@ -27,7 +27,11 @@ public class Wso2ScimClient {
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
         requestFactory.setConnectTimeout(connectTimeout);
         requestFactory.setReadTimeout(readTimeout);
-        this.restClient = RestClient.builder().baseUrl(this.baseUrl).requestFactory(requestFactory).build();
+        RestClient.Builder builder = RestClient.builder().requestFactory(requestFactory);
+        if (!this.baseUrl.isBlank()) {
+            builder.baseUrl(this.baseUrl);
+        }
+        this.restClient = builder.build();
     }
 
     public ScimUserPage searchUsers(String accessToken, int page, int size, String search, String status) {
