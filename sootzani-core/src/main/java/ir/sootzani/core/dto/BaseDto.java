@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.dto;
+package ir.sootzani.core.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AccessLevel;

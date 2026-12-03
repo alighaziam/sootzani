@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.biz.service.ocr.provider;
+package ir.sootzani.biz.service.ocr.provider;
 
-import ir.tax.trustedtaxpayers.beans.dto.tax.OcrUploadResponse;
-import ir.tax.trustedtaxpayers.biz.service.ocr.OcrProvider;
+import ir.sootzani.beans.dto.tax.OcrUploadResponse;
+import ir.sootzani.biz.service.ocr.OcrProvider;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;

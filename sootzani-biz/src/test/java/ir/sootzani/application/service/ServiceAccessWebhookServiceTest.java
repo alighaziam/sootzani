@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerRepository;
+import ir.sootzani.infrastructure.jpa.repository.ServiceRepository;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;

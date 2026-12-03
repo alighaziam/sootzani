@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.core.entity;
+package ir.sootzani.core.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import ir.tax.trustedtaxpayers.core.util.UuidStringConverter;
-import ir.tax.trustedtaxpayers.core.util.RawUuidConverter;
+import ir.sootzani.core.util.UuidStringConverter;
+import ir.sootzani.core.util.RawUuidConverter;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
