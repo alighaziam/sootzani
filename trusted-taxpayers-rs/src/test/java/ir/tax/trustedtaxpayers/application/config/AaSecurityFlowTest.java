@@ -1,0 +1,71 @@
+package ir.tax.trustedtaxpayers.application.config;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.impl.DefaultClaims;
+import ir.tax.trustedtaxpayers.application.security.JwtService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(controllers = AaSecurityFlowTest.SecurityProbeController.class)
+@Import({OAuth2ResourceServerConfig.class, MethodSecurityConfig.class})
+class AaSecurityFlowTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @MockBean
+    private JwtService jwtService;
+
+    @Test
+    void unauthenticatedBrowserPageIsNotPublic() throws Exception {
+        mockMvc.perform(get("/aa/"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void authenticatedUserWithoutAdminAuthorityIsForbidden() throws Exception {
+        when(jwtService.parse("user-token")).thenReturn(claims("USER"));
+
+        mockMvc.perform(get("/api/users/security-probe")
+                        .header("Authorization", "Bearer user-token"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void authenticatedAdminCanAccessProtectedApi() throws Exception {
+        when(jwtService.parse("admin-token")).thenReturn(claims("ADMIN"));
+
+        mockMvc.perform(get("/api/users/security-probe")
+                        .header("Authorization", "Bearer admin-token"))
+                .andExpect(status().isOk());
+    }
+
+    private Claims claims(String role) {
+        DefaultClaims claims = new DefaultClaims();
+        claims.setSubject("aa-security-test");
+        claims.put("roles", List.of(role));
+        return claims;
+    }
+
+    @RestController
+    static class SecurityProbeController {
+        @GetMapping("/api/users/security-probe")
+        @PreAuthorize("hasAuthority('ADMIN')")
+        String protectedResource() {
+            return "ok";
+        }
+    }
+}
