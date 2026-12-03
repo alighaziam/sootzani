@@ -16,7 +16,13 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.authority.mapping.GrantedAuthoritiesMapper;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
+import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -74,6 +80,27 @@ class AaOidcSecurityFlowTest {
     void adminOidcSessionCanAccessProtectedApi() throws Exception {
         mockMvc.perform(get("/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN"))))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void apiAcceptsAnExistingOidcSessionAcrossRequests() throws Exception {
+        Instant issuedAt = Instant.now();
+        OidcIdToken idToken = new OidcIdToken(
+                "mock-session-id-token",
+                issuedAt,
+                issuedAt.plusSeconds(300),
+                Map.of("sub", "aa-session-user"));
+        DefaultOidcUser principal = new DefaultOidcUser(
+                List.of(new SimpleGrantedAuthority("ADMIN")), idToken);
+        OAuth2AuthenticationToken authentication = new OAuth2AuthenticationToken(
+                principal, principal.getAuthorities(), "tsp-client");
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+
+        mockMvc.perform(get("/api/users/security-probe").session(session))
                 .andExpect(status().isOk());
     }
 
