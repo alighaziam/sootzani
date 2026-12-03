@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>جزئیات کاربر | Sootzani</title><link rel="stylesheet" th:href="@{/aa/aa.css}"></head>
+<body><div class="app-shell">
+  <aside class="sidebar"><a class="brand" th:href="@{/aa/users}"><span class="brand-mark">S</span><span>sootzani</span></a><div class="sidebar-caption">مدیریت دسترسی و هویت</div><a class="nav-link active" th:href="@{/aa/users}"><span>◫</span> مدیریت کاربران</a><div class="sidebar-foot">A&amp;A · Access &amp; Administration</div></aside>
+  <main class="main-content"><header class="topbar"><div><span class="eyebrow">A&amp;A / کاربران / جزئیات</span><h1>جزئیات کاربر</h1></div><a class="details-link" th:href="@{/aa/users}">بازگشت به فهرست</a></header>
+    <section class="content">
+      <div class="alert error" th:if="${serviceError}"><strong>دریافت اطلاعات ناموفق بود</strong><span th:text="${serviceError}"></span><small th:text="${serviceErrorDetail}"></small></div>
+      <article class="profile-card" th:if="${user != null}"><div class="profile-top"><span class="avatar xl" th:text="${#strings.substring(user.username,0,1)}">U</span><div><h2 th:text="${user.displayName != null ? user.displayName : user.username}">نام کاربر</h2><p class="ltr" th:text="${user.email != null ? user.email : '—'}">email</p></div><span class="status" th:classappend="${user.active} ? ' is-active' : ' is-inactive'" th:text="${user.active} ? 'فعال' : 'غیرفعال'">فعال</span></div>
+        <div class="detail-grid"><div><small>نام کاربری</small><strong class="ltr" th:text="${user.username}">username</strong></div><div><small>شناسه هویتی WSO2</small><strong class="ltr" th:text="${user.id}">id</strong></div><div><small>نام</small><strong th:text="${user.givenName != null ? user.givenName : '—'}">—</strong></div><div><small>نام خانوادگی</small><strong th:text="${user.familyName != null ? user.familyName : '—'}">—</strong></div></div>
+      </article>
+      <section class="subsection" th:if="${user != null}"><div class="section-title"><div><h2>گروه‌های کاربر</h2><p>عضویت‌های بازگشتی از WSO2 SCIM</p></div></div><div class="group-list" th:if="${!#lists.isEmpty(user.groups)}"><span class="group-chip" th:each="group : ${user.groups}" th:text="${group}">Group</span></div><div class="empty-state compact" th:if="${#lists.isEmpty(user.groups)}">برای این کاربر گروهی برگردانده نشد.</div></section>
+    </section>
+  </main>
+</div></body></html>
