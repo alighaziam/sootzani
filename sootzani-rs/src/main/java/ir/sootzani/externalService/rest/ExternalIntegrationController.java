@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.externalService.rest;
+package ir.sootzani.externalService.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
-import ir.tax.trustedtaxpayers.externalService.integration.TaxpayerSystemClient;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceHeaderRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceSystemRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerRepository;
+import ir.sootzani.externalService.config.TaxpayerSystemConfigProperties;
+import ir.sootzani.externalService.integration.TaxpayerSystemClient;
+import ir.sootzani.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
+import ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceHeaderRepository;
+import ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceSystemRepository;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -168,7 +168,7 @@ public class ExternalIntegrationController {
     public ResponseEntity<java.util.List<Map<String, Object>>> inquiryByShamsiDate(
             @RequestParam("date") String yyyymmdd) {
         // تبدیل واقعی تاریخ شمسی به میلادی
-        var date = ir.tax.trustedtaxpayers.application.util.JalaliDateUtils.parseJalaliYyyyMmDd(yyyymmdd);
+        var date = ir.sootzani.application.util.JalaliDateUtils.parseJalaliYyyyMmDd(yyyymmdd);
         var fromTs = date.atStartOfDay().atOffset(java.time.ZoneOffset.UTC);
         var toTs = date.plusDays(1).atStartOfDay().atOffset(java.time.ZoneOffset.UTC);
         var result = systemRepository.findAll().stream()
@@ -211,11 +211,11 @@ public class ExternalIntegrationController {
         // استخراج یکتا از اقلام ثبت‌شده (نمایش ساده)
         var items = new java.util.LinkedHashMap<String, String>();
         // برای سادگی از کل اقلام استفاده می‌شود؛ در صورت نیاز بهینه‌سازی شود
-        ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceItemRepository itemRepo = null;
+        ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceItemRepository itemRepo = null;
         try {
-            itemRepo = (ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceItemRepository)
+            itemRepo = (ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceItemRepository)
                     org.springframework.web.context.ContextLoader.getCurrentWebApplicationContext()
-                            .getBean(ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ElectronicInvoiceItemRepository.class);
+                            .getBean(ir.sootzani.infrastructure.jpa.repository.ElectronicInvoiceItemRepository.class);
         } catch (Exception e) {
             logger.debug("Could not retrieve ElectronicInvoiceItemRepository from context: {}", e.getMessage());
         }

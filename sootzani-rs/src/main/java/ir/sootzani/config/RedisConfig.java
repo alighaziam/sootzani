@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.config;
+package ir.sootzani.config;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;

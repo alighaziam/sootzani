@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.config;
+package ir.sootzani.config;
 
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
