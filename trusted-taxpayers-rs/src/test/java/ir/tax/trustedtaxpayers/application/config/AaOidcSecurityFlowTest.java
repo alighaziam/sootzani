@@ -3,6 +3,7 @@ package ir.tax.trustedtaxpayers.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import ir.tax.trustedtaxpayers.application.service.UserRoleService;
 import ir.tax.trustedtaxpayers.model.ports.TaxpayerQueryPort;
 import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -61,6 +62,9 @@ class AaOidcSecurityFlowTest {
 
     @MockBean
     private JwtService jwtService;
+
+    @MockBean
+    private UserRoleService userRoleService;
 
     @MockBean
     private TaxpayerQueryPort taxpayerQueryPort;
