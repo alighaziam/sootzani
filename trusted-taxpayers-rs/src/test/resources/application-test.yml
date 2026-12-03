@@ -5,12 +5,6 @@ spring:
         jwt:
           issuer-uri: ""
           jwk-set-uri: http://localhost:0/test-jwks
-      client:
-        registration:
-          tsp-client:
-            client-id: ""
-            client-secret: ""
-            scope: openid
 
   autoconfigure:
     exclude:
