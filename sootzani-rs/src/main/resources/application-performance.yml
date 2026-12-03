@@ -67,9 +67,6 @@ spring:
   cache:
     type: simple  # یا caffeine برای cache قوی‌تر
     cache-names:
-      - taxpayers
-      - templates
-      - buyers
       - users
     # برای استفاده از Caffeine Cache (قوی‌تر از simple cache):
     # cache:
