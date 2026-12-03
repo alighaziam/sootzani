@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.biz.service.imports.impl;
+package ir.sootzani.biz.service.imports.impl;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ir.tax.trustedtaxpayers.beans.dto.tax.NormalizedInvoiceDto;
-import ir.tax.trustedtaxpayers.beans.dto.tax.NormalizedInvoiceItemDto;
-import ir.tax.trustedtaxpayers.biz.service.imports.ImportParserService;
+import ir.sootzani.beans.dto.tax.NormalizedInvoiceDto;
+import ir.sootzani.beans.dto.tax.NormalizedInvoiceItemDto;
+import ir.sootzani.biz.service.imports.ImportParserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

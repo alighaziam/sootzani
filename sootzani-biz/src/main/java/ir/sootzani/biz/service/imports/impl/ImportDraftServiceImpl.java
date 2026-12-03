@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.biz.service.imports.impl;
+package ir.sootzani.biz.service.imports.impl;
 
-import ir.tax.trustedtaxpayers.application.service.InvoiceFormSubmissionService;
-import ir.tax.trustedtaxpayers.beans.dto.tax.NormalizedInvoiceDto;
-import ir.tax.trustedtaxpayers.biz.service.imports.ImportDraftService;
+import ir.sootzani.application.service.InvoiceFormSubmissionService;
+import ir.sootzani.beans.dto.tax.NormalizedInvoiceDto;
+import ir.sootzani.biz.service.imports.ImportDraftService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
