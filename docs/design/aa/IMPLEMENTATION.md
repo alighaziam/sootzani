@@ -46,11 +46,11 @@
 - مسیرهای مرورگر: `/aa/**` و BFFهای `/aa/api/**` با نشست OIDC محافظت می‌شوند؛ مسیرهای API موجود `/api/users/**` و `/api/v1/users/**` با `STATELESS` و Bearer JWT باقی می‌مانند. redirect URI موردنیاز برای ثبت client در WSO2 برابر `{baseUrl}/login/oauth2/code/tsp-client` است. دامنه و پروتکل باید با آدرس واقعی سرویس یکسان باشند.
 
 ## تست و Build
-- فرمان Build تعریف‌شده در CI: `mvn --batch-mode --no-transfer-progress clean verify` روی Java 17.
-- CI قبلی شماره `47016226797` برای CodeQL با موفقیت تمام شد و CI شماره `47016226550` نیز Build و تست‌های Maven را با موفقیت گذراند؛ اجرای دوم قبل از اضافه‌شدن profile و تست‌های OIDC بود.
-- تست‌های Mock اضافه شده‌اند: شروع redirect به authorization برای پنل و BFF، صفحه عمومی خطای OIDC، API بدون Bearer (401)، API با Bearer فاقد نقش ADMIN (403)، API با Bearer ADMIN، ردکردن نشست OIDC در API بدون Bearer (401)، دسترسی نشست OIDC به BFF، CSRF اجباری و CSRF معتبر در BFF و نگاشت claim نقش.
-- در CI جاری شماره `47017310574`، بررسی نحوی JavaScript موفق شده است؛ مرحله Maven در آخرین بررسی هنوز `in_progress` بوده و نتیجه نهایی Build و تست‌ها اعلام نشده است. CI قبلی شماره `47017095863` به علت نبودن `RestTemplateBuilder` در برش تست MVC شکست خورد؛ bean آزمایشی لازم به هر دو تست افزوده شده و اجرای جاری برای تأیید این اصلاح است.
-- هیچ اتصال واقعی به WSO2 انجام نشده است. تست Mock فقط رفتار Spring Security و قرارداد claim فرض‌شده/قابل‌تنظیم را می‌سنجد و تأیید callback واقعی، discovery واقعی، نقش‌های واقعی WSO2 یا logout واقعی محسوب نمی‌شود.
-
+- فرمان CI: `mvn --batch-mode --no-transfer-progress clean verify` روی Java 17؛ بررسی نحوی فرانت با `node --check trusted-taxpayers-rs/src/main/resources/static/aa/aa.js`.
+- آخرین اجرای CI روی commit `942739163499a35238630fe9fb569d535c2b08d0`، run شماره `47021597917`: **BUILD SUCCESS**. مرحلهٔ بررسی نحوی JavaScript و همهٔ ماژول‌های Maven موفق شدند.
+- در ماژول `trusted-taxpayers-rs`، ۵۱ تست اجرا شد؛ ۰ failure و ۰ error. دو مجموعهٔ امنیتی A&A شامل ۱۳ تست OIDC/BFF و ۴ تست JWT بودند و همگی موفق شدند.
+- CodeQL روی همان commit در run شماره `47021598075` موفق شد.
+- تست‌های Mock مسیر redirect پنل و BFF، API بدون Bearer (401)، API با Bearer فاقد ADMIN (403)، API با Bearer ADMIN، ردکردن نشست OIDC در API بدون Bearer (401)، دسترسی نشست OIDC به BFF، CSRF اجباری/معتبر در BFF و نگاشت claim نقش را پوشش می‌دهند.
+- هیچ اتصال واقعی به WSO2 انجام نشده است. تست Mock رفتار Spring Security و قرارداد claim قابل‌تنظیم را می‌سنجد و تأیید callback واقعی، discovery واقعی، نقش‌های واقعی WSO2، بازشدن فهرست با WSO2 یا logout واقعی محسوب نمی‌شود.
 ## خارج از محدوده
 دعوت کاربر، ثبت کسب‌وکار، درخواست دسترسی، کارتابل و API Gateway در این مرحله پیاده‌سازی نشده‌اند.
