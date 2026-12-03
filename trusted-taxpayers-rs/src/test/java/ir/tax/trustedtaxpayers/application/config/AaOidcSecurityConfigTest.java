@@ -24,7 +24,7 @@ class AaOidcSecurityConfigTest {
         );
 
         Set<GrantedAuthority> mapped = AaOidcSecurityConfig.aaAuthoritiesMapper()
-                .mapAuthorities(Set.of(new OidcUserAuthority("OIDC_USER", token)));
+                .mapAuthorities(Set.of(new OidcUserAuthority(token)));
 
         assertTrue(mapped.stream().anyMatch(authority -> "ADMIN".equals(authority.getAuthority())));
         assertTrue(mapped.stream().anyMatch(authority -> "USER".equals(authority.getAuthority())));
@@ -40,7 +40,7 @@ class AaOidcSecurityConfigTest {
         );
 
         Set<GrantedAuthority> mapped = AaOidcSecurityConfig.aaAuthoritiesMapper()
-                .mapAuthorities(Set.of(new OidcUserAuthority("OIDC_USER", token)));
+                .mapAuthorities(Set.of(new OidcUserAuthority(token)));
 
         assertTrue(mapped.stream().noneMatch(authority -> "ADMIN".equals(authority.getAuthority())));
     }
