@@ -1,12 +1,16 @@
 package ir.tax.trustedtaxpayers.application.config;
 
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Bean;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -33,7 +37,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class)
 @ActiveProfiles("aa-oidc-test")
-@Import({AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class})
+@Import({AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaOidcSecurityFlowTest.MetricsTestConfiguration.class})
 class AaOidcSecurityFlowTest {
 
     @Autowired
@@ -101,6 +105,14 @@ class AaOidcSecurityFlowTest {
                 aaAuthoritiesMapper.mapAuthorities(List.of(new OidcUserAuthority(idToken)));
 
         assertThat(mapped).extracting(GrantedAuthority::getAuthority).contains("ADMIN");
+    }
+
+    @TestConfiguration
+    static class MetricsTestConfiguration {
+        @Bean
+        MeterRegistry meterRegistry() {
+            return new SimpleMeterRegistry();
+        }
     }
 
     @RestController
