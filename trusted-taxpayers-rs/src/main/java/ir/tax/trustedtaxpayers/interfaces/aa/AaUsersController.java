@@ -66,7 +66,7 @@ public class AaUsersController {
             model.addAttribute("hasNext", totalKnown ? safePage + 1 < totalPages : result.users().size() == safeSize);
         } catch (IllegalStateException | RestClientException ex) {
             model.addAttribute("serviceError", "ارتباط با سرویس هویت برقرار نشد. تنظیمات WSO2 و دسترسی SCIM را بررسی کنید.");
-            model.addAttribute("serviceErrorDetail", ex.getMessage());
+            model.addAttribute("serviceErrorDetail", ex.getClass().getSimpleName());
             model.addAttribute("users", java.util.List.of());
             model.addAttribute("totalKnown", false);
             model.addAttribute("total", 0);
