@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const API = '/api/users';
+  const API = '/aa/api/users';
   const $ = id => document.getElementById(id);
   const state = { page: 0, size: 20, q: '', status: '', view: 'table', sortBy: 'username', asc: true, total: null, items: [], loading: false, userId: null, requestId: 0 };
   const labels = { ACTIVE: 'فعال', INACTIVE: 'غیرفعال', PENDING: 'در انتظار' };
@@ -70,7 +70,7 @@
   async function ensureCsrfToken() {
     let token = csrfToken();
     if (token) return token;
-    const response = await fetch('/api/aa/csrf', {
+    const response = await fetch('/aa/api/csrf', {
       credentials: 'same-origin',
       headers: { 'Accept': 'application/json' }
     });
@@ -92,7 +92,7 @@
   }
   async function loadSessionInfo() {
     try {
-      const response = await fetch('/api/aa/session', {
+      const response = await fetch('/aa/api/session', {
         credentials: 'same-origin',
         headers: { 'Accept': 'application/json' }
       });
