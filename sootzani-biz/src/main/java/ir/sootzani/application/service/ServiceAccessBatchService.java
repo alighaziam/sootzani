@@ -1,11 +1,11 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceUsageEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceUsageRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerSubscriptionRepository;
+import ir.sootzani.infrastructure.jpa.entity.ServiceEntity;
+import ir.sootzani.infrastructure.jpa.entity.ServiceUsageEntity;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
+import ir.sootzani.infrastructure.jpa.repository.ServiceRepository;
+import ir.sootzani.infrastructure.jpa.repository.ServiceUsageRepository;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerSubscriptionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

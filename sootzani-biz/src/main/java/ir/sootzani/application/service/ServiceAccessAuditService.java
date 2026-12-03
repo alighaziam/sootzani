@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

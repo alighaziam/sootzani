@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.core.exception.ResourceNotFoundException;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.*;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.*;
+import ir.sootzani.core.exception.ResourceNotFoundException;
+import ir.sootzani.infrastructure.jpa.entity.*;
+import ir.sootzani.infrastructure.jpa.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;

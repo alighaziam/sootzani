@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceUsageRepository;
+import ir.sootzani.infrastructure.jpa.repository.ServiceRepository;
+import ir.sootzani.infrastructure.jpa.repository.ServiceUsageRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.actuate.health.Health;
