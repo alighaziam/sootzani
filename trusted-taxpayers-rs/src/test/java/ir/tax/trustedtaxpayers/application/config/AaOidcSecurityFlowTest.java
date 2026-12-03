@@ -51,7 +51,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class,
         excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
 @ActiveProfiles("aa-oidc-test")
-@Import({AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaOidcSecurityFlowTest.MetricsTestConfiguration.class})
+@Import({AaOidcSecurityFlowTest.SecurityProbeController.class, AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaOidcSecurityFlowTest.MetricsTestConfiguration.class})
 class AaOidcSecurityFlowTest {
 
     @Autowired
