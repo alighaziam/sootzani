@@ -95,6 +95,8 @@ spring:
           tsp-client:
             client-id: ${OAUTH2_CLIENT_ID:trusted-taxpayers-client}
             client-secret: ${OAUTH2_CLIENT_SECRET}
+            provider: tsp-provider
+            client-authentication-method: client_secret_basic
             scope: openid,profile,email
             authorization-grant-type: authorization_code
             redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
@@ -111,3 +113,10 @@ spring:
       max-request-size: 350MB
 
 # … بقیه کانفیگ YAML شما (OCR، VAT، gRPC، Resilience4j، Tax SDK و غیره) همینطور حفظ میشه
+
+# A&A identity administration. Set this to the WSO2 SCIM 2.0 base URL, e.g. https://id.example.com/scim2.
+aa:
+  wso2:
+    scim-base-url: ${AA_WSO2_SCIM_BASE_URL:}
+    connect-timeout: ${AA_WSO2_CONNECT_TIMEOUT:3s}
+    read-timeout: ${AA_WSO2_READ_TIMEOUT:8s}
