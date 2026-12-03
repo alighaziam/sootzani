@@ -69,7 +69,7 @@ public class Wso2ScimClient {
         }
         return new ScimUserPage(users, response.path("startIndex").asInt(startIndex),
                 response.path("itemsPerPage").asInt(safeSize),
-                response.path("totalResults").asLong(users.size()));
+                response.hasNonNull("totalResults") ? response.path("totalResults").asLong() : null);
     }
 
     public ScimUser getUser(String accessToken, String id) {
