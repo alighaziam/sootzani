@@ -9,7 +9,7 @@ public record ScimUser(
         String givenName,
         String familyName,
         String email,
-        boolean active,
+        Boolean active,
         List<String> groups
 ) {
     public ScimUser {
