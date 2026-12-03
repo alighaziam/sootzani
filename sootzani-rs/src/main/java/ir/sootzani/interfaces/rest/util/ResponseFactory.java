@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.CreatedIdResponse;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ExistsResponse;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.BaseApiResponse;
+import ir.sootzani.interfaces.rest.dto.CreatedIdResponse;
+import ir.sootzani.interfaces.rest.dto.ExistsResponse;
+import ir.sootzani.interfaces.rest.dto.BaseApiResponse;
 import org.springframework.http.ResponseEntity;
 
 import java.util.UUID;

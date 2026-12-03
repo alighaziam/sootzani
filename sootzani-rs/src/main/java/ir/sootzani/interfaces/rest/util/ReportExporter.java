@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.PdfDocument;
@@ -22,18 +22,18 @@ import java.util.Map;
 @Component
 public class ReportExporter {
 
-    private final ir.tax.trustedtaxpayers.interfaces.rest.util.export.CsvExportStrategy csvExportStrategy;
-    private final ir.tax.trustedtaxpayers.interfaces.rest.util.export.PdfExportStrategy pdfExportStrategy;
+    private final ir.sootzani.interfaces.rest.util.export.CsvExportStrategy csvExportStrategy;
+    private final ir.sootzani.interfaces.rest.util.export.PdfExportStrategy pdfExportStrategy;
 
     public ReportExporter(
-            ir.tax.trustedtaxpayers.interfaces.rest.util.export.CsvExportStrategy csvExportStrategy,
-            ir.tax.trustedtaxpayers.interfaces.rest.util.export.PdfExportStrategy pdfExportStrategy
+            ir.sootzani.interfaces.rest.util.export.CsvExportStrategy csvExportStrategy,
+            ir.sootzani.interfaces.rest.util.export.PdfExportStrategy pdfExportStrategy
     ) {
         this.csvExportStrategy = csvExportStrategy;
         this.pdfExportStrategy = pdfExportStrategy;
     }
 
-    public byte[] exportUsersToCsv(List<ir.tax.trustedtaxpayers.interfaces.rest.dto.UserDto> users) {
+    public byte[] exportUsersToCsv(List<ir.sootzani.interfaces.rest.dto.UserDto> users) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             // Write UTF-8 BOM for better Excel compatibility
@@ -58,7 +58,7 @@ public class ReportExporter {
         }
     }
 
-    public byte[] exportUsersToPdf(List<ir.tax.trustedtaxpayers.interfaces.rest.dto.UserDto> users, String title) {
+    public byte[] exportUsersToPdf(List<ir.sootzani.interfaces.rest.dto.UserDto> users, String title) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             PdfWriter writer = new PdfWriter(baos);
@@ -89,7 +89,7 @@ public class ReportExporter {
         }
     }
 
-    public byte[] exportTaxpayersToCsv(List<ir.tax.trustedtaxpayers.interfaces.rest.dto.TaxpayerDto> taxpayers) {
+    public byte[] exportTaxpayersToCsv(List<ir.sootzani.interfaces.rest.dto.TaxpayerDto> taxpayers) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             baos.write(0xEF); baos.write(0xBB); baos.write(0xBF);
@@ -111,7 +111,7 @@ public class ReportExporter {
         }
     }
 
-    public byte[] exportTaxpayersToPdf(List<ir.tax.trustedtaxpayers.interfaces.rest.dto.TaxpayerDto> taxpayers, String title) {
+    public byte[] exportTaxpayersToPdf(List<ir.sootzani.interfaces.rest.dto.TaxpayerDto> taxpayers, String title) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             PdfWriter writer = new PdfWriter(baos);
@@ -137,7 +137,7 @@ public class ReportExporter {
         }
     }
 
-    public byte[] exportSettingsToCsv(List<ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SettingEntity> settings) {
+    public byte[] exportSettingsToCsv(List<ir.sootzani.infrastructure.jpa.entity.SettingEntity> settings) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             baos.write(0xEF); baos.write(0xBB); baos.write(0xBF);
@@ -160,7 +160,7 @@ public class ReportExporter {
         }
     }
 
-    public byte[] exportSettingsToPdf(List<ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SettingEntity> settings, String title) {
+    public byte[] exportSettingsToPdf(List<ir.sootzani.infrastructure.jpa.entity.SettingEntity> settings, String title) {
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             PdfWriter writer = new PdfWriter(baos);

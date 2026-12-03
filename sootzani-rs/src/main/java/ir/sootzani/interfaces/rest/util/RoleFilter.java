@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.infrastructure.jpa.entity.RoleEntity;
 
 import java.util.List;
 import java.util.Locale;
