@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
 public class BaseApiResponse<T> {
     private boolean success;

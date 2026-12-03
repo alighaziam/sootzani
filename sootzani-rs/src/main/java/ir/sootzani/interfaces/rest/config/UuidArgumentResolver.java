@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.config;
+package ir.sootzani.interfaces.rest.config;
 
 /**
  * Author: Behzad Farajpour
@@ -6,7 +6,7 @@ package ir.tax.trustedtaxpayers.interfaces.rest.config;
  * Email: farajpour-b@hamfekrangroup.ir
  */
 
-import ir.tax.trustedtaxpayers.core.util.UuidStringConverter;
+import ir.sootzani.core.util.UuidStringConverter;
 import org.springframework.core.MethodParameter;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.support.WebDataBinderFactory;

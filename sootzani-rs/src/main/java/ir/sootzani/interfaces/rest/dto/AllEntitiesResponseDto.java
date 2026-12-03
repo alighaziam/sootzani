@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
-import ir.tax.trustedtaxpayers.application.dto.FormSchemaDto;
+import ir.sootzani.application.dto.FormSchemaDto;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
