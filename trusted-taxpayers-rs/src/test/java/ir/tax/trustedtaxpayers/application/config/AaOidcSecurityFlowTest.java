@@ -31,6 +31,8 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -40,6 +42,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
@@ -104,40 +107,50 @@ class AaOidcSecurityFlowTest {
     @Test
     void apiRejectsNonAdminBearerTokenWithForbidden() throws Exception {
         when(jwtService.parse("user-token")).thenReturn(claims("USER"));
-        mockMvc.perform(get("/api/users/security-probe")
+        MvcResult result = mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer user-token"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isForbidden())
+                .andReturn();
+        assertProbeHandler(result, "protectedApiResource");
     }
 
     @Test
     void apiAcceptsAdminBearerTokenWithoutUsingBrowserSession() throws Exception {
         when(jwtService.parse("admin-token")).thenReturn(claims("ADMIN"));
-        mockMvc.perform(get("/api/users/security-probe")
+        MvcResult result = mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer admin-token"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("api-ok"));
+                .andExpect(content().string("api-ok"))
+                .andReturn();
+        assertProbeHandler(result, "protectedApiResource");
     }
 
     @Test
     void authenticatedNonAdminOidcSessionIsForbiddenOnBff() throws Exception {
-        mockMvc.perform(get("/aa/api/users/security-probe")
+        MvcResult result = mockMvc.perform(get("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("USER"))))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isForbidden())
+                .andReturn();
+        assertProbeHandler(result, "protectedBffResource");
     }
 
     @Test
     void adminOidcSessionCanAccessBff() throws Exception {
-        mockMvc.perform(get("/aa/api/users/security-probe")
+        MvcResult result = mockMvc.perform(get("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN"))))
                 .andExpect(status().isOk())
-                .andExpect(content().string("bff-ok"));
+                .andExpect(content().string("bff-ok"))
+                .andReturn();
+        assertProbeHandler(result, "protectedBffResource");
     }
 
     @Test
     void existingOidcSessionIsReusedByBffAcrossRequests() throws Exception {
-        mockMvc.perform(get("/aa/api/users/security-probe").session(oidcAdminSession()))
+        MvcResult result = mockMvc.perform(get("/aa/api/users/security-probe").session(oidcAdminSession()))
                 .andExpect(status().isOk())
-                .andExpect(content().string("bff-ok"));
+                .andExpect(content().string("bff-ok"))
+                .andReturn();
+        assertProbeHandler(result, "protectedBffResource");
     }
 
     @Test
@@ -149,12 +162,23 @@ class AaOidcSecurityFlowTest {
 
     @Test
     void bffPostAcceptsValidCsrfCookieAndHeader() throws Exception {
-        mockMvc.perform(post("/aa/api/users/security-probe")
+        MvcResult result = mockMvc.perform(post("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN")))
                         .cookie(new Cookie("XSRF-TOKEN", "test-csrf-token"))
                         .header("X-XSRF-TOKEN", "test-csrf-token"))
                 .andExpect(status().isOk())
-                .andExpect(content().string("bff-ok"));
+                .andExpect(content().string("bff-ok"))
+                .andReturn();
+        assertProbeHandler(result, "protectedBffWrite");
+    }
+
+    @Test
+    void bffPostRejectsInvalidCsrfTokenForAdminSession() throws Exception {
+        mockMvc.perform(post("/aa/api/users/security-probe")
+                        .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN")))
+                        .cookie(new Cookie("XSRF-TOKEN", "expected-csrf-token"))
+                        .header("X-XSRF-TOKEN", "different-csrf-token"))
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -170,6 +194,13 @@ class AaOidcSecurityFlowTest {
                 aaAuthoritiesMapper.mapAuthorities(List.of(new OidcUserAuthority(idToken)));
 
         assertThat(mapped).extracting(GrantedAuthority::getAuthority).contains("ADMIN");
+    }
+
+    private void assertProbeHandler(MvcResult result, String expectedMethod) {
+        assertThat(result.getHandler()).isInstanceOf(HandlerMethod.class);
+        HandlerMethod handler = (HandlerMethod) result.getHandler();
+        assertThat(handler.getBeanType()).isEqualTo(SecurityProbeController.class);
+        assertThat(handler.getMethod().getName()).isEqualTo(expectedMethod);
     }
 
     private MockHttpSession oidcAdminSession() {
