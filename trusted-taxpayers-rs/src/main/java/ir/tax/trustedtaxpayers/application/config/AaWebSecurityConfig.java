@@ -110,13 +110,21 @@ public class AaWebSecurityConfig {
         if (rawRole == null) {
             return;
         }
+        if (rawRole instanceof Collection<?> roles) {
+            roles.forEach(role -> addRoleValue(authorities, role));
+            return;
+        }
         if (rawRole instanceof String roleText) {
             for (String role : roleText.split("[,\\s]+")) {
-                addRoleValue(authorities, role);
+                addAdminRole(authorities, role);
             }
             return;
         }
-        String role = String.valueOf(rawRole).trim();
+        addAdminRole(authorities, String.valueOf(rawRole));
+    }
+
+    private static void addAdminRole(Set<GrantedAuthority> authorities, String rawRole) {
+        String role = rawRole == null ? "" : rawRole.trim();
         if ("ADMIN".equalsIgnoreCase(role) || "ROLE_ADMIN".equalsIgnoreCase(role)) {
             authorities.add(new SimpleGrantedAuthority("ADMIN"));
         }
