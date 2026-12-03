@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.application.exception;
+package ir.sootzani.application.exception;
 
-import ir.tax.trustedtaxpayers.application.rate.RateLimitExceededException;
-import ir.tax.trustedtaxpayers.application.resilience.CircuitOpenException;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse;
+import ir.sootzani.application.rate.RateLimitExceededException;
+import ir.sootzani.application.resilience.CircuitOpenException;
+import ir.sootzani.interfaces.rest.dto.ErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.Logger;

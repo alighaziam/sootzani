@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;

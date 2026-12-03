@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;

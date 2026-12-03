@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;

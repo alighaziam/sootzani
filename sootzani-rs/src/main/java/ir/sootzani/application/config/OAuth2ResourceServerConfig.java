@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
-import ir.tax.trustedtaxpayers.application.security.JwtAuthFilter;
-import ir.tax.trustedtaxpayers.application.security.JwtService;
+import ir.sootzani.application.security.JwtAuthFilter;
+import ir.sootzani.application.security.JwtService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;

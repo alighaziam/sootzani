@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.health;
+package ir.sootzani.application.health;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
