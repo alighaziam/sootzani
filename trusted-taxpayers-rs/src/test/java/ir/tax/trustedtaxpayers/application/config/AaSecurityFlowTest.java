@@ -29,7 +29,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(controllers = AaSecurityFlowTest.SecurityProbeController.class,
         excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
-@Import({OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaSecurityFlowTest.MetricsTestConfiguration.class})
+@Import({AaSecurityFlowTest.SecurityProbeController.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaSecurityFlowTest.MetricsTestConfiguration.class})
 class AaSecurityFlowTest {
 
     @Autowired
