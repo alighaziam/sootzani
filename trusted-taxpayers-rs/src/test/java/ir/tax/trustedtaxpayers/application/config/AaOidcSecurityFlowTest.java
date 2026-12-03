@@ -3,6 +3,7 @@ package ir.tax.trustedtaxpayers.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.servlet.http.Cookie;
@@ -61,6 +62,10 @@ class AaOidcSecurityFlowTest {
 
     @MockBean
     private JwtService jwtService;
+
+    // Isolate the OIDC/security slice from the application's external taxpayer service.
+    @MockBean
+    private TaxpayerSystemConfigProperties taxpayerSystemConfigProperties;
 
     @Test
     void unauthenticatedBrowserPageStartsOidcAuthorization() throws Exception {
