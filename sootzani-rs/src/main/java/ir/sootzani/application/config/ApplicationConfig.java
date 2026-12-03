@@ -8,12 +8,9 @@ package ir.sootzani.application.config;
 
 import ir.sootzani.application.usecase.AssignRoleUseCase;
 import ir.sootzani.application.usecase.CreateUserUseCase;
-import ir.sootzani.application.usecase.SearchTaxpayersUseCase;
 import ir.sootzani.application.usecase.SearchUsersUseCase;
 import ir.sootzani.core.util.UuidStringConverter;
-import ir.sootzani.externalService.config.TaxpayerSystemConfigProperties;
 import ir.sootzani.interfaces.rest.config.UuidArgumentResolver;
-import ir.sootzani.model.ports.TaxpayerQueryPort;
 import ir.sootzani.model.ports.UserQueryPort;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.boot.web.client.RestTemplateBuilder;
@@ -32,7 +29,6 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
@@ -60,11 +56,6 @@ public class ApplicationConfig implements AsyncConfigurer, WebMvcConfigurer {
     }
     
     @Bean
-    public SearchTaxpayersUseCase searchTaxpayersUseCase(TaxpayerQueryPort taxpayerQueryPort) {
-        return new SearchTaxpayersUseCase(taxpayerQueryPort);
-    }
-
-    @Bean
     public SearchUsersUseCase searchUsersUseCase(UserQueryPort userQueryPort) {
         return new SearchUsersUseCase(userQueryPort);
     }
@@ -91,11 +82,8 @@ public class ApplicationConfig implements AsyncConfigurer, WebMvcConfigurer {
     
     @Bean
     @Primary
-    public RestTemplate restTemplate(RestTemplateBuilder builder, TaxpayerSystemConfigProperties config) {
-        return builder
-            .setConnectTimeout(Duration.ofMillis(config.getTimeout().getConnect()))
-            .setReadTimeout(Duration.ofMillis(config.getTimeout().getRead()))
-            .build();
+    public RestTemplate restTemplate(RestTemplateBuilder builder) {
+        return builder.build();
     }
     
     /**
@@ -107,7 +95,7 @@ public class ApplicationConfig implements AsyncConfigurer, WebMvcConfigurer {
         executor.setCorePoolSize(5);
         executor.setMaxPoolSize(20);
         executor.setQueueCapacity(100);
-        executor.setThreadNamePrefix("invoice-async-");
+        executor.setThreadNamePrefix("sootzani-async-");
         executor.setWaitForTasksToCompleteOnShutdown(true);
         executor.setAwaitTerminationSeconds(60);
         executor.initialize();

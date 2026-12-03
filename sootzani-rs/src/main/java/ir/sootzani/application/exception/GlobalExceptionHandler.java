@@ -387,39 +387,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
     }
 
-    @ExceptionHandler(ServiceAccessException.class)
-    public ResponseEntity<ErrorResponse> handleServiceAccess(ServiceAccessException ex, HttpServletRequest req) {
-        logger.warn("ServiceAccessException: serviceCode={}, reason={}, message={}", 
-                ex.getServiceCode(), ex.getReason(), ex.getMessage());
-
-        String localized = messageSource.getMessage("error.SERVICE_ACCESS_DENIED", null, 
-                ex.getMessage(), Locale.getDefault());
-
-        Map<String, String> details = new HashMap<>();
-        if (ex.getServiceCode() != null) {
-            details.put("serviceCode", ex.getServiceCode());
-        }
-        if (ex.getReason() != null) {
-            details.put("reason", ex.getReason());
-        }
-
-        HttpStatus status = "LIMIT_EXCEEDED".equals(ex.getReason()) 
-                ? HttpStatus.TOO_MANY_REQUESTS 
-                : HttpStatus.FORBIDDEN;
-
-        ErrorResponse response = ErrorResponse.builder()
-                .timestamp(java.time.LocalDateTime.now())
-                .status(status.value())
-                .error("SERVICE_ACCESS_DENIED")
-                .message(localized)
-                .code("SERVICE_ACCESS_DENIED")
-                .path(req.getRequestURI())
-                .details(details.isEmpty() ? null : details)
-                .build();
-
-        return ResponseEntity.status(status).body(response);
-    }
-
     private Map<String, String> extractSafeSqlDetails(Throwable cause) {
         if (cause == null) {
             return null;
