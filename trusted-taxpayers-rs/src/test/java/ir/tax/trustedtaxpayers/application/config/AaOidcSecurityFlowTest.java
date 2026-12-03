@@ -3,10 +3,6 @@ package ir.tax.trustedtaxpayers.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
-import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
-import ir.tax.trustedtaxpayers.model.ports.TaxpayerQueryPort;
-import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.servlet.http.Cookie;
@@ -15,10 +11,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.FilterType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.GrantedAuthority;
@@ -50,7 +47,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class)
+@WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class,
+        excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
 @ActiveProfiles("aa-oidc-test")
 @Import({AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaOidcSecurityFlowTest.MetricsTestConfiguration.class})
 class AaOidcSecurityFlowTest {
@@ -63,18 +61,6 @@ class AaOidcSecurityFlowTest {
 
     @MockBean
     private JwtService jwtService;
-
-    @MockBean
-    private TaxpayerSystemConfigProperties taxpayerSystemConfigProperties;
-
-    @MockBean
-    private UserRoleService userRoleService;
-
-    @MockBean
-    private TaxpayerQueryPort taxpayerQueryPort;
-
-    @MockBean
-    private UserQueryPort userQueryPort;
 
     @Test
     void unauthenticatedBrowserPageStartsOidcAuthorization() throws Exception {
