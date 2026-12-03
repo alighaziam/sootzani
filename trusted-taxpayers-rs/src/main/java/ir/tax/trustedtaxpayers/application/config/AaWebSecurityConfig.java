@@ -45,8 +45,12 @@ public class AaWebSecurityConfig {
         logoutHandler.setPostLogoutRedirectUri("{baseUrl}/aa/?loggedOut");
 
         http.securityMatcher("/aa/**", "/oauth2/**", "/login/oauth2/**", "/logout")
-                .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
-                .oauth2Login(oauth2 -> oauth2.userInfoEndpoint(
+                .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers("/aa/error.html").permitAll()
+                        .anyRequest().authenticated())
+                .oauth2Login(oauth2 -> oauth2
+                        .failureUrl("/aa/error.html")
+                        .userInfoEndpoint(
                         userInfo -> userInfo.userAuthoritiesMapper(aaAuthoritiesMapper)))
                 .logout(logout -> logout.logoutSuccessHandler(logoutHandler))
                 .sessionManagement(session ->
