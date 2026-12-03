@@ -48,13 +48,20 @@ public class AaOidcSecurityConfig {
             for (GrantedAuthority authority : authorities) {
                 if (authority instanceof OidcUserAuthority oidcAuthority) {
                     Map<String, Object> claims = oidcAuthority.getIdToken().getClaims();
-                    addAuthorities(mapped, claims.get("groups"));
-                    addAuthorities(mapped, claims.get("roles"));
-                    addAuthorities(mapped, claims.get("http://wso2.org/claims/role"));
+                    addRoleClaims(mapped, claims);
+                    if (oidcAuthority.getUserInfo() != null) {
+                        addRoleClaims(mapped, oidcAuthority.getUserInfo().getClaims());
+                    }
                 }
             }
             return mapped;
         };
+    }
+
+    private static void addRoleClaims(Set<GrantedAuthority> target, Map<String, Object> claims) {
+        addAuthorities(target, claims.get("groups"));
+        addAuthorities(target, claims.get("roles"));
+        addAuthorities(target, claims.get("http://wso2.org/claims/role"));
     }
 
     private static void addAuthorities(Set<GrantedAuthority> target, Object claim) {
