@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.util;
+package ir.sootzani.infrastructure.jpa.util;
 
 import java.util.Base64;
 import java.util.UUID;

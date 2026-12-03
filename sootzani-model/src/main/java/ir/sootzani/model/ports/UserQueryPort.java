@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.model.ports;
+package ir.sootzani.model.ports;
 
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.application.SearchResult;
-import ir.tax.trustedtaxpayers.beans.model.UserSummary;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.application.SearchResult;
+import ir.sootzani.beans.model.UserSummary;
 
 import java.util.List;
 

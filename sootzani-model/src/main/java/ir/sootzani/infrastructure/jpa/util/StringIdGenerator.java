@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.util;
+package ir.sootzani.infrastructure.jpa.util;
 
 import java.security.SecureRandom;
 import java.util.Base64;

@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.spec;
+package ir.sootzani.infrastructure.jpa.spec;
 
 public class SearchFilter {
     private String key;
