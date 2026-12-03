@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

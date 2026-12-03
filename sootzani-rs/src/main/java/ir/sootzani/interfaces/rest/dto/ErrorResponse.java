@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
