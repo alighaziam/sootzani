@@ -3,13 +3,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
-    <artifactId>trusted-taxpayers-biz</artifactId>
+    <artifactId>sootzani-biz</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <parent>
-        <groupId>ir.tax</groupId>
-        <artifactId>trusted-taxpayers-parent</artifactId>
+        <groupId>ir.sootzani</groupId>
+        <artifactId>sootzani-parent</artifactId>
         <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../trusted-taxpayers-parent/pom.xml</relativePath>
+        <relativePath>../sootzani-parent/pom.xml</relativePath>
     </parent>
     <build>
         <defaultGoal>install</defaultGoal>
@@ -56,18 +56,18 @@
     </build>
     <dependencies>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-core</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-beans</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-beans</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-model</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-model</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>\n        <!-- Jackson for JSON -->
         <dependency>

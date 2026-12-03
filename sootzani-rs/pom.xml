@@ -3,35 +3,35 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
          xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>ir.tax</groupId>
-    <artifactId>trusted-taxpayers-rs</artifactId>
+    <groupId>ir.sootzani</groupId>
+    <artifactId>sootzani-rs</artifactId>
     <version>1.0</version>
     <packaging>${packaging.type}</packaging>
     <parent>
-        <groupId>ir.tax</groupId>
-        <artifactId>trusted-taxpayers-parent</artifactId>
+        <groupId>ir.sootzani</groupId>
+        <artifactId>sootzani-parent</artifactId>
         <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../trusted-taxpayers-parent/pom.xml</relativePath>
+        <relativePath>../sootzani-parent/pom.xml</relativePath>
     </parent>
     <dependencies>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-core</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-core</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-beans</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-beans</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-biz</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-biz</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-model</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-model</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
@@ -290,7 +290,7 @@
                     <parameters>true</parameters>
                     <excludes>
                         <!-- Exclude embedded external SDK sources from compilation (defensive patterns) -->
-                        <exclude>ir/tax/trustedtaxpayers/external/**</exclude>
+                        <exclude>ir/tax/sootzani/external/**</exclude>
                         <exclude>**/external/**</exclude>
                         <exclude>**/external/**/*.java</exclude>
                     </excludes>
@@ -443,7 +443,7 @@
                         <version>3.4.0</version>
                         <configuration>
                             <packagingIncludes>
-                                WEB-INF/*.properties,WEB-INF/*.xml,WEB-INF/classes/**,WEB-INF/lib/trusted-taxpayers*.jar,
+                                WEB-INF/*.properties,WEB-INF/*.xml,WEB-INF/classes/**,WEB-INF/lib/sootzani*.jar,
                                 WEB-INF/lib/redisson*.jar,WEB-INF/lib/grpc*.jar,
                                 WEB-INF/lib/resilience4j*.jar,WEB-INF/lib/jjwt*.jar
                             </packagingIncludes>

@@ -2,16 +2,16 @@
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>ir.tax</groupId>
+    <groupId>ir.sootzani</groupId>
     <artifactId>sootzani</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
-        <module>trusted-taxpayers-parent</module>
-        <module>trusted-taxpayers-core</module>
-        <module>trusted-taxpayers-beans</module>
-        <module>trusted-taxpayers-model</module>
-        <module>trusted-taxpayers-biz</module>
-        <module>trusted-taxpayers-rs</module>
+        <module>sootzani-parent</module>
+        <module>sootzani-core</module>
+        <module>sootzani-beans</module>
+        <module>sootzani-model</module>
+        <module>sootzani-biz</module>
+        <module>sootzani-rs</module>
     </modules>
 </project>

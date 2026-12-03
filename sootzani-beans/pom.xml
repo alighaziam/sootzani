@@ -3,14 +3,14 @@
          xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>ir.tax</groupId>
-    <artifactId>trusted-taxpayers-beans</artifactId>
+    <groupId>ir.sootzani</groupId>
+    <artifactId>sootzani-beans</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <parent>
-        <groupId>ir.tax</groupId>
-        <artifactId>trusted-taxpayers-parent</artifactId>
+        <groupId>ir.sootzani</groupId>
+        <artifactId>sootzani-parent</artifactId>
         <version>0.0.1-SNAPSHOT</version>
-        <relativePath>../trusted-taxpayers-parent/pom.xml</relativePath>
+        <relativePath>../sootzani-parent/pom.xml</relativePath>
     </parent>
     <distributionManagement>
         <repository>
@@ -51,21 +51,21 @@
     <dependencies>
         <!-- Tax Collect Data SDK Dependencies -->
         <dependency>
-            <groupId>ir.tax.sdk</groupId>
+            <groupId>ir.sootzani.sdk</groupId>
             <artifactId>content</artifactId>
             <version>${tax.sdk.version}</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/../java/content-${tax.sdk.version}.jar</systemPath>
         </dependency>
         <dependency>
-            <groupId>ir.tax.sdk</groupId>
+            <groupId>ir.sootzani.sdk</groupId>
             <artifactId>transfer</artifactId>
             <version>${tax.sdk.version}</version>
             <scope>system</scope>
             <systemPath>${project.basedir}/../java/transfer-${tax.sdk.version}.jar</systemPath>
         </dependency>
         <dependency>
-            <groupId>ir.tax.sdk</groupId>
+            <groupId>ir.sootzani.sdk</groupId>
             <artifactId>utils</artifactId>
             <version>${tax.sdk.version}</version>
             <scope>system</scope>
@@ -91,8 +91,8 @@
         
         <!-- Core module for BaseDto -->
         <dependency>
-            <groupId>ir.tax</groupId>
-            <artifactId>trusted-taxpayers-core</artifactId>
+            <groupId>ir.sootzani</groupId>
+            <artifactId>sootzani-core</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
