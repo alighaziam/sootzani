@@ -1,6 +1,10 @@
 package ir.tax.trustedtaxpayers.application.config;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import ir.tax.trustedtaxpayers.model.ports.TaxpayerQueryPort;
+import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.servlet.http.Cookie;
@@ -13,18 +17,18 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.authority.mapping.GrantedAuthoritiesMapper;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.oidc.OidcIdToken;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
-import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.oauth2.core.oidc.user.OidcUserAuthority;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -37,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -57,9 +62,22 @@ class AaOidcSecurityFlowTest {
     @MockBean
     private JwtService jwtService;
 
+    @MockBean
+    private TaxpayerQueryPort taxpayerQueryPort;
+
+    @MockBean
+    private UserQueryPort userQueryPort;
+
     @Test
-    void unauthenticatedBrowserRequestStartsOidcAuthorization() throws Exception {
+    void unauthenticatedBrowserPageStartsOidcAuthorization() throws Exception {
         mockMvc.perform(get("/aa/"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrlPattern("**/oauth2/authorization/tsp-client"));
+    }
+
+    @Test
+    void unauthenticatedBffRequestStartsOidcAuthorization() throws Exception {
+        mockMvc.perform(get("/aa/api/users/security-probe"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/oauth2/authorization/tsp-client"));
     }
@@ -71,56 +89,64 @@ class AaOidcSecurityFlowTest {
     }
 
     @Test
-    void apiRequestWithoutSessionOrBearerTokenIsUnauthorized() throws Exception {
+    void apiWithoutBearerTokenIsUnauthorized() throws Exception {
         mockMvc.perform(get("/api/users/security-probe"))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
-    void authenticatedNonAdminSessionIsForbidden() throws Exception {
+    void apiDoesNotAcceptAnOidcBrowserSessionWithoutBearerToken() throws Exception {
+        MockHttpSession session = oidcAdminSession();
+        mockMvc.perform(get("/api/users/security-probe").session(session))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void apiRejectsNonAdminBearerTokenWithForbidden() throws Exception {
+        when(jwtService.parse("user-token")).thenReturn(claims("USER"));
         mockMvc.perform(get("/api/users/security-probe")
+                        .header("Authorization", "Bearer user-token"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void apiAcceptsAdminBearerTokenWithoutUsingBrowserSession() throws Exception {
+        when(jwtService.parse("admin-token")).thenReturn(claims("ADMIN"));
+        mockMvc.perform(get("/api/users/security-probe")
+                        .header("Authorization", "Bearer admin-token"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void authenticatedNonAdminOidcSessionIsForbiddenOnBff() throws Exception {
+        mockMvc.perform(get("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("USER"))))
                 .andExpect(status().isForbidden());
     }
 
     @Test
-    void adminOidcSessionCanAccessProtectedApi() throws Exception {
-        mockMvc.perform(get("/api/users/security-probe")
+    void adminOidcSessionCanAccessBff() throws Exception {
+        mockMvc.perform(get("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN"))))
                 .andExpect(status().isOk());
     }
 
     @Test
-    void apiAcceptsAnExistingOidcSessionAcrossRequests() throws Exception {
-        Instant issuedAt = Instant.now();
-        OidcIdToken idToken = new OidcIdToken(
-                "mock-session-id-token",
-                issuedAt,
-                issuedAt.plusSeconds(300),
-                Map.of("sub", "aa-session-user"));
-        DefaultOidcUser principal = new DefaultOidcUser(
-                List.of(new SimpleGrantedAuthority("ADMIN")), idToken);
-        OAuth2AuthenticationToken authentication = new OAuth2AuthenticationToken(
-                principal, principal.getAuthorities(), "tsp-client");
-        SecurityContext context = SecurityContextHolder.createEmptyContext();
-        context.setAuthentication(authentication);
-        MockHttpSession session = new MockHttpSession();
-        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
-
-        mockMvc.perform(get("/api/users/security-probe").session(session))
+    void existingOidcSessionIsReusedByBffAcrossRequests() throws Exception {
+        mockMvc.perform(get("/aa/api/users/security-probe").session(oidcAdminSession()))
                 .andExpect(status().isOk());
     }
 
     @Test
-    void sessionBasedPostRequiresCsrfToken() throws Exception {
-        mockMvc.perform(post("/api/users/security-probe")
+    void bffPostRequiresCsrfTokenForOidcSession() throws Exception {
+        mockMvc.perform(post("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN"))))
                 .andExpect(status().isForbidden());
     }
 
     @Test
-    void sessionBasedPostAcceptsCookieCsrfToken() throws Exception {
-        mockMvc.perform(post("/api/users/security-probe")
+    void bffPostAcceptsValidCsrfCookieAndHeader() throws Exception {
+        mockMvc.perform(post("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN")))
                         .cookie(new Cookie("XSRF-TOKEN", "test-csrf-token"))
                         .header("X-XSRF-TOKEN", "test-csrf-token"))
@@ -142,6 +168,31 @@ class AaOidcSecurityFlowTest {
         assertThat(mapped).extracting(GrantedAuthority::getAuthority).contains("ADMIN");
     }
 
+    private MockHttpSession oidcAdminSession() {
+        Instant issuedAt = Instant.now();
+        OidcIdToken idToken = new OidcIdToken(
+                "mock-session-id-token",
+                issuedAt,
+                issuedAt.plusSeconds(300),
+                Map.of("sub", "aa-session-user"));
+        DefaultOidcUser principal = new DefaultOidcUser(
+                List.of(new SimpleGrantedAuthority("ADMIN")), idToken);
+        OAuth2AuthenticationToken authentication = new OAuth2AuthenticationToken(
+                principal, principal.getAuthorities(), "tsp-client");
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        MockHttpSession session = new MockHttpSession();
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+        return session;
+    }
+
+    private Claims claims(String role) {
+        DefaultClaims claims = new DefaultClaims();
+        claims.setSubject("aa-security-test");
+        claims.put("roles", List.of(role));
+        return claims;
+    }
+
     @TestConfiguration
     static class MetricsTestConfiguration {
         @Bean
@@ -161,14 +212,20 @@ class AaOidcSecurityFlowTest {
     static class SecurityProbeController {
         @GetMapping("/api/users/security-probe")
         @PreAuthorize("hasAuthority('ADMIN')")
-        String protectedResource() {
-            return "ok";
+        String protectedApiResource() {
+            return "api-ok";
         }
 
-        @PostMapping("/api/users/security-probe")
+        @GetMapping("/aa/api/users/security-probe")
         @PreAuthorize("hasAuthority('ADMIN')")
-        String protectedWrite() {
-            return "ok";
+        String protectedBffResource() {
+            return "bff-ok";
+        }
+
+        @PostMapping("/aa/api/users/security-probe")
+        @PreAuthorize("hasAuthority('ADMIN')")
+        String protectedBffWrite() {
+            return "bff-ok";
         }
     }
 }
