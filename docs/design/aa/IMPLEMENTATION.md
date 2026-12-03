@@ -1,36 +1,34 @@
-# A&A implementation notes
+# A&A — مدیریت کاربران
 
-## Repository observations
-- The repository is an existing multi-module Maven Java application, not an empty project.
-- The backend module is `trusted-taxpayers-rs`; it already includes Spring Boot Web, Spring Security, OAuth2 resource-server/client, Thymeleaf, validation, Flyway and Oracle database dependencies.
-- The existing `UserController` exposes:
-  - `POST /api/users/search?page=&size=&sortBy=&asc=` with a JSON array of filter criteria.
-  - `GET /api/users/{id}` for user details.
-  - The user DTO currently contains `id`, `username`, `email`, `status` and `active`.
-- The existing user search controller is protected by `hasAuthority('ADMIN')`. This implementation reuses that server-side authorization boundary and does not weaken it.
-- The repository root has no `README.md` at the inspected revision. The root Maven POM aggregates the existing modules. The application configuration points to Oracle and existing OAuth2 issuer/JWK settings; it is not a clean PostgreSQL/Spring Boot starter.
-- No A&A screenshots were present in the inspected repository paths. The supplied Figma URL is the only visual reference in the task; the implementation uses a conservative administrative RTL layout rather than claiming pixel-perfect fidelity.
+## وضعیت شاخه و پایه پروژه
+- این شاخه روی snapshot واقعی `main` بازسازی شده است؛ در commit قبلی فقط فایل‌های UI وجود داشت و فایل‌های اصلی پروژه در snapshot شاخه نبودند.
+- پایه فعلی پروژه multi-module Maven و Java 17 / Spring Boot 3.4.5 است.
+- API جست‌وجوی کاربران: `POST /api/users/search?page=&size=&sortBy=&asc=` با بدنه آرایه‌ای از معیارهای فیلتر و پاسخ `SearchResult(items,total,page,size)`.
+- DTO موجود فقط شامل `id`, `username`, `email`, `status`, `active` است. نام و نام خانوادگی، نقش، آخرین ورود، تلفن و آواتار واقعی در این DTO وجود ندارند؛ UI آن‌ها را جعل نمی‌کند.
+- جزئیات کاربر از `GET /api/users/{id}` دریافت می‌شود.
+- API فعالیت کاربر `GET /api/users/{id}/activity` وجود دارد، اما پاسخ آن فهرست بدون پارامتر صفحه‌بندی است. تا زمانی که قرارداد صفحه‌بندی سمت سرور برای آن افزوده نشود، در UI جدول فعالیتِ بدون صفحه‌بندی یا برش مرورگری ساخته نشده است.
 
-## Implemented in this increment
-- Static RTL A&A user-list screen at `/aa/` (resource path `/aa/index.html`).
-- Table/card presentation toggle; search, status filter, page size, paging controls and detail view.
-- URL state for page, size, query, status, view and sorting; browser back/forward reloads the state.
-- Loading, empty, service-error, 401 and 403 messages.
-- Uses existing user search and detail APIs; no new identity store or password handling was introduced.
+## پیاده‌سازی رابط
+- پنل RTL با منوی سمت راست، سربرگ باریک، پس‌زمینه روشن و پنل‌های اداری فشرده.
+- نمای جدولی و کارتی از یک آرایه داده و یک درخواست API استفاده می‌کنند. کارت‌ها در عرض بزرگ چهار ستون دارند و در عرض‌های کمتر به سه، دو و یک ستون کاهش می‌یابند.
+- ستون‌ها فقط از DTO واقعی ساخته شده‌اند: نام کاربری، ایمیل، وضعیت، فعال‌بودن حساب، شناسه و عملیات.
+- جست‌وجو بر اساس وجود علامت @ بین فیلدهای واقعی username و email انتخاب می‌کند؛ API فعلی قرارداد OR ندارد، بنابراین دو فیلتر هم‌زمان ارسال نمی‌شوند.
+- فیلتر وضعیت و صفحه‌بندی فهرست در سرور انجام می‌شود.
+- پارامترهای صفحه، اندازه، جست‌وجو، وضعیت، نما، مرتب‌سازی و شناسه کاربر در URL نگهداری می‌شوند. تغییر نما صفحه را تغییر نمی‌دهد؛ تغییر فیلتر/جست‌وجو/اندازه صفحه را صفر می‌کند؛ بازگشت از جزئیات وضعیت فهرست را از URL بازسازی می‌کند.
+- صفحه جزئیات یک خلاصه افقی و دو پنل دارد. پنل اطلاعات پایه فقط خواندنی است؛ پنل مرتبط توضیح می‌دهد که API موجود برای جدول مرتبط، صفحه‌بندی سمت سرور ارائه نمی‌کند. هیچ عملیات ذخیره‌سازی یا فیلد ساختگی اضافه نشده است.
+- حالت‌های بارگذاری، خالی، خطای سرویس، 401 و 403 از هم تفکیک شده‌اند. کد CSRF در صورت وجود کوکی `XSRF-TOKEN` به درخواست‌های تغییردهنده ارسال می‌شود؛ UI فعلی فقط عملیات خواندن دارد.
 
-## Important limitations / follow-up
-- The existing search contract accepts a list of criteria and the implementation only sends a username LIKE criterion for free-text search. It does not claim an OR search across username and email. Confirm the filter converter's supported keys/operators before expanding this.
-- Search pagination relies on the existing API's `items/total/page/size` response contract. If the deployed endpoint returns a different shape, the client displays a service-contract error rather than silently treating it as an empty list.
-- The page uses same-origin requests and does not store access tokens. Whether browser session login, OAuth2 login redirect, CSRF token delivery and static-resource authorization are configured for this route must be verified in the deployed security configuration. No WSO2 connection was attempted, and no real WSO2 integration is claimed.
-- Invite workflows, organization/business registration, access requests/approval, password self-service and API Gateway management are not implemented in this first vertical slice.
-- No database schema, migration, seed data, WSO2 settings or production environment was changed.
-- The UI loads Vazirmatn from Google Fonts with local system fallbacks; production deployments with restricted external access should serve the font locally.
+## یافته مهم امنیت و ورود
+- زنجیره امنیت موجود در `OAuth2ResourceServerConfig` از `SessionCreationPolicy.STATELESS` استفاده می‌کند، فرم‌ورود و OAuth2 Resource Server را غیرفعال کرده، `JwtAuthFilter` سفارشی دارد و CSRF را در همان زنجیره غیرفعال می‌کند.
+- `AuthController` فعلی `POST /api/auth/login` با نام کاربری/رمز عبور محلی و JWT صادرشده توسط برنامه ارائه می‌دهد؛ این مسیر OIDC/WSO2 browser login نیست و UI جدید رمز عبور را جمع‌آوری یا ارسال نمی‌کند.
+- تنظیمات OAuth2 client در YAML وجود دارد، اما ماژول `spring-boot-starter-oauth2-client` در وابستگی‌های backend وجود ندارد و زنجیره‌ای برای `oauth2Login`، callback یا نشست مرورگر تعریف نشده است. شناسه provider در registration نیز به provider موجود متصل نشده است.
+- بنابراین مسیر واقعی OIDC، callback، ایجاد نشست، logout از WSO2 و نگاشت claimهای نقش به authority `ADMIN` هنوز در پروژه پیکربندی نشده‌اند. اضافه‌کردن آن بدون قرارداد قطعی issuer/claim و تنظیمات محیط WSO2 می‌تواند احراز هویت موجود را بشکند؛ در این مرحله زنجیره JWT فعلی عمداً تغییر نکرده است.
+- چون زنجیره فعلی همه مسیرهای غیرعمومی را احراز هویت می‌کند، دسترسی مرورگر به `/aa/` و درخواست‌های API از این صفحه بدون JWT معتبر برقرار نمی‌شود. این محدودیت باید با تصمیم معماری و تنظیم واقعی WSO2 حل شود؛ مجوزها یا CSRF برای دورزدن آن تضعیف نشده‌اند.
 
-## Manual verification
-1. Start the existing application using its documented environment and database prerequisites.
-2. Sign in using the currently configured authentication flow with an account that has the existing `ADMIN` authority.
-3. Open `/aa/`.
-4. Verify the browser network request to `POST /api/users/search`, table/card toggle, filters, page navigation, URL restoration after refresh/back/forward, and `GET /api/users/{id}`.
-5. Verify unauthenticated and non-admin sessions receive the expected 401/403 behavior from the existing security layer.
+## تست و Build
+- Build و تست محلی در این محیط اجرا نشده‌اند؛ دسترسی فعلی فقط برای تغییر فایل‌ها از طریق GitHub API است و اجرای `mvn clean verify` روی workspace محلی انجام نشده است.
+- CI مخزن با GitHub Actions و فرمان `mvn --batch-mode --no-transfer-progress clean verify` روی Java 17 اجرا می‌شود. اجرای CI روی PR باید جداگانه بررسی و نتیجه آن ثبت شود.
+- هیچ اتصال واقعی به WSO2 یا تست Mock برای OIDC انجام نشده است؛ تا این نقطه نه موفقیت ورود و نه اتصال واقعی ادعا نمی‌شود.
 
-Automated build and integration tests were not run in this GitHub-only editing session; do not interpret this documentation as a passing test report.
+## خارج از محدوده
+دعوت کاربر، ثبت کسب‌وکار، درخواست دسترسی، کارتابل و API Gateway در این مرحله پیاده‌سازی نشده‌اند.
