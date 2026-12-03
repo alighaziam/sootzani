@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import ir.tax.trustedtaxpayers.beans.dto.tax.NormalizedInvoiceDto;
-import ir.tax.trustedtaxpayers.biz.service.imports.ImportDraftService;
-import ir.tax.trustedtaxpayers.biz.service.imports.ImportParserService;
+import ir.sootzani.beans.dto.tax.NormalizedInvoiceDto;
+import ir.sootzani.biz.service.imports.ImportDraftService;
+import ir.sootzani.biz.service.imports.ImportParserService;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;

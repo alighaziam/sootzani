@@ -1,14 +1,14 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
-import ir.tax.trustedtaxpayers.application.security.JwtService;
-import ir.tax.trustedtaxpayers.application.rate.RateLimited;
+import ir.sootzani.application.security.JwtService;
+import ir.sootzani.application.rate.RateLimited;
 import org.springframework.security.access.prepost.PreAuthorize;
-import ir.tax.trustedtaxpayers.application.service.SettingService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerRepository;
-import ir.tax.trustedtaxpayers.application.service.UserAuthenticationService;
-import ir.tax.trustedtaxpayers.enums.SettingGroupType;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.SettingEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerEntity;
+import ir.sootzani.application.service.SettingService;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerRepository;
+import ir.sootzani.application.service.UserAuthenticationService;
+import ir.sootzani.enums.SettingGroupType;
+import ir.sootzani.infrastructure.jpa.entity.SettingEntity;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

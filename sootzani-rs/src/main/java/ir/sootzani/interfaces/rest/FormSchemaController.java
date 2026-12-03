@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -6,19 +6,19 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.dto.AllEntitiesResponseDto;
-import ir.tax.trustedtaxpayers.application.dto.EntityInfoDto;
-import ir.tax.trustedtaxpayers.application.dto.FormFieldDto;
-import ir.tax.trustedtaxpayers.application.dto.FormSchemaDto;
-import ir.tax.trustedtaxpayers.application.service.EntityRegistryService;
-import ir.tax.trustedtaxpayers.application.service.FormSchemaService;
-import ir.tax.trustedtaxpayers.application.service.TemplateService;
-import ir.tax.trustedtaxpayers.biz.service.TemplateTemplateFieldService;
-import ir.tax.trustedtaxpayers.enums.FieldRequirementType;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateFieldEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTemplateFieldEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateFieldRepository;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse;
+import ir.sootzani.application.dto.AllEntitiesResponseDto;
+import ir.sootzani.application.dto.EntityInfoDto;
+import ir.sootzani.application.dto.FormFieldDto;
+import ir.sootzani.application.dto.FormSchemaDto;
+import ir.sootzani.application.service.EntityRegistryService;
+import ir.sootzani.application.service.FormSchemaService;
+import ir.sootzani.application.service.TemplateService;
+import ir.sootzani.biz.service.TemplateTemplateFieldService;
+import ir.sootzani.enums.FieldRequirementType;
+import ir.sootzani.infrastructure.jpa.entity.TemplateFieldEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTemplateFieldEntity;
+import ir.sootzani.infrastructure.jpa.repository.TemplateFieldRepository;
+import ir.sootzani.interfaces.rest.dto.ErrorResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -49,7 +49,7 @@ public class FormSchemaController {
     @Operation(
             summary = "دریافت Form Schema از نام کامل کلاس Entity",
             description = "دریافت JSON Schema برای Angular Form Builder از نام کامل کلاس Entity. " +
-                         "مثال: ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity",
+                         "مثال: ir.sootzani.infrastructure.jpa.entity.TemplateEntity",
             responses = {
                     @ApiResponse(
                             responseCode = "200",
@@ -87,7 +87,7 @@ public class FormSchemaController {
     @GetMapping("/by-class-name")
     public ResponseEntity<FormSchemaDto> getFormSchemaByClassName(
             @RequestParam("className")
-            @Schema(description = "نام کامل کلاس Entity", example = "ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity")
+            @Schema(description = "نام کامل کلاس Entity", example = "ir.sootzani.infrastructure.jpa.entity.TemplateEntity")
             String className) {
         Optional<FormSchemaDto> schema = formSchemaService.getFormSchemaByClassName(className);
         return schema.map(ResponseEntity::ok)
@@ -142,12 +142,12 @@ public class FormSchemaController {
             }
     )
     @GetMapping("/exists")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.ExistsResponse> checkEntityExists(
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.ExistsResponse> checkEntityExists(
             @RequestParam("className")
-            @Schema(description = "نام کامل کلاس Entity", example = "ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity")
+            @Schema(description = "نام کامل کلاس Entity", example = "ir.sootzani.infrastructure.jpa.entity.TemplateEntity")
             String className) {
         boolean exists = formSchemaService.entityClassExists(className);
-        return ResponseEntity.ok(new ir.tax.trustedtaxpayers.interfaces.rest.dto.ExistsResponse(exists));
+        return ResponseEntity.ok(new ir.sootzani.interfaces.rest.dto.ExistsResponse(exists));
     }
 
     @Operation(
@@ -166,24 +166,24 @@ public class FormSchemaController {
                                                     "  \"totalCount\": 10,\n" +
                                                     "  \"entities\": [\n" +
                                                     "    {\n" +
-                                                    "      \"className\": \"ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity\",\n" +
+                                                    "      \"className\": \"ir.sootzani.infrastructure.jpa.entity.TemplateEntity\",\n" +
                                                     "      \"simpleName\": \"TemplateEntity\",\n" +
                                                     "      \"tableName\": \"TEMPLATE\",\n" +
-                                                    "      \"packageName\": \"ir.tax.trustedtaxpayers.infrastructure.jpa.entity\",\n" +
+                                                    "      \"packageName\": \"ir.sootzani.infrastructure.jpa.entity\",\n" +
                                                     "      \"fieldCount\": 8,\n" +
                                                     "      \"hasSchema\": true,\n" +
                                                     "      \"relations\": [\n" +
                                                     "        {\n" +
                                                     "          \"fieldName\": \"templateType\",\n" +
                                                     "          \"relationType\": \"MANY_TO_ONE\",\n" +
-                                                    "          \"relatedEntityClassName\": \"ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTypeEntity\",\n" +
+                                                    "          \"relatedEntityClassName\": \"ir.sootzani.infrastructure.jpa.entity.TemplateTypeEntity\",\n" +
                                                     "          \"relatedEntitySimpleName\": \"TemplateTypeEntity\",\n" +
                                                     "          \"required\": false,\n" +
                                                     "          \"nullable\": true\n" +
                                                     "        }\n" +
                                                     "      ],\n" +
                                                     "      \"relatedEntities\": [\n" +
-                                                    "        \"ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTypeEntity\"\n" +
+                                                    "        \"ir.sootzani.infrastructure.jpa.entity.TemplateTypeEntity\"\n" +
                                                     "      ]\n" +
                                                     "    }\n" +
                                                     "  ],\n" +
@@ -225,7 +225,7 @@ public class FormSchemaController {
     @GetMapping("/entity-with-relations")
     public ResponseEntity<EntityInfoDto> getEntityWithRelations(
             @RequestParam("className")
-            @Schema(description = "نام کامل کلاس Entity", example = "ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity")
+            @Schema(description = "نام کامل کلاس Entity", example = "ir.sootzani.infrastructure.jpa.entity.TemplateEntity")
             String className) {
         EntityInfoDto entityInfo = entityRegistryService.getEntityWithRelations(className);
         if (entityInfo != null) {

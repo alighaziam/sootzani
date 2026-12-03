@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
-import ir.tax.trustedtaxpayers.application.usecase.AssignRoleUseCase;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity;
+import ir.sootzani.application.service.UserRoleService;
+import ir.sootzani.application.usecase.AssignRoleUseCase;
+import ir.sootzani.infrastructure.jpa.entity.RoleEntity;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
