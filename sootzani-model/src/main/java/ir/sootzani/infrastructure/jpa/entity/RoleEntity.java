@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.entity;
+package ir.sootzani.infrastructure.jpa.entity;
 
-import ir.tax.trustedtaxpayers.core.entity.BaseEntity;
+import ir.sootzani.core.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Lob;

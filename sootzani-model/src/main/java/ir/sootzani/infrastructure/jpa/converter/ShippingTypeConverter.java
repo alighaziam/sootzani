@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.converter;
+package ir.sootzani.infrastructure.jpa.converter;
 
-import ir.tax.trustedtaxpayers.beans.model.ShippingType;
+import ir.sootzani.beans.model.ShippingType;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
