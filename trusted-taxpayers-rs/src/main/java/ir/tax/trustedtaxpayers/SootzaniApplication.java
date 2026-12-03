@@ -17,17 +17,13 @@ import org.springframework.web.WebApplicationInitializer;
 })
 @EnableAsync
 @EnableScheduling
-public class TrustedTaxpayersApplication extends SpringBootServletInitializer implements WebApplicationInitializer {
+public class SootzaniApplication extends SpringBootServletInitializer implements WebApplicationInitializer {
     public static void main(String[] args) {
-        SpringApplication.run(TrustedTaxpayersApplication.class, args);
+        SpringApplication.run(SootzaniApplication.class, args);
     }
 
     @Override
     protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {
-        return builder.sources(TrustedTaxpayersApplication.class).bannerMode(Banner.Mode.OFF);
+        return builder.sources(SootzaniApplication.class).bannerMode(Banner.Mode.OFF);
     }
-
 }
-
-
-

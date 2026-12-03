@@ -1,4 +1,4 @@
-name: Trusted Taxpayers CI
+name: Sootzani CI
 
 on:
   push:
