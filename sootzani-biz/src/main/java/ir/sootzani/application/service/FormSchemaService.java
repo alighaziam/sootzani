@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.application.dto.FormSchemaDto;
+import ir.sootzani.application.dto.FormSchemaDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -21,7 +21,7 @@ public class FormSchemaService {
     /**
      * دریافت Form Schema از نام کلاس Entity
      * 
-     * @param entityClassName نام کامل کلاس Entity (مثلاً: ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateEntity)
+     * @param entityClassName نام کامل کلاس Entity (مثلاً: ir.sootzani.infrastructure.jpa.entity.TemplateEntity)
      * @return Optional از FormSchemaDto
      */
     public Optional<FormSchemaDto> getFormSchemaByClassName(String entityClassName) {
@@ -48,10 +48,10 @@ public class FormSchemaService {
     public Optional<FormSchemaDto> getFormSchemaBySimpleName(String simpleClassName) {
         // لیست package های رایج برای Entity ها
         String[] commonPackages = {
-            "ir.tax.trustedtaxpayers.infrastructure.jpa.entity",
-            "ir.tax.trustedtaxpayers.infrastructure.jpa.entity.base",
-            "ir.tax.trustedtaxpayers.model.entity",
-            "ir.tax.trustedtaxpayers.domain.entity"
+            "ir.sootzani.infrastructure.jpa.entity",
+            "ir.sootzani.infrastructure.jpa.entity.base",
+            "ir.sootzani.model.entity",
+            "ir.sootzani.domain.entity"
         };
 
         for (String packageName : commonPackages) {

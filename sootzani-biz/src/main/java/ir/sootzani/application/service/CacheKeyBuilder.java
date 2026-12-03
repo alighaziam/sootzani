@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
 /**
  * Builder for type-safe cache keys

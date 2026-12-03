@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.core.spec.BaseSpecification;
-import ir.tax.trustedtaxpayers.core.spec.FilterRequest;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.spec.SearchFilter;
+import ir.sootzani.core.spec.BaseSpecification;
+import ir.sootzani.core.spec.FilterRequest;
+import ir.sootzani.infrastructure.jpa.spec.SearchFilter;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Service;
@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 public class GenericSearchService<T> {
     
     public Page<T> search(JpaSpecificationExecutor<T> repository, 
-                         List<ir.tax.trustedtaxpayers.application.dto.SearchRequest.Filter> requestFilters,
+                         List<ir.sootzani.application.dto.SearchRequest.Filter> requestFilters,
                          Integer page, Integer size, String sortBy, String direction) {
         
         // تبدیل Filterهای DTO به FilterRequest

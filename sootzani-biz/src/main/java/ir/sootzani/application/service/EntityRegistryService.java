@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.application.dto.*;
-import ir.tax.trustedtaxpayers.application.dto.RelationType;
+import ir.sootzani.application.dto.*;
+import ir.sootzani.application.dto.RelationType;
 import jakarta.persistence.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,10 +25,10 @@ public class EntityRegistryService {
     
     // Package های رایج برای Entity ها
     private static final String[] ENTITY_PACKAGES = {
-        "ir.tax.trustedtaxpayers.infrastructure.jpa.entity",
-        "ir.tax.trustedtaxpayers.infrastructure.jpa.entity.base",
-        "ir.tax.trustedtaxpayers.model.entity",
-        "ir.tax.trustedtaxpayers.domain.entity"
+        "ir.sootzani.infrastructure.jpa.entity",
+        "ir.sootzani.infrastructure.jpa.entity.base",
+        "ir.sootzani.model.entity",
+        "ir.sootzani.domain.entity"
     };
 
     /**

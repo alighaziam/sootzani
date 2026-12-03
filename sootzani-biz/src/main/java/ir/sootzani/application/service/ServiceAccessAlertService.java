@@ -1,11 +1,11 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
-import ir.tax.trustedtaxpayers.application.service.ServiceQuotaInfo;
-import ir.tax.trustedtaxpayers.application.service.ServiceAccessWebhookService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ServiceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.ServiceRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TaxpayerSubscriptionRepository;
+import ir.sootzani.application.service.ServiceQuotaInfo;
+import ir.sootzani.application.service.ServiceAccessWebhookService;
+import ir.sootzani.infrastructure.jpa.entity.ServiceEntity;
+import ir.sootzani.infrastructure.jpa.entity.TaxpayerSubscriptionEntity;
+import ir.sootzani.infrastructure.jpa.repository.ServiceRepository;
+import ir.sootzani.infrastructure.jpa.repository.TaxpayerSubscriptionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
