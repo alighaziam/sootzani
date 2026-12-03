@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#f4f6fa">
   <title>مدیریت کاربران | Sootzani A&amp;A</title>
   <link rel="stylesheet" href="/aa/aa.css">
   <script src="/aa/aa.js" defer></script>
@@ -11,58 +11,75 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="منوی اصلی">
-      <a class="brand" href="/aa/" aria-label="Sootzani">S<span>ootzani</span><small>A&amp;A</small></a>
-      <nav>
-        <a class="nav-item active" href="/aa/" aria-current="page"><span aria-hidden="true">▦</span> مدیریت کاربران</a>
-        <a class="nav-item disabled" href="#" aria-disabled="true" title="در نسخه بعدی ارائه می‌شود"><span aria-hidden="true">⌑</span> دعوت‌نامه‌ها</a>
-        <a class="nav-item disabled" href="#" aria-disabled="true" title="در نسخه بعدی ارائه می‌شود"><span aria-hidden="true">▤</span> درخواست‌های دسترسی</a>
-      </nav>
-      <div class="sidebar-foot">پنل مدیریت و دسترسی</div>
+      <a class="brand" href="/aa/" aria-label="Sootzani">Sootzani <span>A&amp;A</span></a>
+      <div class="sidebar-caption">مدیریت و دسترسی</div>
+      <nav><a class="nav-item active" href="/aa/" aria-current="page"><span aria-hidden="true">▦</span> مدیریت کاربران</a></nav>
+      <div class="sidebar-foot">سامانه مدیریت کاربران</div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div><span class="eyebrow">مدیریت و دسترسی</span><h1>کاربران</h1></div>
-        <div class="topbar-meta"><span class="status-dot"></span> پنل A&amp;A</div>
+        <div><span class="eyebrow">پنل مدیریت و دسترسی</span><h1>مدیریت کاربران</h1></div>
+        <div class="topbar-meta"><span class="status-dot" aria-hidden="true"></span><span>A&amp;A</span></div>
       </header>
 
       <section class="content">
-        <div class="page-intro">
-          <div><h2>فهرست کاربران</h2><p>کاربران سامانه را جست‌وجو و اطلاعات آن‌ها را مشاهده کنید.</p></div>
-          <div class="view-switch" role="group" aria-label="نحوه نمایش کاربران">
-            <button type="button" data-view="table" class="view-button" aria-pressed="true">نمای جدولی</button>
-            <button type="button" data-view="cards" class="view-button" aria-pressed="false">نمای کارتی</button>
+        <section id="list-page" aria-labelledby="list-title">
+          <div class="page-intro">
+            <div><h2 id="list-title">فهرست کاربران</h2><p>جست‌وجو، بررسی وضعیت و مشاهده اطلاعات کاربران سامانه</p></div>
           </div>
-        </div>
 
-        <section class="panel filters" aria-label="فیلتر کاربران">
-          <label class="search-field"><span>جست‌وجو</span><input id="search" type="search" placeholder="نام کاربری یا ایمیل..." autocomplete="off"></label>
-          <label><span>وضعیت</span><select id="status"><option value="">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option><option value="PENDING">در انتظار</option></select></label>
-          <label><span>تعداد در صفحه</span><select id="size"><option>10</option><option selected>20</option><option>50</option></select></label>
-          <button id="reset" class="button button-quiet" type="button">پاک‌کردن فیلترها</button>
+          <section class="summary-strip" aria-label="خلاصه فهرست">
+            <div class="summary-item"><span>تعداد کل کاربران</span><strong id="summary-total">—</strong></div>
+            <div class="summary-item"><span>صفحه جاری</span><strong id="summary-page">۱</strong></div>
+            <div class="summary-note" id="summary-note">آمار پس از دریافت پاسخ سرویس نمایش داده می‌شود.</div>
+          </section>
+
+          <section class="panel filters" aria-label="ابزار جست‌وجو و فیلتر">
+            <label class="search-field"><span>جست‌وجو</span><input id="search" type="search" placeholder="نام کاربری یا ایمیل را وارد کنید" autocomplete="off"></label>
+            <label><span>وضعیت کاربر</span><select id="status"><option value="">همه وضعیت‌ها</option><option value="ACTIVE">فعال</option><option value="INACTIVE">غیرفعال</option><option value="PENDING">در انتظار</option></select></label>
+            <label class="size-field"><span>تعداد در صفحه</span><select id="size"><option value="10">۱۰</option><option value="20">۲۰</option><option value="50">۵۰</option></select></label>
+            <button id="reset" class="button button-quiet" type="button">پاک‌کردن فیلترها</button>
+            <div class="view-switch" role="group" aria-label="نحوه نمایش کاربران">
+              <button type="button" data-view="table" class="view-button" aria-pressed="true">نمای جدولی</button>
+              <button type="button" data-view="cards" class="view-button" aria-pressed="false">نمای کارتی</button>
+            </div>
+          </section>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite">در حال دریافت کاربران…</div>
+          <section id="results-panel" class="panel results-panel" aria-label="نتایج کاربران">
+            <div class="results-heading"><strong>نتایج جست‌وجو</strong><span id="result-count"></span></div>
+            <div id="table-view" class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">کاربر</th><th scope="col">ایمیل</th><th scope="col">وضعیت کاربر</th><th scope="col">وضعیت حساب</th><th scope="col">شناسه</th><th scope="col">عملیات</th></tr></thead>
+                <tbody id="user-rows"><tr><td colspan="6" class="empty-state">در حال بارگذاری…</td></tr></tbody>
+              </table>
+            </div>
+            <div id="card-view" class="user-cards" hidden></div>
+            <div class="pagination">
+              <button id="previous" class="button button-quiet" type="button">قبلی</button>
+              <div id="page-numbers" class="page-numbers" aria-label="شماره صفحات"></div>
+              <button id="next" class="button button-quiet" type="button">بعدی</button>
+              <span id="page-summary" class="page-summary"></span>
+            </div>
+          </section>
         </section>
 
-        <div id="feedback" class="feedback" role="status" aria-live="polite">در حال دریافت کاربران…</div>
-        <section id="results-panel" class="panel results-panel" aria-label="نتایج کاربران">
-          <div class="results-heading"><strong id="result-title">کاربران</strong><span id="result-count"></span></div>
-          <div id="table-view" class="table-wrap">
-            <table>
-              <thead><tr><th scope="col">نام کاربری</th><th scope="col">ایمیل</th><th scope="col">وضعیت</th><th scope="col">وضعیت حساب</th><th scope="col">عملیات</th></tr></thead>
-              <tbody id="user-rows"><tr><td colspan="5">در حال بارگذاری…</td></tr></tbody>
-            </table>
+        <section id="detail-page" class="detail-page" hidden aria-labelledby="detail-title">
+          <div class="detail-heading">
+            <div><button id="back-to-list" class="back-button" type="button">→ بازگشت به فهرست</button><span class="eyebrow">نمایه کاربر</span><h2 id="detail-title">جزئیات کاربر</h2></div>
           </div>
-          <div id="card-view" class="user-cards" hidden></div>
-          <div class="pagination">
-            <button id="previous" class="button button-quiet" type="button">قبلی</button>
-            <div id="page-numbers" class="page-numbers" aria-label="شماره صفحات"></div>
-            <button id="next" class="button button-quiet" type="button">بعدی</button>
-            <span id="page-summary" class="page-summary"></span>
+          <section id="detail-summary" class="panel detail-summary" aria-label="خلاصه کاربر"></section>
+          <div class="detail-columns">
+            <section class="panel detail-form-panel">
+              <div class="panel-heading"><h3>اطلاعات پایه</h3><span>فقط خواندنی</span></div>
+              <div id="detail-fields" class="readonly-fields"><p class="empty-state">در حال دریافت اطلاعات…</p></div>
+            </section>
+            <section class="panel related-panel">
+              <div class="panel-heading"><h3>اطلاعات مرتبط</h3><span>وضعیت API</span></div>
+              <div class="related-empty"><strong>دادهٔ صفحه‌بندی‌شده‌ای برای این بخش در دسترس نیست.</strong><p>API فعلی جزئیات کاربر فقط اطلاعات پایه را برمی‌گرداند. برای نمایش جدول مرتبط، ابتدا باید قرارداد API و صفحه‌بندی سمت سرور آن تعریف شود.</p></div>
+            </section>
           </div>
-        </section>
-
-        <section id="detail-panel" class="panel detail-panel" hidden aria-labelledby="detail-title">
-          <div class="detail-heading"><div><span class="eyebrow">نمایه کاربر</span><h2 id="detail-title">جزئیات کاربر</h2></div><button id="close-detail" class="button button-quiet" type="button">بستن</button></div>
-          <div id="detail-content" class="detail-grid"></div>
         </section>
       </section>
     </main>
