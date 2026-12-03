@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
-import ir.tax.trustedtaxpayers.enums.ComponentType;
-import ir.tax.trustedtaxpayers.enums.FieldRequirementType;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateFieldEntity;
+import ir.sootzani.enums.ComponentType;
+import ir.sootzani.enums.FieldRequirementType;
+import ir.sootzani.infrastructure.jpa.entity.TemplateFieldEntity;
 
 import java.util.UUID;
 

@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.dto;
+package ir.sootzani.interfaces.rest.dto;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTypeEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTypeEntity;
 
 import java.util.List;
 
