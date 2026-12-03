@@ -1,0 +1,116 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/aa/">Sootzani <span>A&amp;A</span></a>
+    <p class="side-caption">مدیریت و دسترسی</p>
+    <a class="nav-link active" href="/aa/" aria-current="page">▦ <span>مدیریت کاربران</span></a>
+    <div class="side-footer">سامانه مدیریت کاربران</div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">پنل مدیریت</span>
+        <h1>{{ selectedUser ? 'جزئیات کاربر' : 'مدیریت کاربران' }}</h1>
+      </div>
+      <button class="outline-button" type="button" (click)="logout()">خروج از سامانه</button>
+    </header>
+
+    <ng-container *ngIf="!selectedUser; else details">
+      <section class="intro">
+        <div>
+          <h2>کاربران سامانه</h2>
+          <p>جست‌وجو، فیلتر و مشاهده اطلاعات کاربران</p>
+        </div>
+        <div class="total-card">
+          <span>تعداد کل کاربران</span>
+          <strong>{{ total.toLocaleString('fa-IR') }}</strong>
+        </div>
+      </section>
+
+      <section class="filters" aria-label="جست‌وجو و فیلتر کاربران">
+        <label class="search-field">
+          <span>جست‌وجو</span>
+          <input [(ngModel)]="query" name="query" placeholder="نام کاربری یا ایمیل" (keyup.enter)="applyFilters()">
+        </label>
+        <label class="select-field">
+          <span>وضعیت</span>
+          <select [(ngModel)]="status" name="status" (change)="applyFilters()">
+            <option value="">همه وضعیت‌ها</option>
+            <option value="ACTIVE">فعال</option>
+            <option value="INACTIVE">غیرفعال</option>
+            <option value="PENDING">در انتظار</option>
+          </select>
+        </label>
+        <button class="primary-button" type="button" (click)="applyFilters()">جست‌وجو</button>
+        <button class="outline-button" type="button" (click)="query=''; status=''; applyFilters()">پاک‌کردن</button>
+      </section>
+
+      <div class="toolbar">
+        <span class="result-count">{{ total.toLocaleString('fa-IR') }} کاربر</span>
+        <div class="view-controls" aria-label="نوع نمایش">
+          <button type="button" [class.selected]="view === 'table'" [attr.aria-pressed]="view === 'table'" (click)="setView('table')">جدولی</button>
+          <button type="button" [class.selected]="view === 'cards'" [attr.aria-pressed]="view === 'cards'" (click)="setView('cards')">کارتی</button>
+        </div>
+      </div>
+
+      <div class="feedback" *ngIf="message" [class.error]="messageType === 'error'" [class.success]="messageType === 'success'" role="status">{{ message }}</div>
+
+      <section class="table-wrap" *ngIf="view === 'table'">
+        <table>
+          <thead><tr><th>کاربر</th><th>ایمیل</th><th>وضعیت</th><th>حساب</th><th>شناسه</th><th>جزئیات</th></tr></thead>
+          <tbody>
+            <tr *ngIf="loading"><td colspan="6" class="empty">در حال بارگذاری…</td></tr>
+            <tr *ngFor="let user of users; trackBy: trackById">
+              <td><strong>{{ user.username || '—' }}</strong></td>
+              <td><bdi>{{ user.email || '—' }}</bdi></td>
+              <td><span class="pill" [class.active]="user.status === 'ACTIVE'" [class.inactive]="user.status === 'INACTIVE'">{{ statusLabel(user.status) }}</span></td>
+              <td>{{ user.active ? 'فعال' : 'غیرفعال' }}</td>
+              <td><bdi class="id">{{ user.id }}</bdi></td>
+              <td><button class="text-button" type="button" (click)="showDetails(user)">مشاهده</button></td>
+            </tr>
+            <tr *ngIf="!loading && users.length === 0"><td colspan="6" class="empty">نتیجه‌ای برای نمایش وجود ندارد.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cards" *ngIf="view === 'cards'">
+        <article class="user-card" *ngFor="let user of users; trackBy: trackById">
+          <div class="user-avatar">{{ (user.username || '?').slice(0, 2).toUpperCase() }}</div>
+          <div class="user-info"><h3>{{ user.username || '—' }}</h3><p><bdi>{{ user.email || '—' }}</bdi></p></div>
+          <span class="pill" [class.active]="user.status === 'ACTIVE'" [class.inactive]="user.status === 'INACTIVE'">{{ statusLabel(user.status) }}</span>
+          <button class="text-button" type="button" (click)="showDetails(user)">جزئیات</button>
+        </article>
+        <p class="empty" *ngIf="!loading && users.length === 0">نتیجه‌ای برای نمایش وجود ندارد.</p>
+      </section>
+
+      <footer class="pagination">
+        <span>{{ pageSummary }}</span>
+        <div class="page-actions">
+          <label>تعداد در صفحه
+            <select [value]="size" (change)="changeSize($any($event.target).value)">
+              <option value="10">۱۰</option><option value="20">۲۰</option><option value="50">۵۰</option>
+            </select>
+          </label>
+          <button type="button" [disabled]="page === 0 || loading" (click)="changePage(page - 1)">قبلی</button>
+          <button type="button" *ngFor="let p of pages" [class.current]="p === page" [disabled]="loading" (click)="changePage(p)">{{ (p + 1).toLocaleString('fa-IR') }}</button>
+          <button type="button" [disabled]="page + 1 >= pageCount || loading" (click)="changePage(page + 1)">بعدی</button>
+        </div>
+      </footer>
+    </ng-container>
+
+    <ng-template #details>
+      <section class="detail-panel">
+        <button class="text-button back" type="button" (click)="backToList()">→ بازگشت به فهرست</button>
+        <h2>اطلاعات کاربر</h2>
+        <p class="detail-note">این بخش فقط‌خواندنی است و امکان ویرایش اطلاعات را ندارد.</p>
+        <dl>
+          <div><dt>شناسه</dt><dd><bdi>{{ selectedUser?.id }}</bdi></dd></div>
+          <div><dt>نام کاربری</dt><dd>{{ selectedUser?.username || 'ثبت نشده' }}</dd></div>
+          <div><dt>ایمیل</dt><dd><bdi>{{ selectedUser?.email || 'ثبت نشده' }}</bdi></dd></div>
+          <div><dt>وضعیت</dt><dd>{{ statusLabel(selectedUser?.status ?? null) }}</dd></div>
+          <div><dt>وضعیت حساب</dt><dd>{{ selectedUser?.active ? 'فعال' : 'غیرفعال' }}</dd></div>
+        </dl>
+      </section>
+    </ng-template>
+  </main>
+</div>

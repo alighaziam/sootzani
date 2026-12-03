@@ -21,6 +21,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Angular dependencies
+        working-directory: trusted-taxpayers-ui
+        run: npm install --no-audit --no-fund
+
+      - name: Run Angular unit tests
+        working-directory: trusted-taxpayers-ui
+        run: npm test
+
+      - name: Build Angular and package static assets for Spring Boot
+        working-directory: trusted-taxpayers-ui
+        run: npm run build
+
       - name: Set up Java 17
         uses: actions/setup-java@v5
         with:
@@ -28,5 +45,49 @@ jobs:
           java-version: '17'
           cache: maven
 
+      - name: Run A&A security flow test
+        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+
+      - name: Run A&A OIDC security flow test
+        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaOidcSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+
       - name: Verify all Maven modules
         run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Verify Angular entry point is packaged in the Spring Boot JAR
+        shell: bash
+        run: |
+          JAR="$(find trusted-taxpayers-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
+          test -n "$JAR"
+          jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/index.html'
+          jar tf "$JAR" | grep -Fq 'BOOT-INF/classes/static/aa/main-'
+          jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/error.html'
+
+      - name: Validate Docker Compose configuration
+        env:
+          ORACLE_PWD: ci-placeholder
+          APP_DB_URL: jdbc:oracle:thin:@localhost:1521/XEPDB1
+          APP_DB_USER: ci
+          APP_DB_PASSWORD: ci-placeholder
+          APP_JWT_SECRET: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+          TAX_SDK_BASE_URL: https://tax.example.test
+          TAX_SDK_MEMORY_ID: ci-memory
+          TAX_SDK_CLIENT_ID: ci-client
+          TAX_SDK_PRIVATE_KEY_FILE: /tmp/ci-private-key.pem
+          TAXPAYER_SYSTEM_URL: https://taxpayer.example.test
+          TAX_CLIENT_ID: ci-tax-client
+          TAX_ORG_KEY_ID: ci-key
+          TAX_ORG_PUBLIC_KEY: ci-public-key
+          CORS_ALLOWED_ORIGINS: http://localhost
+          OAUTH2_ISSUER_URI: https://idp.example.test
+          OAUTH2_JWK_SET_URI: https://idp.example.test/jwks
+          OAUTH2_CLIENT_ID: ci-oidc-client
+          OAUTH2_CLIENT_SECRET: ci-placeholder
+          APP_PUBLIC_BASE_URL: https://localhost
+          MAIL_HOST: mail.example.test
+          MAIL_USERNAME: ci-mail
+          MAIL_PASSWORD: ci-placeholder
+        run: docker compose config --quiet
+
+      - name: Build backend container with Angular assets
+        run: docker build --file Dockerfile.backend --tag sootzani-aa-ci .

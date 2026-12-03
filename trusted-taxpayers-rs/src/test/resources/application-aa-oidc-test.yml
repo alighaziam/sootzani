@@ -1,0 +1,23 @@
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          tsp-client:
+            provider: tsp-provider
+            client-id: aa-test-client
+            client-secret: aa-test-secret
+            scope: openid,profile,email
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+        provider:
+          tsp-provider:
+            authorization-uri: https://idp.test/oauth2/authorize
+            token-uri: https://idp.test/oauth2/token
+            user-info-uri: https://idp.test/oauth2/userinfo
+            user-name-attribute: sub
+            jwk-set-uri: https://idp.test/oauth2/jwks
+
+security:
+  aa:
+    roles-claim: roles
