@@ -7,7 +7,7 @@ COPY trusted-taxpayers-ui/ ./
 RUN npm run build
 
 # Build the multi-module Spring Boot application with the generated Angular assets.
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY pom.xml ./
 COPY trusted-taxpayers-parent/pom.xml trusted-taxpayers-parent/
@@ -21,7 +21,7 @@ COPY . .
 COPY --from=angular-build /workspace/trusted-taxpayers-rs/src/main/resources/static/aa/ /app/trusted-taxpayers-rs/src/main/resources/static/aa/
 RUN mvn clean package -DskipTests -B -T 1C
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 RUN apk add --no-cache wget
 COPY --from=build /app/trusted-taxpayers-rs/target/*.jar app.jar
