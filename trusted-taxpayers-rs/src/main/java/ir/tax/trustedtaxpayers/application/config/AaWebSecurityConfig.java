@@ -25,7 +25,6 @@ import org.springframework.security.web.util.matcher.RequestMatcher;
 
 import java.util.Collection;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 @Configuration
@@ -101,20 +100,25 @@ public class AaWebSecurityConfig {
 
     private static void addAdminAuthority(Set<GrantedAuthority> authorities, Object rawRoles) {
         if (rawRoles instanceof Collection<?> roles) {
-            roles.forEach(role -> addAdminAuthority(authorities, role));
+            roles.forEach(role -> addRoleValue(authorities, role));
             return;
         }
-        if (rawRoles instanceof String roleText) {
+        addRoleValue(authorities, rawRoles);
+    }
+
+    private static void addRoleValue(Set<GrantedAuthority> authorities, Object rawRole) {
+        if (rawRole == null) {
+            return;
+        }
+        if (rawRole instanceof String roleText) {
             for (String role : roleText.split("[,\\s]+")) {
-                addAdminAuthority(authorities, role);
+                addRoleValue(authorities, role);
             }
             return;
         }
-        if (rawRoles != null) {
-            String role = String.valueOf(rawRoles).trim();
-            if ("ADMIN".equalsIgnoreCase(role) || "ROLE_ADMIN".equalsIgnoreCase(role)) {
-                authorities.add(new SimpleGrantedAuthority("ADMIN"));
-            }
+        String role = String.valueOf(rawRole).trim();
+        if ("ADMIN".equalsIgnoreCase(role) || "ROLE_ADMIN".equalsIgnoreCase(role)) {
+            authorities.add(new SimpleGrantedAuthority("ADMIN"));
         }
     }
 
