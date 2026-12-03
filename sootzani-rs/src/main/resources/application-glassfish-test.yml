@@ -96,15 +96,6 @@ spring:
 #        provider:
 #          tsp-provider:
 #            issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/sootzani-rs-1.0/auth/realms/master}
-vat:
-  type1:
-    b2c-rate: 9
-  utilities:
-    b2c-rate: 6
-rounding:
-  payable:
-    to-thousand: true
-
 server:
   port: 8080
 
@@ -207,10 +198,6 @@ resilience4j:
           - java.net.SocketTimeoutException
           - java.io.IOException
     instances:
-      taxpayerSystemClient:
-        max-attempts: 5
-        wait-duration: 2000
-        enable-exponential-backoff: true
       grpcClient:
         max-attempts: 3
         wait-duration: 1000
@@ -230,51 +217,7 @@ resilience4j:
           - java.net.SocketTimeoutException
           - java.io.IOException
     instances:
-      taxpayerSystemClient:
-        sliding-window-size: 20
-        minimum-number-of-calls: 10
-        failure-rate-threshold: 60
-        wait-duration-in-open-state: 30000
       grpcClient:
         sliding-window-size: 10
         minimum-number-of-calls: 5
         failure-rate-threshold: 50
-
-tax:
-  sdk:
-    # فعال یا غیرفعال بودن SDK
-    enabled: ${TAX_SDK_ENABLED:true}
-
-    # آدرس سرور سامانه مودیان
-    # Production: https://tp.tax.gov.ir/requestsmanager/api/self-tsp
-    # Test: https://tp-nta.abriment.mohaymen.ir/requestsmanager/api/self-tsp
-    base-url: ${TAX_SDK_BASE_URL:https://tp-nta.abriment.mohaymen.ir/requestsmanager/api/self-tsp}
-
-    # شناسه حافظه مالیاتی (Memory ID / Fiscal ID)
-    # مثال: A111H3
-    memory-id: ${TAX_SDK_MEMORY_ID:A111H3}
-
-    # مسیر فایل کلید خصوصی (Private Key)
-    # می‌تواند مسیر مطلق یا classpath باشد
-    # مثال: /path/to/private.pem یا classpath:keys/private.pem
-    private-key-path: ${TAX_SDK_PRIVATE_KEY_PATH:classpath:keys/private.pem}
-
-    # رمز عبور کلید خصوصی (در صورت وجود)
-    private-key-password: ${TAX_SDK_PRIVATE_KEY_PASSWORD:}
-
-    # شناسه مشتری (برای TSP با کلید خود)
-    # مثال: TP1101
-    client-id: ${TAX_SDK_CLIENT_ID:TP1101}
-
-    # تعداد تلاش مجدد در صورت خطا
-    retry-attempts: ${TAX_SDK_RETRY_ATTEMPTS:3}
-
-    # زمان انتظار بین تلاش‌های مجدد (میلی‌ثانیه)
-    retry-delay-ms: ${TAX_SDK_RETRY_DELAY_MS:1000}
-
-    # زمان انتظار برای درخواست‌ها (میلی‌ثانیه)
-    request-timeout-ms: ${TAX_SDK_REQUEST_TIMEOUT_MS:30000}
-
-
-
-
