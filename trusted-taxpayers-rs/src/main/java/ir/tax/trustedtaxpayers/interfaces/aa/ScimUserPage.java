@@ -2,7 +2,7 @@ package ir.tax.trustedtaxpayers.interfaces.aa;
 
 import java.util.List;
 
-public record ScimUserPage(List<ScimUser> users, int startIndex, int count, long totalResults) {
+public record ScimUserPage(List<ScimUser> users, int startIndex, int count, Long totalResults) {
     public ScimUserPage {
         users = users == null ? List.of() : List.copyOf(users);
     }
