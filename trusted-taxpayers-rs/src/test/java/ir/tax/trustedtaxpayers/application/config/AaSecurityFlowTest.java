@@ -69,7 +69,7 @@ class AaSecurityFlowTest {
     void authenticatedAdminCanAccessProtectedApi() throws Exception {
         when(jwtService.parse("admin-token")).thenReturn(claims("ADMIN"));
 
-        mockMvc.perform(get("/api/users/security-probe")
+        MvcResult result = mockMvc.perform(get("/api/users/security-probe")
                         .header("Authorization", "Bearer admin-token"))
                 .andExpect(status().isOk())
                 .andExpect(content().string("ok"));
