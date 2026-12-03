@@ -27,7 +27,28 @@ export class AppComponent implements OnInit {
   constructor(private readonly api: UserApiService) {}
 
   ngOnInit(): void {
-    this.loadUsers();
+    const params = new URLSearchParams(window.location.search);
+    const requestedPage = Number(params.get('page'));
+    const requestedSize = Number(params.get('size'));
+    this.page = Number.isInteger(requestedPage) && requestedPage >= 0 ? requestedPage : 0;
+    this.size = [10, 20, 50].includes(requestedSize) ? requestedSize : 20;
+    this.query = params.get('q') ?? '';
+    const requestedStatus = params.get('status') ?? '';
+    this.status = ['ACTIVE', 'INACTIVE', 'PENDING'].includes(requestedStatus) ? requestedStatus : '';
+    this.view = params.get('view') === 'cards' ? 'cards' : 'table';
+
+    const userId = params.get('userId');
+    if (userId) {
+      this.api.findById(userId).subscribe({
+        next: user => {
+          this.selectedUser = user;
+          this.updateUrl();
+        },
+        error: error => this.handleError(error)
+      });
+    } else {
+      this.loadUsers();
+    }
   }
 
   get pageCount(): number {
