@@ -23,11 +23,11 @@
 
 ## ورود، نشست و امنیت
 
-- زنجیرهٔ JWT قدیمی به‌عنوان مسیر پیش‌فرض حفظ شده است. فعال‌کردن ورود مرورگری A&A با profile اختیاری `aa-oidc` انجام می‌شود؛ در این حالت زنجیره‌های جدا برای صفحات A&A، callbackهای OAuth2 و APIهای کاربران فعال می‌شوند.
+- زنجیرهٔ JWT قدیمی به‌عنوان مسیر پیش‌فرض حفظ شده است. فعال‌کردن ورود مرورگری A&A با profile اختیاری `aa-oidc` انجام می‌شود؛ زنجیرهٔ مرورگر برای `/aa/**`، شروع ورود و callbackهای OAuth2 نشست‌دار است. APIهای موجود در `/api/users/**` و `/api/v1/users/**` در زنجیره‌ای مستقل با `STATELESS` باقی می‌مانند.
 - ورود مرورگری از `oauth2Login` استاندارد Spring Security استفاده می‌کند؛ فرم سفارشی دریافت رمز عبور ساخته نشده است. issuer از OIDC discovery خوانده می‌شود و endpointهای WSO2 در کد hardcode نشده‌اند.
-- `/api/users/**` و `/api/v1/users/**` در profile مربوط به A&A هم نشست OIDC و هم Bearer JWT موجود را می‌پذیرند. مجوزهای `@PreAuthorize("hasAuthority('ADMIN')")` حفظ شده‌اند.
+- رابط مرورگری A&A از BFFهای نشست‌دار و محافظت‌شده با CSRF در `/aa/api/users/**` استفاده می‌کند. این BFFها فقط جست‌وجوی صفحه‌بندی‌شده و جزئیات فقط‌خواندنی را به use caseهای فعلی وصل می‌کنند. APIهای `/api/users/**` و `/api/v1/users/**` فقط JWT موجود در هدر Bearer را می‌پذیرند؛ نشست OIDC به‌تنهایی برای آن‌ها کافی نیست. مجوزهای `@PreAuthorize("hasAuthority('ADMIN')")` حفظ شده‌اند.
 - نام claim نقش از `OAUTH2_ROLES_CLAIM` (پیش‌فرض `roles`) قابل تنظیم است. فقط مقدار صریح `ADMIN` یا `ROLE_ADMIN` به authority موردنیاز برنامه نگاشت می‌شود؛ نبودن claim یا نقش معتبر به دسترسی ADMIN منجر نمی‌شود.
-- CSRF برای درخواست‌های مبتنی بر نشست فعال است. توکن در کوکی `XSRF-TOKEN` قرار می‌گیرد و رابط آن را در header `X-XSRF-TOKEN` می‌فرستد. درخواست دارای Bearer JWT از CSRF نشست مستثنا است؛ زنجیرهٔ قدیمی JWT بدون تغییر باقی مانده است.
+- CSRF برای مسیرهای مرورگر و BFF در `/aa/**` فعال است. توکن از `/aa/api/csrf` دریافت می‌شود، در کوکی `XSRF-TOKEN` قرار می‌گیرد و رابط آن را در header `X-XSRF-TOKEN` می‌فرستد. زنجیرهٔ API با `STATELESS` است و CSRF نشست در آن غیرفعال است؛ احراز هویت آن فقط با Bearer JWT انجام می‌شود.
 - خطای callback یا احراز هویت OIDC به صفحه عمومی و امن `/aa/error.html` هدایت می‌شود؛ متن خطا، token و اطلاعات حساس نمایش داده نمی‌شوند.
 - خروج از طریق `OidcClientInitiatedLogoutSuccessHandler` و metadata مربوط به OIDC انجام می‌شود؛ در صورت ارائهٔ `end_session_endpoint` توسط issuer، خروج از نشست IdP نیز آغاز می‌شود.
 - profile پیش‌فرض برای سازگاری با مصرف‌کنندگان فعلی JWT باقی می‌ماند. برای فعال‌کردن SSO مرورگری، profile و متغیرهای زیر باید در محیط اجرا تنظیم شوند:
@@ -43,12 +43,12 @@
 | `AA_SESSION_TIMEOUT` | طول عمر نشست؛ پیش‌فرض ۳۰ دقیقه |
 | `AA_SESSION_COOKIE_SECURE` | در محیط HTTPS مقدار `true`؛ برای HTTP محلی فقط با آگاهی مقدار `false` |
 
-- redirect URI موردنیاز برای ثبت client در WSO2 برابر `{baseUrl}/login/oauth2/code/tsp-client` است. دامنه و پروتکل باید با آدرس واقعی سرویس یکسان باشند.
+- مسیرهای مرورگر: `/aa/**` و BFFهای `/aa/api/**` با نشست OIDC محافظت می‌شوند؛ مسیرهای API موجود `/api/users/**` و `/api/v1/users/**` با `STATELESS` و Bearer JWT باقی می‌مانند. redirect URI موردنیاز برای ثبت client در WSO2 برابر `{baseUrl}/login/oauth2/code/tsp-client` است. دامنه و پروتکل باید با آدرس واقعی سرویس یکسان باشند.
 
 ## تست و Build
 - فرمان Build تعریف‌شده در CI: `mvn --batch-mode --no-transfer-progress clean verify` روی Java 17.
 - CI قبلی شماره `47016226797` برای CodeQL با موفقیت تمام شد و CI شماره `47016226550` نیز Build و تست‌های Maven را با موفقیت گذراند؛ اجرای دوم قبل از اضافه‌شدن profile و تست‌های OIDC بود.
-- تست‌های Mock اضافه شده‌اند: شروع redirect به authorization، صفحه عمومی خطای OIDC، API بدون نشست (401)، کاربر غیر ADMIN (403)، ADMIN، بازیابی نشست OIDC در درخواست API بعدی، CSRF اجباری برای نشست، CSRF cookie/header معتبر و نگاشت claim نقش. تست JWT پیش‌فرض نیز 401/403/ADMIN را پوشش می‌دهد.
+- تست‌های Mock اضافه شده‌اند: شروع redirect به authorization برای پنل و BFF، صفحه عمومی خطای OIDC، API بدون Bearer (401)، API با Bearer فاقد نقش ADMIN (403)، API با Bearer ADMIN، ردکردن نشست OIDC در API بدون Bearer (401)، دسترسی نشست OIDC به BFF، CSRF اجباری و CSRF معتبر در BFF و نگاشت claim نقش.
 - در CI جاری شماره `47017310574`، بررسی نحوی JavaScript موفق شده است؛ مرحله Maven در آخرین بررسی هنوز `in_progress` بوده و نتیجه نهایی Build و تست‌ها اعلام نشده است. CI قبلی شماره `47017095863` به علت نبودن `RestTemplateBuilder` در برش تست MVC شکست خورد؛ bean آزمایشی لازم به هر دو تست افزوده شده و اجرای جاری برای تأیید این اصلاح است.
 - هیچ اتصال واقعی به WSO2 انجام نشده است. تست Mock فقط رفتار Spring Security و قرارداد claim فرض‌شده/قابل‌تنظیم را می‌سنجد و تأیید callback واقعی، discovery واقعی، نقش‌های واقعی WSO2 یا logout واقعی محسوب نمی‌شود.
 
