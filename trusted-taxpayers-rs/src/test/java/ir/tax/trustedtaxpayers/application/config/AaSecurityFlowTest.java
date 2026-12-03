@@ -3,11 +3,15 @@ package ir.tax.trustedtaxpayers.application.config;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Bean;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,7 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(controllers = AaSecurityFlowTest.SecurityProbeController.class)
-@Import({OAuth2ResourceServerConfig.class, MethodSecurityConfig.class})
+@Import({OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaSecurityFlowTest.MetricsTestConfiguration.class})
 class AaSecurityFlowTest {
 
     @Autowired
@@ -58,6 +62,14 @@ class AaSecurityFlowTest {
         claims.setSubject("aa-security-test");
         claims.put("roles", List.of(role));
         return claims;
+    }
+
+    @TestConfiguration
+    static class MetricsTestConfiguration {
+        @Bean
+        MeterRegistry meterRegistry() {
+            return new SimpleMeterRegistry();
+        }
     }
 
     @RestController
