@@ -47,6 +47,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 @WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class,
         excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
@@ -127,13 +128,15 @@ class AaOidcSecurityFlowTest {
     void adminOidcSessionCanAccessBff() throws Exception {
         mockMvc.perform(get("/aa/api/users/security-probe")
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN"))))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().string("bff-ok"));
     }
 
     @Test
     void existingOidcSessionIsReusedByBffAcrossRequests() throws Exception {
         mockMvc.perform(get("/aa/api/users/security-probe").session(oidcAdminSession()))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().string("bff-ok"));
     }
 
     @Test
@@ -149,7 +152,8 @@ class AaOidcSecurityFlowTest {
                         .with(oidcLogin().authorities(new SimpleGrantedAuthority("ADMIN")))
                         .cookie(new Cookie("XSRF-TOKEN", "test-csrf-token"))
                         .header("X-XSRF-TOKEN", "test-csrf-token"))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().string("bff-ok"));
     }
 
     @Test
@@ -203,22 +207,22 @@ class AaOidcSecurityFlowTest {
     }
 
     @RestController
-    static class SecurityProbeController {
+    public static class SecurityProbeController {
         @GetMapping("/api/users/security-probe")
         @PreAuthorize("hasAuthority('ADMIN')")
-        String protectedApiResource() {
+        public String protectedApiResource() {
             return "api-ok";
         }
 
         @GetMapping("/aa/api/users/security-probe")
         @PreAuthorize("hasAuthority('ADMIN')")
-        String protectedBffResource() {
+        public String protectedBffResource() {
             return "bff-ok";
         }
 
         @PostMapping("/aa/api/users/security-probe")
         @PreAuthorize("hasAuthority('ADMIN')")
-        String protectedBffWrite() {
+        public String protectedBffWrite() {
             return "bff-ok";
         }
     }
