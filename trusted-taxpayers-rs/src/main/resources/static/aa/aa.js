@@ -14,7 +14,7 @@
     state.q = p.get('q') || '';
     state.status = ['ACTIVE', 'INACTIVE', 'PENDING'].includes(p.get('status')) ? p.get('status') : '';
     state.view = p.get('view') === 'cards' ? 'cards' : 'table';
-    state.sortBy = p.get('sortBy') || 'username';
+    state.sortBy = p.get('sortBy') === 'username' ? 'username' : 'username';
     state.asc = p.get('asc') !== 'false';
     state.userId = p.get('userId') || null;
   }
