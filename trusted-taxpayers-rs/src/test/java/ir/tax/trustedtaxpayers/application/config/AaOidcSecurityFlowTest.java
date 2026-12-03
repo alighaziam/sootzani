@@ -51,11 +51,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 
 @WebMvcTest(controllers = AaOidcSecurityFlowTest.SecurityProbeController.class,
         excludeFilters = @ComponentScan.Filter(type = FilterType.ASSIGNABLE_TYPE, classes = ApplicationConfig.class))
 @ActiveProfiles("aa-oidc-test")
-@Import({AaOidcSecurityFlowTest.SecurityProbeController.class, AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaOidcSecurityFlowTest.MetricsTestConfiguration.class})
+@Import({AaOidcSecurityFlowTest.SecurityProbeController.class, AaPanelController.class, AaWebSecurityConfig.class, OAuth2ResourceServerConfig.class, MethodSecurityConfig.class, AaOidcSecurityFlowTest.MetricsTestConfiguration.class})
 class AaOidcSecurityFlowTest {
 
     @Autowired
@@ -76,6 +77,13 @@ class AaOidcSecurityFlowTest {
         mockMvc.perform(get("/aa/"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrlPattern("**/oauth2/authorization/tsp-client"));
+    }
+
+    @Test
+    void authenticatedBrowserPageForwardsToAngularIndex() throws Exception {
+        mockMvc.perform(get("/aa/").with(oidcLogin()))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("/aa/index.html"));
     }
 
     @Test
