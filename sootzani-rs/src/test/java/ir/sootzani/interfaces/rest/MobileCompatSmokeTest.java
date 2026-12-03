@@ -97,6 +97,7 @@ class MobileCompatSmokeTest {
                         || path.contains("draft")
                         || path.contains("subscription")
                         || path.contains("/tsp")
-                        || path.contains("template"));
+                        || path.contains("template")
+                        || path.startsWith("/api/enums"));
     }
 }
