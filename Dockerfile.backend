@@ -1,29 +1,29 @@
 # Build the Angular A&A application into the Spring Boot static resources.
 FROM node:20-alpine AS angular-build
-WORKDIR /workspace/trusted-taxpayers-ui
-COPY trusted-taxpayers-ui/package.json ./
+WORKDIR /workspace/sootzani-ui
+COPY sootzani-ui/package.json ./
 RUN npm install --no-audit --no-fund
-COPY trusted-taxpayers-ui/ ./
+COPY sootzani-ui/ ./
 RUN npm run build
 
 # Build the multi-module Spring Boot application with the generated Angular assets.
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY pom.xml ./
-COPY trusted-taxpayers-parent/pom.xml trusted-taxpayers-parent/
-COPY trusted-taxpayers-core/pom.xml trusted-taxpayers-core/
-COPY trusted-taxpayers-beans/pom.xml trusted-taxpayers-beans/
-COPY trusted-taxpayers-model/pom.xml trusted-taxpayers-model/
-COPY trusted-taxpayers-biz/pom.xml trusted-taxpayers-biz/
-COPY trusted-taxpayers-rs/pom.xml trusted-taxpayers-rs/
+COPY sootzani-parent/pom.xml sootzani-parent/
+COPY sootzani-core/pom.xml sootzani-core/
+COPY sootzani-beans/pom.xml sootzani-beans/
+COPY sootzani-model/pom.xml sootzani-model/
+COPY sootzani-biz/pom.xml sootzani-biz/
+COPY sootzani-rs/pom.xml sootzani-rs/
 COPY . .
-COPY --from=angular-build /workspace/trusted-taxpayers-rs/src/main/resources/static/aa/ /app/trusted-taxpayers-rs/src/main/resources/static/aa/
+COPY --from=angular-build /workspace/sootzani-rs/src/main/resources/static/aa/ /app/sootzani-rs/src/main/resources/static/aa/
 RUN mvn clean package -DskipTests -B -T 1C
 
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 RUN apk add --no-cache wget
-COPY --from=build /app/trusted-taxpayers-rs/target/*.jar app.jar
+COPY --from=build /app/sootzani-rs/target/*.jar app.jar
 RUN addgroup -S spring && adduser -S spring -G spring
 USER spring:spring
 EXPOSE 8080

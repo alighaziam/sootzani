@@ -11,11 +11,11 @@
 
 ## فرانت Angular
 
-- سورس Angular 20 در `trusted-taxpayers-ui/` قرار دارد و رابط فارسی RTL، نمای جدولی/کارتی، جست‌وجو، فیلتر وضعیت، صفحه‌بندی سمت سرور و جزئیات فقط‌خواندنی را ارائه می‌کند.
+- سورس Angular 20 در `sootzani-ui/` قرار دارد و رابط فارسی RTL، نمای جدولی/کارتی، جست‌وجو، فیلتر وضعیت، صفحه‌بندی سمت سرور و جزئیات فقط‌خواندنی را ارائه می‌کند.
 - `UserApiService` فقط از BFFهای موجود `/aa/api/csrf`, `/aa/api/users/search` و `/aa/api/users/{id}` استفاده می‌کند.
 - Angular از XSRF پیش‌فرض خود با cookie برابر `XSRF-TOKEN` و header برابر `X-XSRF-TOKEN` استفاده می‌کند.
 - `npm test` تست قرارداد درخواست صفحه‌بندی‌شده و دریافت CSRF را اجرا می‌کند.
-- `npm run build` خروجی production را می‌سازد و با `scripts/copy-to-spring.js` در `trusted-taxpayers-rs/src/main/resources/static/aa/` کپی می‌کند.
+- `npm run build` خروجی production را می‌سازد و با `scripts/copy-to-spring.js` در `sootzani-rs/src/main/resources/static/aa/` کپی می‌کند.
 - `AaPanelController` مسیر `GET /aa/` را به `/aa/index.html` forward می‌کند. مسیر صفحه و فایل‌های Angular زیر همان زنجیرهٔ امنیتی مرورگر قرار دارند. فایل خطای امن `/aa/error.html` در public assets فرانت نگهداری می‌شود.
 
 ## Build و Compose
@@ -47,4 +47,4 @@
 ## مرز دامنه و داده
 
 - این شاخه همان بک‌اند چندماژولی موجود را حفظ می‌کند؛ A&A از مدل کاربر و persistence موجود استفاده می‌کند.
-- حذف wholesale ماژول‌های `trusted-taxpayers-*` بدون استخراج وابستگی‌های کاربر/نقش و طراحی مهاجرت schema، باعث شکستن BFF و persistence می‌شود. در این PR فقط پنل دستی جایگزین و سرویس frontend تکراری Compose حذف شده‌اند؛ هیچ دیتابیس یا migration عملیاتی تغییر نکرده است.
+- حذف wholesale ماژول‌های `sootzani-*` بدون استخراج وابستگی‌های کاربر/نقش و طراحی مهاجرت schema، باعث شکستن BFF و persistence می‌شود. در این PR فقط پنل دستی جایگزین و سرویس frontend تکراری Compose حذف شده‌اند؛ هیچ دیتابیس یا migration عملیاتی تغییر نکرده است.

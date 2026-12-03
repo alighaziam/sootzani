@@ -20,13 +20,13 @@ The existing `application-test.yml` configures H2 with `MODE=Oracle`, disables F
 Run backend tests from the repository root:
 
 ```bash
-mvn -pl trusted-taxpayers-rs -am test
+mvn -pl sootzani-rs -am test
 ```
 
 Run the tax submission boundary tests:
 
 ```bash
-mvn -pl trusted-taxpayers-rs -am -Dtest=ModianTransferAdapterTest test
+mvn -pl sootzani-rs -am -Dtest=ModianTransferAdapterTest test
 ```
 
 ## Expected scenarios

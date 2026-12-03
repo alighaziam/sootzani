@@ -1,0 +1,46 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: ${APP_DB_URL}
+    username: ${APP_DB_USER}
+    password: ${APP_DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+    hikari:
+      # Don't fail fast if database is not available (wait indefinitely)
+      initialization-fail-timeout: -1
+      # Increase connection timeout to avoid immediate failures
+      connection-timeout: 60000
+      # Don't validate connection on startup
+      validate-on-connect: false
+
+      # Allow lazy initialization
+      auto-commit: false
+  flyway:
+    validate-on-migrate: true
+    clean-disabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      # Use custom naming strategy for Oracle to preserve uppercase table names
+      naming:
+        physical-strategy: ir.sootzani.application.config.OracleNamingStrategy
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+        show_sql: false
+        format_sql: false
+        use_sql_comments: false
+        # Don't validate schema on startup if database is not available
+        jdbc:
+          time_zone: UTC
+        # Skip metadata validation to avoid connection during startup
+        temp:
+          use_jdbc_metadata_defaults: false
+    open-in-view: false
+
+server:
+  port: 8080
+
+

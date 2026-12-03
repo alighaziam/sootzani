@@ -1,4 +1,4 @@
-name: Trusted Taxpayers CI
+name: Sootzani CI
 
 on:
   push:
@@ -27,15 +27,15 @@ jobs:
           node-version: '20'
 
       - name: Install Angular dependencies
-        working-directory: trusted-taxpayers-ui
+        working-directory: sootzani-ui
         run: npm install --no-audit --no-fund
 
       - name: Run Angular unit tests
-        working-directory: trusted-taxpayers-ui
+        working-directory: sootzani-ui
         run: npm test
 
       - name: Build Angular and package static assets for Spring Boot
-        working-directory: trusted-taxpayers-ui
+        working-directory: sootzani-ui
         run: npm run build
 
       - name: Set up Java 17
@@ -46,10 +46,10 @@ jobs:
           cache: maven
 
       - name: Run A&A security flow test
-        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+        run: mvn --batch-mode --no-transfer-progress -pl sootzani-rs -am -Dtest=AaSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
 
       - name: Run A&A OIDC security flow test
-        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaOidcSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+        run: mvn --batch-mode --no-transfer-progress -pl sootzani-rs -am -Dtest=AaOidcSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
 
       - name: Verify all Maven modules
         run: mvn --batch-mode --no-transfer-progress clean verify
@@ -57,11 +57,29 @@ jobs:
       - name: Verify Angular entry point is packaged in the Spring Boot JAR
         shell: bash
         run: |
-          JAR="$(find trusted-taxpayers-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
+          JAR="$(find sootzani-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
           test -n "$JAR"
           jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/index.html'
           jar tf "$JAR" | grep -Fq 'BOOT-INF/classes/static/aa/main-'
           jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/error.html'
+
+      - name: Verify taxpayer and invoice code and SDK are absent from the executable JAR
+        shell: bash
+        run: |
+          JAR="$(find sootzani-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
+          test -n "$JAR"
+          if jar tf "$JAR" | grep -Ei 'BOOT-INF/lib/[^/]*(tpis|tax.*sdk|trusted-tax|modian|tess4j|pdfbox|poi-ooxml)[^/]*\.jar|BOOT-INF/classes/.*(Taxpayer|ElectronicInvoice|InvoiceTransmission|TaxpayerSystemClient|TaxSdkProperties|PacketConverter|OcrUploadController|ImportUploadController|ExternalIntegrationController|AdminServiceController|DraftsController|SubscriptionController|TrustedServiceProviderController|ImportSampleController).*\.class'; then
+            echo "Taxpayer/invoice classes or SDK dependencies remain in the executable JAR"
+            exit 1
+          fi
+          if grep -RniE 'TAX_SDK|TAXPAYER_SYSTEM|TaxpayerSystemClient|tp\.tax\.gov\.ir|ir\.gov\.tax\.tpis' sootzani-rs/src/main/resources --exclude-dir=db/migration; then
+            echo "Taxpayer connection settings remain in runtime resources"
+            exit 1
+          fi
+          if grep -RniE 'ir\.gov\.tax\.tpis|tpis-sdk|tax-sdk' --include='pom.xml' .; then
+            echo "Tax SDK Maven dependency remains"
+            exit 1
+          fi
 
       - name: Validate Docker Compose configuration
         env:
@@ -70,14 +88,6 @@ jobs:
           APP_DB_USER: ci
           APP_DB_PASSWORD: ci-placeholder
           APP_JWT_SECRET: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
-          TAX_SDK_BASE_URL: https://tax.example.test
-          TAX_SDK_MEMORY_ID: ci-memory
-          TAX_SDK_CLIENT_ID: ci-client
-          TAX_SDK_PRIVATE_KEY_FILE: /tmp/ci-private-key.pem
-          TAXPAYER_SYSTEM_URL: https://taxpayer.example.test
-          TAX_CLIENT_ID: ci-tax-client
-          TAX_ORG_KEY_ID: ci-key
-          TAX_ORG_PUBLIC_KEY: ci-public-key
           CORS_ALLOWED_ORIGINS: http://localhost
           OAUTH2_ISSUER_URI: https://idp.example.test
           OAUTH2_JWK_SET_URI: https://idp.example.test/jwks
@@ -91,3 +101,14 @@ jobs:
 
       - name: Build backend container with Angular assets
         run: docker build --file Dockerfile.backend --tag sootzani-aa-ci .
+
+      - name: Verify Docker image contains no taxpayer or invoice SDK
+        shell: bash
+        run: |
+          CID="$(docker create sootzani-aa-ci)"
+          trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
+          docker cp "$CID:/app/app.jar" /tmp/sootzani-image.jar
+          if jar tf /tmp/sootzani-image.jar | grep -Ei 'BOOT-INF/lib/[^/]*(tpis|tax.*sdk|trusted-tax|modian|tess4j|pdfbox|poi-ooxml)[^/]*\.jar|BOOT-INF/classes/.*(Taxpayer|ElectronicInvoice|InvoiceTransmission|TaxpayerSystemClient|TaxSdkProperties|PacketConverter|OcrUploadController|ImportUploadController|ExternalIntegrationController|AdminServiceController|DraftsController|SubscriptionController|TrustedServiceProviderController|ImportSampleController).*\.class'; then
+            echo "Taxpayer/invoice classes or SDK dependencies remain in Docker image"
+            exit 1
+          fi

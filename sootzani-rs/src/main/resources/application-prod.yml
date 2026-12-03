@@ -1,0 +1,65 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${APP_DB_URL}
+    username: ${APP_DB_USER}
+    password: ${APP_DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+    open-in-view: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI}
+          jwk-set-uri: ${OAUTH2_JWK_SET_URI}
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${SPRINGDOC_SWAGGER_UI_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  public-base-url: ${APP_PUBLIC_BASE_URL}
+
+server:
+  port: ${PORT:8080}
+
+# CORS Configuration for Production
+cors:
+  # لیست origins مجاز (با کاما جدا شده)
+  # مثال: https://app.example.com,https://admin.example.com
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+
+# Keep outbound webhooks disabled until an egress proxy with IP pinning is configured.
+service:
+  access:
+    webhook:
+      enabled: ${SERVICE_ACCESS_WEBHOOK_ENABLED:false}
+      allowed-hosts: ${SERVICE_ACCESS_WEBHOOK_ALLOWED_HOSTS:}
