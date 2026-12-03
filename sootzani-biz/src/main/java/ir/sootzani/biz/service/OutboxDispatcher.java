@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.OutboxMessageEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.OutboxMessageRepository;
+import ir.sootzani.infrastructure.jpa.entity.OutboxMessageEntity;
+import ir.sootzani.infrastructure.jpa.repository.OutboxMessageRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

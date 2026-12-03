@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
 import ir.gov.tax.tpis.sdk.transfer.dto.PacketResponse;
 import ir.gov.tax.tpis.sdk.transfer.dto.SyncResponseModel;

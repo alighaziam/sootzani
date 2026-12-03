@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
-import ir.tax.trustedtaxpayers.core.service.BaseServiceImpl;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateFieldEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateFieldRepository;
+import ir.sootzani.core.service.BaseServiceImpl;
+import ir.sootzani.infrastructure.jpa.entity.TemplateFieldEntity;
+import ir.sootzani.infrastructure.jpa.repository.TemplateFieldRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;

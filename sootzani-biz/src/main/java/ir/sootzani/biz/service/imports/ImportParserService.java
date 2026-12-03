@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.biz.service.imports;
+package ir.sootzani.biz.service.imports;
 
-import ir.tax.trustedtaxpayers.beans.dto.tax.NormalizedInvoiceDto;
+import ir.sootzani.beans.dto.tax.NormalizedInvoiceDto;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;

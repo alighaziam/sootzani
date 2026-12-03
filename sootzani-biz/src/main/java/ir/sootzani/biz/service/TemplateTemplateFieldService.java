@@ -1,10 +1,10 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateFieldEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTemplateFieldEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.TemplateTemplateFieldId;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateFieldRepository;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.TemplateTemplateFieldRepository;
+import ir.sootzani.infrastructure.jpa.entity.TemplateFieldEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTemplateFieldEntity;
+import ir.sootzani.infrastructure.jpa.entity.TemplateTemplateFieldId;
+import ir.sootzani.infrastructure.jpa.repository.TemplateFieldRepository;
+import ir.sootzani.infrastructure.jpa.repository.TemplateTemplateFieldRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

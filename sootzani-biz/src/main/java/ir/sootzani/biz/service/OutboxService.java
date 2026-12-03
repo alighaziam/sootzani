@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.biz.service;
+package ir.sootzani.biz.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.OutboxMessageEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.OutboxMessageRepository;
+import ir.sootzani.infrastructure.jpa.entity.OutboxMessageEntity;
+import ir.sootzani.infrastructure.jpa.repository.OutboxMessageRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.OffsetDateTime;
