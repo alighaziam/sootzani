@@ -146,6 +146,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(criteria())
       });
+      if (response.redirected) throw new Error('نشست پنل منقضی شده است؛ برای ورود دوباره صفحه را تازه‌سازی کنید.');
       if (!response.ok) throw responseError(response);
       const contentType = response.headers.get('content-type') || '';
       if (!contentType.includes('application/json')) throw new Error('پاسخ سرویس JSON نیست؛ مسیر ورود یا نشست را بررسی کنید.');
@@ -204,6 +205,7 @@
     $('detail-fields').innerHTML = '<p class="empty-state">در حال دریافت اطلاعات…</p>';
     try {
       const response = await apiFetch(API + '/' + encodeURIComponent(id));
+      if (response.redirected) throw new Error('نشست پنل منقضی شده است؛ برای ورود دوباره صفحه را تازه‌سازی کنید.');
       if (!response.ok) throw responseError(response);
       const user = await response.json();
       const name = user.username || 'کاربر';
