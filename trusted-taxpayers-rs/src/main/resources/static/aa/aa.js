@@ -1,21 +1,24 @@
 (() => {
   'use strict';
   const API = '/api/users';
-  const $ = (id) => document.getElementById(id);
-  const state = { page: 0, size: 20, q: '', status: '', view: 'table', sortBy: 'username', asc: true, total: null, items: [], loading: false };
-  const labels = { ACTIVE: 'فعال', INACTIVE: 'غیرفعال', PENDING: 'در انتظار', UNKNOWN: 'نامشخص' };
+  const $ = id => document.getElementById(id);
+  const state = { page: 0, size: 20, q: '', status: '', view: 'table', sortBy: 'username', asc: true, total: null, items: [], loading: false, userId: null, requestId: 0 };
+  const labels = { ACTIVE: 'فعال', INACTIVE: 'غیرفعال', PENDING: 'در انتظار' };
 
   function readUrl() {
     const p = new URLSearchParams(location.search);
-    state.page = Math.max(0, Number.parseInt(p.get('page') || '0', 10) || 0);
-    state.size = [10, 20, 50].includes(Number(p.get('size'))) ? Number(p.get('size')) : 20;
+    const page = Number.parseInt(p.get('page') || '0', 10);
+    state.page = Number.isInteger(page) && page >= 0 ? page : 0;
+    const size = Number(p.get('size'));
+    state.size = [10, 20, 50].includes(size) ? size : 20;
     state.q = p.get('q') || '';
     state.status = ['ACTIVE', 'INACTIVE', 'PENDING'].includes(p.get('status')) ? p.get('status') : '';
     state.view = p.get('view') === 'cards' ? 'cards' : 'table';
     state.sortBy = p.get('sortBy') || 'username';
     state.asc = p.get('asc') !== 'false';
+    state.userId = p.get('userId') || null;
   }
-  function writeUrl() {
+  function writeUrl(replace = false) {
     const p = new URLSearchParams();
     if (state.page) p.set('page', String(state.page));
     if (state.size !== 20) p.set('size', String(state.size));
@@ -24,14 +27,16 @@
     if (state.view !== 'table') p.set('view', state.view);
     if (state.sortBy !== 'username') p.set('sortBy', state.sortBy);
     if (!state.asc) p.set('asc', 'false');
-    history.pushState(null, '', location.pathname + (p.size ? '?' + p.toString() : ''));
+    if (state.userId) p.set('userId', state.userId);
+    const next = location.pathname + (p.size ? '?' + p.toString() : '');
+    history[replace ? 'replaceState' : 'pushState']({ aa: true }, '', next);
   }
-  function filters() {
+  function criteria() {
     const result = [];
-    if (state.q.trim()) {
-      result.push({ key: 'username', operand: 'LIKE', value: state.q.trim() });
-      // The backend accepts a list of AND criteria. Search is therefore deliberately
-      // scoped to username until the API exposes an OR-capable search contract.
+    const query = state.q.trim();
+    if (query) {
+      const isEmail = query.includes('@');
+      result.push({ key: isEmail ? 'email' : 'username', operand: 'LIKE', value: query });
     }
     if (state.status) result.push({ key: 'status', operand: '=', value: state.status });
     return result;
@@ -39,73 +44,130 @@
   function escapeText(value) {
     return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
-  function statusPill(status) {
-    const key = labels[status] ? status : 'UNKNOWN';
-    return '<span class="pill ' + key.toLowerCase() + '">' + labels[key] + '</span>';
+  function initials(username) {
+    const parts = String(username || '?').trim().split(/[._\s-]+/).filter(Boolean);
+    return (parts.length > 1 ? parts[0][0] + parts[1][0] : parts[0].slice(0, 2)).toUpperCase();
   }
-  function setFeedback(message, error = false) {
+  function avatar(username) {
+    return '<span class="avatar" aria-hidden="true">' + escapeText(initials(username)) + '</span>';
+  }
+  function statusPill(status) {
+    const known = Object.prototype.hasOwnProperty.call(labels, status);
+    const key = known ? status : '';
+    return '<span class="pill ' + key.toLowerCase() + '">' + escapeText(known ? labels[key] : (status || 'نامشخص')) + '</span>';
+  }
+  function accountPill(active) {
+    return active ? '<span class="pill active">حساب فعال</span>' : '<span class="pill inactive">حساب غیرفعال</span>';
+  }
+  function setFeedback(message, type = '') {
     $('feedback').textContent = message;
-    $('feedback').classList.toggle('error', error);
+    $('feedback').className = 'feedback' + (type ? ' ' + type : '');
+  }
+  function csrfToken() {
+    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+  async function apiFetch(url, options = {}) {
+    const headers = new Headers(options.headers || {});
+    headers.set('Accept', 'application/json');
+    const token = csrfToken();
+    if (token && options.method && !['GET', 'HEAD', 'OPTIONS'].includes(options.method.toUpperCase())) headers.set('X-XSRF-TOKEN', token);
+    return fetch(url, { credentials: 'same-origin', ...options, headers });
+  }
+  function responseError(response) {
+    if (response.status === 401) return new Error('احراز هویت معتبر نیست یا توکن/نشست منقضی شده است (401).');
+    if (response.status === 403) return new Error('احراز هویت انجام شده، اما مجوز ADMIN برای مدیریت کاربران وجود ندارد (403).');
+    if (response.status === 404) return new Error('کاربر یا منبع درخواستی پیدا نشد (404).');
+    if (response.redirected) return new Error('سرویس به مسیر ورود هدایت شد؛ نشست فعلی برای API معتبر نیست.');
+    return new Error('درخواست سرویس ناموفق بود. کد پاسخ: ' + response.status);
   }
   function normalizeResponse(data) {
-    if (Array.isArray(data)) return { items: data, total: null, page: state.page, size: state.size };
-    if (data && Array.isArray(data.items)) return data;
-    throw new Error('ساختار پاسخ سرویس کاربران قابل شناسایی نیست.');
+    if (!data || !Array.isArray(data.items)) throw new Error('ساختار پاسخ سرویس کاربران با قرارداد SearchResult سازگار نیست.');
+    return data;
   }
   async function loadUsers() {
-    if (state.loading) return;
+    if (state.userId) return;
+    const requestId = ++state.requestId;
     state.loading = true;
     setFeedback('در حال دریافت کاربران…');
-    $('user-rows').innerHTML = '<tr><td colspan="5" class="empty-state">در حال بارگذاری…</td></tr>';
+    $('user-rows').innerHTML = '<tr><td colspan="6" class="empty-state">در حال بارگذاری…</td></tr>';
+    $('card-view').innerHTML = '<p class="empty-state">در حال بارگذاری…</p>';
     try {
-      const url = API + '/search?page=' + state.page + '&size=' + state.size + '&sortBy=' + encodeURIComponent(state.sortBy) + '&asc=' + state.asc;
-      const response = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(filters()) });
-      if (response.status === 401) throw new Error('برای مشاهده کاربران وارد سامانه شوید (401).');
-      if (response.status === 403) throw new Error('دسترسی به مدیریت کاربران برای حساب شما مجاز نیست (403).');
-      if (!response.ok) throw new Error('دریافت کاربران ناموفق بود. کد پاسخ: ' + response.status);
+      const query = new URLSearchParams({ page: String(state.page), size: String(state.size), sortBy: state.sortBy, asc: String(state.asc) });
+      const response = await apiFetch(API + '/search?' + query.toString(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(criteria())
+      });
+      if (!response.ok) throw responseError(response);
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) throw new Error('پاسخ سرویس JSON نیست؛ مسیر ورود یا نشست را بررسی کنید.');
       const data = normalizeResponse(await response.json());
+      if (requestId !== state.requestId) return;
       state.items = data.items;
-      state.total = Number.isFinite(Number(data.total)) ? Number(data.total) : null;
+      state.total = data.total !== null && data.total !== undefined && Number.isFinite(Number(data.total)) ? Number(data.total) : null;
+      if (Number.isInteger(Number(data.page)) && Number(data.page) >= 0) state.page = Number(data.page);
+      if (Number.isInteger(Number(data.size)) && Number(data.size) > 0) state.size = Number(data.size);
       render();
-      setFeedback(state.items.length ? 'اطلاعات کاربران با موفقیت دریافت شد.' : 'کاربری با این مشخصات پیدا نشد.');
+      setFeedback(state.items.length ? 'اطلاعات کاربران دریافت شد.' : 'کاربری با این مشخصات پیدا نشد.', state.items.length ? 'success' : '');
     } catch (error) {
+      if (requestId !== state.requestId) return;
       state.items = [];
       state.total = null;
       render();
-      setFeedback(error.message || 'ارتباط با سرویس کاربران برقرار نشد.', true);
-    } finally { state.loading = false; }
+      setFeedback(error.message || 'ارتباط با سرویس کاربران برقرار نشد.', 'error');
+    } finally {
+      if (requestId === state.requestId) state.loading = false;
+    }
   }
   function render() {
     $('search').value = state.q;
     $('status').value = state.status;
     $('size').value = String(state.size);
-    document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+    document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === state.view)));
     $('table-view').hidden = state.view !== 'table';
     $('card-view').hidden = state.view !== 'cards';
-    $('result-count').textContent = state.total === null ? '' : state.total.toLocaleString('fa-IR') + ' نتیجه';
-    const rows = state.items.map(u => '<tr><td class="user-name">' + escapeText(u.username) + '</td><td><bdi class="email">' + escapeText(u.email) + '</bdi></td><td>' + statusPill(u.status) + '</td><td>' + (u.active ? '<span class="pill active">فعال</span>' : '<span class="pill inactive">غیرفعال</span>') + '</td><td><button class="link-button" data-detail="' + escapeText(u.id) + '">مشاهده جزئیات</button></td></tr>').join('');
-    $('user-rows').innerHTML = rows || '<tr><td colspan="5" class="empty-state">نتیجه‌ای برای نمایش وجود ندارد.</td></tr>';
-    $('card-view').innerHTML = state.items.map(u => '<article class="user-card"><div><h3>' + escapeText(u.username) + '</h3><p><bdi class="email">' + escapeText(u.email) + '</bdi></p></div><div class="card-foot">' + statusPill(u.status) + '<button class="link-button" data-detail="' + escapeText(u.id) + '">جزئیات</button></div></article>').join('') || '<div class="empty-state">نتیجه‌ای برای نمایش وجود ندارد.</div>';
+    $('result-count').textContent = state.total === null ? '' : state.total.toLocaleString('fa-IR') + ' کاربر';
+    $('summary-total').textContent = state.total === null ? '—' : state.total.toLocaleString('fa-IR');
+    $('summary-page').textContent = (state.page + 1).toLocaleString('fa-IR');
+    $('summary-note').textContent = state.total === null ? 'تعداد کل از API دریافت نشده است.' : 'تعداد کل بر اساس پاسخ سرور';
+    const rows = state.items.map(user => '<tr><td><div class="user-cell">' + avatar(user.username) + '<span class="user-name">' + escapeText(user.username || '—') + '</span></div></td><td><bdi class="email">' + escapeText(user.email || '—') + '</bdi></td><td>' + statusPill(user.status) + '</td><td>' + accountPill(Boolean(user.active)) + '</td><td><bdi class="id-value">' + escapeText(user.id || '—') + '</bdi></td><td><button class="link-button" type="button" data-detail="' + escapeText(user.id) + '">مشاهده جزئیات</button></td></tr>').join('');
+    $('user-rows').innerHTML = rows || '<tr><td colspan="6" class="empty-state">نتیجه‌ای برای نمایش وجود ندارد.</td></tr>';
+    $('card-view').innerHTML = state.items.map(user => '<article class="user-card"><div class="card-user">' + avatar(user.username) + '<div><h3>' + escapeText(user.username || '—') + '</h3><p><bdi class="email">' + escapeText(user.email || '—') + '</bdi></p></div></div><div class="card-foot">' + statusPill(user.status) + '<button class="link-button" type="button" data-detail="' + escapeText(user.id) + '">مشاهده جزئیات</button></div></article>').join('') || '<p class="empty-state">نتیجه‌ای برای نمایش وجود ندارد.</p>';
     const pageCount = state.total === null ? null : Math.max(1, Math.ceil(state.total / state.size));
     $('previous').disabled = state.page <= 0;
     $('next').disabled = pageCount === null ? state.items.length < state.size : state.page + 1 >= pageCount;
-    const last = pageCount === null ? state.page + (state.items.length === state.size ? 1 : 0) : pageCount - 1;
-    const start = Math.max(0, Math.min(state.page - 2, last - 4));
-    $('page-numbers').innerHTML = Array.from({length: Math.max(1, Math.min(5, last + 1))}, (_, i) => start + i).map(n => '<button class="page-number" type="button" data-page="' + n + '"' + (n === state.page ? ' aria-current="page"' : '') + '>' + (n + 1).toLocaleString('fa-IR') + '</button>').join('');
+    const lastPage = pageCount === null ? state.page + (state.items.length === state.size ? 1 : 0) : pageCount - 1;
+    const firstPage = Math.max(0, Math.min(state.page - 2, lastPage - 4));
+    const visiblePages = Math.max(1, Math.min(5, lastPage + 1));
+    $('page-numbers').innerHTML = Array.from({ length: visiblePages }, (_, index) => firstPage + index).map(page => '<button class="page-number" type="button" data-page="' + page + '"' + (page === state.page ? ' aria-current="page"' : '') + '>' + (page + 1).toLocaleString('fa-IR') + '</button>').join('');
     $('page-summary').textContent = state.total === null ? 'تعداد کل از سرویس گزارش نشده است' : ((state.page * state.size + (state.items.length ? 1 : 0)).toLocaleString('fa-IR') + ' تا ' + Math.min((state.page + 1) * state.size, state.total).toLocaleString('fa-IR') + ' از ' + state.total.toLocaleString('fa-IR'));
   }
   async function showDetail(id) {
-    $('detail-panel').hidden = false;
-    $('detail-content').textContent = 'در حال دریافت اطلاعات…';
-    $('detail-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!id) return;
+    state.userId = id;
+    writeUrl();
+    await loadDetail(id);
+  }
+  async function loadDetail(id) {
+    $('list-page').hidden = true;
+    $('detail-page').hidden = false;
+    $('detail-title').textContent = 'جزئیات کاربر';
+    $('detail-summary').innerHTML = '<p class="empty-state">در حال دریافت اطلاعات…</p>';
+    $('detail-fields').innerHTML = '<p class="empty-state">در حال دریافت اطلاعات…</p>';
     try {
-      const response = await fetch(API + '/' + encodeURIComponent(id), { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
-      if (!response.ok) throw new Error(response.status === 403 ? 'اجازه مشاهده این کاربر را ندارید.' : 'دریافت جزئیات ناموفق بود (' + response.status + ').');
-      const u = await response.json();
-      const fields = [['شناسه', u.id], ['نام کاربری', u.username], ['ایمیل', u.email], ['وضعیت', labels[u.status] || u.status || 'نامشخص'], ['حساب کاربری', u.active ? 'فعال' : 'غیرفعال']];
-      $('detail-content').innerHTML = fields.map(([name, value]) => '<div class="detail-item"><span>' + escapeText(name) + '</span><strong>' + escapeText(value) + '</strong></div>').join('');
-      $('detail-title').textContent = 'جزئیات ' + (u.username || 'کاربر');
-    } catch (e) { $('detail-content').textContent = e.message; }
+      const response = await apiFetch(API + '/' + encodeURIComponent(id));
+      if (!response.ok) throw responseError(response);
+      const user = await response.json();
+      const name = user.username || 'کاربر';
+      $('detail-title').textContent = 'جزئیات ' + name;
+      $('detail-summary').innerHTML = avatar(name) + '<div class="summary-user"><strong>' + escapeText(name) + '</strong><span>شناسه: <bdi>' + escapeText(user.id || id) + '</bdi></span></div><div class="summary-meta"><span>ایمیل</span><strong><bdi>' + escapeText(user.email || 'ثبت نشده') + '</bdi></strong></div><div class="summary-meta"><span>وضعیت</span><strong>' + statusPill(user.status) + '</strong></div><div class="summary-meta"><span>حساب</span><strong>' + accountPill(Boolean(user.active)) + '</strong></div>';
+      const fields = [['شناسه کاربر', user.id], ['نام کاربری', user.username], ['ایمیل', user.email], ['وضعیت کاربر', labels[user.status] || user.status], ['وضعیت حساب', user.active ? 'فعال' : 'غیرفعال']];
+      $('detail-fields').innerHTML = fields.map(([label, value]) => '<div class="readonly-field"><span>' + escapeText(label) + '</span><strong>' + escapeText(value || 'ثبت نشده') + '</strong></div>').join('');
+    } catch (error) {
+      $('detail-summary').innerHTML = '<p class="empty-state">' + escapeText(error.message || 'دریافت جزئیات ناموفق بود.') + '</p>';
+      $('detail-fields').innerHTML = '<p class="empty-state">اطلاعات قابل نمایش نیست.</p>';
+    }
   }
   function change(patch, resetPage = true) {
     Object.assign(state, patch);
@@ -113,21 +175,45 @@
     writeUrl();
     loadUsers();
   }
-  document.addEventListener('click', e => {
-    const detail = e.target.closest('[data-detail]');
+  function showListFromHistory() {
+    state.userId = null;
+    $('detail-page').hidden = true;
+    $('list-page').hidden = false;
+    loadUsers();
+  }
+  document.addEventListener('click', event => {
+    const detail = event.target.closest('[data-detail]');
     if (detail) showDetail(detail.dataset.detail);
-    const page = e.target.closest('[data-page]');
+    const page = event.target.closest('[data-page]');
     if (page) change({ page: Number(page.dataset.page) }, false);
   });
-  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => change({ view: b.dataset.view }, false)));
-  $('search').addEventListener('input', e => { clearTimeout(window.__aaSearchDelay); window.__aaSearchDelay = setTimeout(() => change({ q: e.target.value }), 350); });
-  $('status').addEventListener('change', e => change({ status: e.target.value }));
-  $('size').addEventListener('change', e => change({ size: Number(e.target.value) }));
+  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => change({ view: button.dataset.view }, false)));
+  let searchTimer;
+  $('search').addEventListener('input', event => {
+    clearTimeout(searchTimer);
+    const value = event.target.value;
+    searchTimer = setTimeout(() => change({ q: value }), 300);
+  });
+  $('status').addEventListener('change', event => change({ status: event.target.value }));
+  $('size').addEventListener('change', event => change({ size: Number(event.target.value) }));
   $('reset').addEventListener('click', () => change({ q: '', status: '', size: 20 }));
   $('previous').addEventListener('click', () => { if (state.page > 0) change({ page: state.page - 1 }, false); });
   $('next').addEventListener('click', () => { if (!$('next').disabled) change({ page: state.page + 1 }, false); });
-  $('close-detail').addEventListener('click', () => { $('detail-panel').hidden = true; });
-  window.addEventListener('popstate', () => { readUrl(); loadUsers(); });
+  $('back-to-list').addEventListener('click', () => {
+    if (history.state && history.state.aa) history.back();
+    else {
+      state.userId = null;
+      writeUrl(true);
+      showListFromHistory();
+    }
+  });
+  window.addEventListener('popstate', () => {
+    readUrl();
+    if (state.userId) loadDetail(state.userId);
+    else showListFromHistory();
+  });
   readUrl();
-  loadUsers();
+  render();
+  if (state.userId) loadDetail(state.userId);
+  else loadUsers();
 })();
