@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;

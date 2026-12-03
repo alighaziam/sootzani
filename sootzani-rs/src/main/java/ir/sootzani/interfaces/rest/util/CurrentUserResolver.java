@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.Authentication;

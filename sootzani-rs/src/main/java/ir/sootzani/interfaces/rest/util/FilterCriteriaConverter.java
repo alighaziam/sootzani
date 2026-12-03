@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.core.spec.FilterRequest;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.core.spec.FilterRequest;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ public final class FilterCriteriaConverter {
         }
         return filters.stream()
                 .map(f -> {
-                    var strategy = ir.tax.trustedtaxpayers.interfaces.rest.util.filter.FilterStrategyRegistry.resolve(f.getOperand());
+                    var strategy = ir.sootzani.interfaces.rest.util.filter.FilterStrategyRegistry.resolve(f.getOperand());
                     String operand = strategy.normalizedOperand();
                     String value = strategy.normalizeValue(f.getValue());
                     return new FilterCriterionDto(f.getKey(), operand, value);

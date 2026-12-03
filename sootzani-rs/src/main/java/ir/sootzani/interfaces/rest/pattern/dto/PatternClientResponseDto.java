@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.pattern.dto;
+package ir.sootzani.interfaces.rest.pattern.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;

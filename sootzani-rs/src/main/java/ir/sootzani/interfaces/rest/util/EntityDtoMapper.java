@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
 /**
  * Author: Behzad Farajpour
@@ -6,8 +6,8 @@ package ir.tax.trustedtaxpayers.interfaces.rest.util;
  * Email: farajpour-b@hamfekrangroup.ir
  */
 
-import ir.tax.trustedtaxpayers.core.entity.BaseEntity;
-import ir.tax.trustedtaxpayers.core.util.UuidStringConverter;
+import ir.sootzani.core.entity.BaseEntity;
+import ir.sootzani.core.util.UuidStringConverter;
 
 import java.util.UUID;
 
