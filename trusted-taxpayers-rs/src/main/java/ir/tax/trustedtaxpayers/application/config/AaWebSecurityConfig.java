@@ -68,16 +68,13 @@ public class AaWebSecurityConfig {
             HttpSecurity http,
             JwtAuthFilter jwtAuthFilter) throws Exception {
 
-        http.securityMatcher("/api/users/**", "/api/v1/users/**", "/api/aa/**")
+        http.securityMatcher("/api/users/**", "/api/v1/users/**")
                 .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
                 .exceptionHandling(exception -> exception
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
-                .csrf(csrf -> csrf
-                        .csrfTokenRepository(csrfTokenRepository())
-                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
-                        .requireCsrfProtectionMatcher(aaCsrfMatcher()))
+                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .csrf(org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer::disable)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
