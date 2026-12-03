@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util.filter;
+package ir.sootzani.interfaces.rest.util.filter;
 
 import java.util.List;
 

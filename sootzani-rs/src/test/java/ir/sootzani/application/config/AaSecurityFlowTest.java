@@ -1,9 +1,9 @@
-package ir.tax.trustedtaxpayers.application.config;
+package ir.sootzani.application.config;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
-import ir.tax.trustedtaxpayers.application.security.JwtService;
-import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
+import ir.sootzani.application.security.JwtService;
+import ir.sootzani.externalService.config.TaxpayerSystemConfigProperties;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
