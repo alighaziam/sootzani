@@ -27,15 +27,15 @@ jobs:
           node-version: '20'
 
       - name: Install Angular dependencies
-        working-directory: trusted-taxpayers-ui
+        working-directory: sootzani-ui
         run: npm install --no-audit --no-fund
 
       - name: Run Angular unit tests
-        working-directory: trusted-taxpayers-ui
+        working-directory: sootzani-ui
         run: npm test
 
       - name: Build Angular and package static assets for Spring Boot
-        working-directory: trusted-taxpayers-ui
+        working-directory: sootzani-ui
         run: npm run build
 
       - name: Set up Java 17
@@ -46,10 +46,10 @@ jobs:
           cache: maven
 
       - name: Run A&A security flow test
-        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+        run: mvn --batch-mode --no-transfer-progress -pl sootzani-rs -am -Dtest=AaSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
 
       - name: Run A&A OIDC security flow test
-        run: mvn --batch-mode --no-transfer-progress -pl trusted-taxpayers-rs -am -Dtest=AaOidcSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
+        run: mvn --batch-mode --no-transfer-progress -pl sootzani-rs -am -Dtest=AaOidcSecurityFlowTest -Dsurefire.failIfNoSpecifiedTests=false test
 
       - name: Verify all Maven modules
         run: mvn --batch-mode --no-transfer-progress clean verify
@@ -57,7 +57,7 @@ jobs:
       - name: Verify Angular entry point is packaged in the Spring Boot JAR
         shell: bash
         run: |
-          JAR="$(find trusted-taxpayers-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
+          JAR="$(find sootzani-rs/target -maxdepth 1 -type f -name '*.jar' ! -name '*.jar.original' | head -n 1)"
           test -n "$JAR"
           jar tf "$JAR" | grep -Fxq 'BOOT-INF/classes/static/aa/index.html'
           jar tf "$JAR" | grep -Fq 'BOOT-INF/classes/static/aa/main-'
