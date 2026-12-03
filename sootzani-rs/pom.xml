@@ -290,7 +290,6 @@
                     <parameters>true</parameters>
                     <excludes>
                         <!-- Exclude embedded external SDK sources from compilation (defensive patterns) -->
-                        <exclude>ir/tax/sootzani/external/**</exclude>
                         <exclude>**/external/**</exclude>
                         <exclude>**/external/**/*.java</exclude>
                     </excludes>
@@ -356,54 +355,6 @@
         </plugins>
     </build>
     <profiles>
-        <profile>
-            <id>tpis-sample-tests</id>
-            <properties>
-                <packaging.type>jar</packaging.type>
-            </properties>
-            <build>
-                <resources>
-                    <resource>
-                        <directory>src/main/resources</directory>
-                    </resource>
-                </resources>
-                <plugins>
-                    <plugin>
-                        <groupId>org.codehaus.mojo</groupId>
-                        <artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.5.0</version>
-                        <executions>
-                            <execution>
-                                <id>add-sample-test-source</id>
-                                <phase>generate-test-sources</phase>
-                                <goals>
-                                    <goal>add-test-source</goal>
-                                </goals>
-                                <configuration>
-                                    <sources>
-                                        <source>${project.basedir}/src/test/java/ir/gov/tax/tpis/sdk</source>
-                                    </sources>
-                                </configuration>
-                            </execution>
-                            <execution>
-                                <id>add-sample-test-resources</id>
-                                <phase>generate-test-resources</phase>
-                                <goals>
-                                    <goal>add-test-resource</goal>
-                                </goals>
-                                <configuration>
-                                    <resources>
-                                        <resource>
-                                            <directory>${project.basedir}/src/test/resources</directory>
-                                        </resource>
-                                    </resources>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
         <profile>
             <id>glassfish-test</id>
             <properties>

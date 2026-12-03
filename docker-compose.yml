@@ -5,7 +5,7 @@ services:
   # Note: For production, use Oracle Cloud Free Tier or a managed database
   oracle-db:
     image: container-registry.oracle.com/database/express:23.3.0.0
-    container_name: tsp-oracle-db
+    container_name: sootzani-oracle-db
     environment:
       ORACLE_PWD: ${ORACLE_PWD:?Set a strong Oracle administrative password}
       ORACLE_CHARACTERSET: AL32UTF8
@@ -20,12 +20,12 @@ services:
       retries: 5
       start_period: 60s
     networks:
-      - tsp-network
+      - sootzani-network
 
   # Redis (optional, for caching)
   redis:
     image: redis:7-alpine
-    container_name: tsp-redis
+    container_name: sootzani-redis
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
@@ -37,14 +37,14 @@ services:
       timeout: 3s
       retries: 3
     networks:
-      - tsp-network
+      - sootzani-network
 
   # Backend API
   backend:
     build:
       context: .
       dockerfile: Dockerfile.backend
-    container_name: tsp-backend
+    container_name: sootzani-backend
     environment:
       # Database configuration
       APP_DB_URL: ${APP_DB_URL:?Set the Oracle JDBC URL}
@@ -97,7 +97,7 @@ services:
       retries: 3
       start_period: 60s
     networks:
-      - tsp-network
+      - sootzani-network
     restart: unless-stopped
 
 
@@ -106,6 +106,6 @@ volumes:
   redis-data:
 
 networks:
-  tsp-network:
+  sootzani-network:
     driver: bridge
 

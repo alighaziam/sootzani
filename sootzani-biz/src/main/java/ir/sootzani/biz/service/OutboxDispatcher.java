@@ -21,11 +21,8 @@ public class OutboxDispatcher {
     private final KafkaTemplate<String, String> kafkaTemplate;
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OutboxDispatcher.class);
 
-    @Value("${application.kafka.topics.main:tsp.events}")
+    @Value("${application.kafka.topics.main:sootzani.events}")
     private String mainTopic;
-
-    @Value("${application.kafka.topics.pattern-submission:pattern-submissions}")
-    private String patternSubmissionTopic;
 
     // هر 5 ثانیه پیام‌های Due را ارسال می‌کند
     @Scheduled(fixedDelayString = "${application.outbox.dispatcher.fixed-delay-ms:5000}")
@@ -77,9 +74,6 @@ public class OutboxDispatcher {
     }
 
     private String resolveTopic(String eventType) {
-        if ("PATTERN_SUBMISSION".equalsIgnoreCase(eventType)) {
-            return patternSubmissionTopic;
-        }
         return mainTopic;
     }
 }

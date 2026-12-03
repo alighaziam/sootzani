@@ -17,7 +17,7 @@ spring:
       connection-test-query: SELECT 1 FROM DUAL
       leak-detection-threshold: 60000
       register-mbeans: true
-      pool-name: TspHikariPool
+      pool-name: SootzaniHikariPool
   jpa:
     hibernate:
       ddl-auto: validate
@@ -43,7 +43,6 @@ spring:
   cache:
     type: redis
     cache-names:
-      - templates
       - users
       - settings
   thymeleaf:
@@ -63,7 +62,7 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
     consumer:
-      group-id: ${KAFKA_CONSUMER_GROUP_ID:tsp-service}
+      group-id: ${KAFKA_CONSUMER_GROUP_ID:sootzani-service}
       auto-offset-reset: earliest
       enable-auto-commit: false
   data:
