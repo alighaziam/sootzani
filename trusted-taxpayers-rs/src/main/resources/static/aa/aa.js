@@ -169,11 +169,12 @@
       $('detail-fields').innerHTML = '<p class="empty-state">اطلاعات قابل نمایش نیست.</p>';
     }
   }
-  function change(patch, resetPage = true) {
+  function change(patch, resetPage = true, reload = true) {
     Object.assign(state, patch);
     if (resetPage) state.page = 0;
     writeUrl();
-    loadUsers();
+    if (reload) loadUsers();
+    else render();
   }
   function showListFromHistory() {
     state.userId = null;
@@ -187,7 +188,7 @@
     const page = event.target.closest('[data-page]');
     if (page) change({ page: Number(page.dataset.page) }, false);
   });
-  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => change({ view: button.dataset.view }, false)));
+  document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => change({ view: button.dataset.view }, false, false)));
   let searchTimer;
   $('search').addEventListener('input', event => {
     clearTimeout(searchTimer);
