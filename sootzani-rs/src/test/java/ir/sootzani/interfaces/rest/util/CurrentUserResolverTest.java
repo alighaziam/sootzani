@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.util;
+package ir.sootzani.interfaces.rest.util;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;

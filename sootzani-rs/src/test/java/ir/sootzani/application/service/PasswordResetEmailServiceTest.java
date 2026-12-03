@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.mail.SimpleMailMessage;

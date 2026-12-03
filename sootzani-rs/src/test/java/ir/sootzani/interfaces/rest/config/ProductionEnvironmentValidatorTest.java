@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.config;
+package ir.sootzani.interfaces.rest.config;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.env.MockEnvironment;

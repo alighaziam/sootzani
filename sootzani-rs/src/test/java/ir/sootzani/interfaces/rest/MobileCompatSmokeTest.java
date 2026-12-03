@@ -1,8 +1,8 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import ir.gov.tax.tpis.sdk.content.api.TaxApi;
-import ir.tax.trustedtaxpayers.application.security.JwtService;
-import ir.tax.trustedtaxpayers.config.TaxSdkProperties;
+import ir.sootzani.application.security.JwtService;
+import ir.sootzani.config.TaxSdkProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
