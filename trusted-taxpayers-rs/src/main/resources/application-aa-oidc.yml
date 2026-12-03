@@ -13,9 +13,6 @@ spring:
         provider:
           tsp-provider:
             issuer-uri: ${OAUTH2_ISSUER_URI}
-  session:
-    timeout: ${AA_SESSION_TIMEOUT:30m}
-
 server:
   servlet:
     session:
