@@ -49,29 +49,6 @@
         </plugins>
     </build>
     <dependencies>
-        <!-- Tax Collect Data SDK Dependencies -->
-        <dependency>
-            <groupId>ir.sootzani.sdk</groupId>
-            <artifactId>content</artifactId>
-            <version>${tax.sdk.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../java/content-${tax.sdk.version}.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>ir.sootzani.sdk</groupId>
-            <artifactId>transfer</artifactId>
-            <version>${tax.sdk.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../java/transfer-${tax.sdk.version}.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>ir.sootzani.sdk</groupId>
-            <artifactId>utils</artifactId>
-            <version>${tax.sdk.version}</version>
-            <scope>system</scope>
-            <systemPath>${project.basedir}/../java/utils-${tax.sdk.version}.jar</systemPath>
-        </dependency>
-        
         <!-- Jakarta Validation API -->
         <dependency>
             <groupId>jakarta.validation</groupId>
