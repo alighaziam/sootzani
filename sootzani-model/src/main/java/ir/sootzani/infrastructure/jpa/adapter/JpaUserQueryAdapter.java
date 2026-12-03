@@ -1,13 +1,13 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.adapter;
+package ir.sootzani.infrastructure.jpa.adapter;
 
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.application.SearchResult;
-import ir.tax.trustedtaxpayers.beans.model.UserSummary;
-import ir.tax.trustedtaxpayers.model.ports.UserQueryPort;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.UserEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserRepository;
-import ir.tax.trustedtaxpayers.core.spec.BaseSpecification;
-import ir.tax.trustedtaxpayers.core.spec.FilterRequest;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.application.SearchResult;
+import ir.sootzani.beans.model.UserSummary;
+import ir.sootzani.model.ports.UserQueryPort;
+import ir.sootzani.infrastructure.jpa.entity.UserEntity;
+import ir.sootzani.infrastructure.jpa.repository.UserRepository;
+import ir.sootzani.core.spec.BaseSpecification;
+import ir.sootzani.core.spec.FilterRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;

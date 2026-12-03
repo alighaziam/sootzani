@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.util;
+package ir.sootzani.core.util;
 
 import java.util.Base64;
 import java.util.UUID;

@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.core.util;
+package ir.sootzani.core.util;
 
 import java.security.SecureRandom;
 import java.util.Base64;

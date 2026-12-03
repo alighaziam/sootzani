@@ -2,7 +2,7 @@ package config;
 
 /*
 @EnableJpaRepositories(basePackages = {"r.tax.trustedtaxpayers.infrastructure.jpa.repository"})
-@EntityScan(value = {"ir.tax.trustedtaxpayers.infrastructure.jpa.entity"})
+@EntityScan(value = {"ir.sootzani.infrastructure.jpa.entity"})
 @EnableTransactionManagement
 @Profile("glassfish-test & glassfish-demo & glassfish-main")
 */

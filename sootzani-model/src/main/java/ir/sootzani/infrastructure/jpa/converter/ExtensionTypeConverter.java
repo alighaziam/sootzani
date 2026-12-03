@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.infrastructure.jpa.converter;
+package ir.sootzani.infrastructure.jpa.converter;
 
-import ir.tax.trustedtaxpayers.enums.ExtensionType;
+import ir.sootzani.enums.ExtensionType;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
