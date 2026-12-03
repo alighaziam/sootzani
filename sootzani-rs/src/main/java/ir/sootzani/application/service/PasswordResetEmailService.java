@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.service;
+package ir.sootzani.application.service;
 
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.env.Environment;

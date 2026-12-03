@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.security;
+package ir.sootzani.application.security;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,7 +1,7 @@
-package ir.tax.trustedtaxpayers.application.util;
+package ir.sootzani.application.util;
 
 import ir.gov.tax.tpis.sdk.transfer.dto.PacketDto;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
+import ir.sootzani.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;

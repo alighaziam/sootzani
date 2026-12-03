@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.config;
+package ir.sootzani.config;
 
 import io.github.bucket4j.distributed.proxy.ProxyManager;
 import io.github.bucket4j.redis.redisson.cas.RedissonBasedProxyManager;

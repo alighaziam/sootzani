@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.config;
+package ir.sootzani.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Content;

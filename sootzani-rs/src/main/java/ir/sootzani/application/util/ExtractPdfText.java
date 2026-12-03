@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.application.util;
+package ir.sootzani.application.util;
 
 import java.io.IOException;
 // NOTE: PDFBox dependency is required for this utility to work
