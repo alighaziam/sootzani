@@ -12,13 +12,13 @@ import java.util.Map;
 @Profile({"aa-oidc", "aa-oidc-test"})
 public class AaSessionController {
 
-    @GetMapping("/api/aa/csrf")
+    @GetMapping("/aa/api/csrf")
     public ResponseEntity<Void> csrf(CsrfToken csrfToken) {
         csrfToken.getToken();
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/api/aa/session")
+    @GetMapping("/aa/api/session")
     public Map<String, Boolean> sessionInfo() {
         return Map.of("oidcEnabled", true);
     }
