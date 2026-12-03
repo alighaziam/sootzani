@@ -1,16 +1,16 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.service.ElectronicInvoiceSystemService;
-import ir.tax.trustedtaxpayers.application.service.InvoiceByTaxpayerService;
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.UserInvoicePreferenceEntity;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.repository.UserInvoicePreferenceRepository;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.InvoiceSummaryDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.UserDashboardResponseDto;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.UserInvoicePreferenceDto;
+import ir.sootzani.application.service.ElectronicInvoiceSystemService;
+import ir.sootzani.application.service.InvoiceByTaxpayerService;
+import ir.sootzani.application.service.UserRoleService;
+import ir.sootzani.infrastructure.jpa.entity.ElectronicInvoiceHeaderEntity;
+import ir.sootzani.infrastructure.jpa.entity.UserInvoicePreferenceEntity;
+import ir.sootzani.infrastructure.jpa.repository.UserInvoicePreferenceRepository;
+import ir.sootzani.interfaces.rest.dto.InvoiceSummaryDto;
+import ir.sootzani.interfaces.rest.dto.UserDashboardResponseDto;
+import ir.sootzani.interfaces.rest.dto.UserInvoicePreferenceDto;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import static ir.tax.trustedtaxpayers.interfaces.rest.util.CurrentUserResolver.resolveUsername;
+import static ir.sootzani.interfaces.rest.util.CurrentUserResolver.resolveUsername;
 
 @RestController
 @RequestMapping({"/api/user/dashboard", "/api/v1/user/dashboard"})
@@ -121,7 +121,7 @@ public class UserDashboardController {
         String invoiceSubjectLabel = header.getIns() != null ? header.getIns().getPersianName() : null;
 
         return new InvoiceSummaryDto(
-                ir.tax.trustedtaxpayers.interfaces.rest.util.EntityDtoMapper.uuidToString(header.getId()),
+                ir.sootzani.interfaces.rest.util.EntityDtoMapper.uuidToString(header.getId()),
                 header.getTaxId(),
                 header.getTemplateCode(),
                 templateTypeCode,

@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest;
+package ir.sootzani.interfaces.rest;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8,18 +8,18 @@ import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import ir.tax.trustedtaxpayers.application.SearchResult;
-import ir.tax.trustedtaxpayers.application.dto.FilterCriterionDto;
-import ir.tax.trustedtaxpayers.application.service.AuditLogService;
-import ir.tax.trustedtaxpayers.application.service.UserRoleService;
-import ir.tax.trustedtaxpayers.application.usecase.AssignRoleUseCase;
-import ir.tax.trustedtaxpayers.application.usecase.CreateUserUseCase;
-import ir.tax.trustedtaxpayers.application.usecase.SearchUsersUseCase;
-import ir.tax.trustedtaxpayers.core.spec.FilterRequest;
-import ir.tax.trustedtaxpayers.infrastructure.jpa.entity.AuditLogEntity;
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.*;
-import ir.tax.trustedtaxpayers.interfaces.rest.mapper.UserMapper;
-import ir.tax.trustedtaxpayers.interfaces.rest.mapper.UserRoleMapper;
+import ir.sootzani.application.SearchResult;
+import ir.sootzani.application.dto.FilterCriterionDto;
+import ir.sootzani.application.service.AuditLogService;
+import ir.sootzani.application.service.UserRoleService;
+import ir.sootzani.application.usecase.AssignRoleUseCase;
+import ir.sootzani.application.usecase.CreateUserUseCase;
+import ir.sootzani.application.usecase.SearchUsersUseCase;
+import ir.sootzani.core.spec.FilterRequest;
+import ir.sootzani.infrastructure.jpa.entity.AuditLogEntity;
+import ir.sootzani.interfaces.rest.dto.*;
+import ir.sootzani.interfaces.rest.mapper.UserMapper;
+import ir.sootzani.interfaces.rest.mapper.UserRoleMapper;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -47,16 +47,16 @@ public class UserController {
     private final AssignRoleUseCase assignRoleUseCase;
     private final UserMapper userMapper;
     private final UserRoleMapper userRoleMapper;
-    private final ir.tax.trustedtaxpayers.interfaces.rest.mapper.RoleMapper roleMapper;
-    private final ir.tax.trustedtaxpayers.interfaces.rest.util.ReportExporter reportExporter;
+    private final ir.sootzani.interfaces.rest.mapper.RoleMapper roleMapper;
+    private final ir.sootzani.interfaces.rest.util.ReportExporter reportExporter;
     private final AuditLogService auditLogService;
     private final ObjectMapper objectMapper;
 
     public UserController(UserRoleService userRoleService, SearchUsersUseCase searchUsersUseCase,
                           CreateUserUseCase createUserUseCase, AssignRoleUseCase assignRoleUseCase,
                           UserMapper userMapper, UserRoleMapper userRoleMapper,
-                          ir.tax.trustedtaxpayers.interfaces.rest.mapper.RoleMapper roleMapper,
-                          ir.tax.trustedtaxpayers.interfaces.rest.util.ReportExporter reportExporter,
+                          ir.sootzani.interfaces.rest.mapper.RoleMapper roleMapper,
+                          ir.sootzani.interfaces.rest.util.ReportExporter reportExporter,
                           AuditLogService auditLogService,
                           ObjectMapper objectMapper) {
         this.userRoleService = userRoleService;
@@ -79,7 +79,7 @@ public class UserController {
                             responseCode = "200",
                             description = "کاربر با موفقیت ایجاد شد",
                             content = @Content(
-                                    schema = @Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.ApiResponse.class),
+                                    schema = @Schema(implementation = ir.sootzani.interfaces.rest.dto.ApiResponse.class),
                                     examples = @ExampleObject(
                                             name = "نمونه پاسخ موفق",
                                             value = "{\n  \"success\": true,\n  \"message\": \"Success\",\n  \"data\": { \n    \"id\": \"123e4567-e89b-12d3-a456-426614174000\" \n  }\n}"
@@ -96,12 +96,12 @@ public class UserController {
     )
     @PostMapping
     @PreAuthorize("permitAll()")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.CreatedIdResponse> create(
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.CreatedIdResponse> create(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     description = "اطلاعات کاربر",
                     required = true,
                     content = @Content(
-                            schema = @Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.CreateUserRequest.class),
+                            schema = @Schema(implementation = ir.sootzani.interfaces.rest.dto.CreateUserRequest.class),
                             examples = @ExampleObject(
                                     name = "نمونه درخواست",
                                     value = "{\n" +
@@ -112,9 +112,9 @@ public class UserController {
                             )
                     )
             )
-            @jakarta.validation.Valid @RequestBody ir.tax.trustedtaxpayers.interfaces.rest.dto.CreateUserRequest req) {
+            @jakarta.validation.Valid @RequestBody ir.sootzani.interfaces.rest.dto.CreateUserRequest req) {
         UUID id = createUserUseCase.execute(req.username(), req.password(), req.email());
-        return ir.tax.trustedtaxpayers.interfaces.rest.util.ResponseFactory.created(id);
+        return ir.sootzani.interfaces.rest.util.ResponseFactory.created(id);
     }
 
     @Operation(
@@ -205,7 +205,7 @@ public class UserController {
             @RequestParam(name = "sortBy", required = false) String sortBy,
             @RequestParam(name = "asc", required = false) Boolean asc
     ) {
-        List<FilterCriterionDto> filterCriteria = ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
+        List<FilterCriterionDto> filterCriteria = ir.sootzani.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
         var result = searchUsersUseCase.execute(filterCriteria, page, size, sortBy, asc);
         var dtoItems = userMapper.toDtosFromSummary(result.items());
         return ResponseEntity.ok(new SearchResult<>(dtoItems, result.total(), result.page(), result.size()));
@@ -357,8 +357,8 @@ public class UserController {
             }
     )
     @GetMapping("/{id}/exists")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.ExistsResponse> exists(@PathVariable("id") UUID id) {
-        return ir.tax.trustedtaxpayers.interfaces.rest.util.ResponseFactory.exists(userRoleService.userExistsById(id));
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.ExistsResponse> exists(@PathVariable("id") UUID id) {
+        return ir.sootzani.interfaces.rest.util.ResponseFactory.exists(userRoleService.userExistsById(id));
     }
 
     @Operation(
@@ -428,8 +428,8 @@ public class UserController {
             }
     )
     @GetMapping("/username/{username}/exists")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.ExistsResponse> existsByUsername(@PathVariable("username") String username) {
-        return ir.tax.trustedtaxpayers.interfaces.rest.util.ResponseFactory.exists(userRoleService.userExistsByUsername(username));
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.ExistsResponse> existsByUsername(@PathVariable("username") String username) {
+        return ir.sootzani.interfaces.rest.util.ResponseFactory.exists(userRoleService.userExistsByUsername(username));
     }
 
     @Operation(
@@ -469,7 +469,7 @@ public class UserController {
             var users = userRoleService.getAllUsers();
             return ResponseEntity.ok(userMapper.toDtos(users));
         }
-        List<FilterCriterionDto> filterCriteria = ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
+        List<FilterCriterionDto> filterCriteria = ir.sootzani.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
         var result = searchUsersUseCase.execute(filterCriteria, null, null, null, null);
         var dtoItems = userMapper.toDtosFromSummary(result.items());
         return ResponseEntity.ok(dtoItems);
@@ -509,7 +509,7 @@ public class UserController {
             }
     )
     @PutMapping("/{id}")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.CreatedIdResponse> update(@PathVariable("id") UUID id,
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.CreatedIdResponse> update(@PathVariable("id") UUID id,
                                                          @io.swagger.v3.oas.annotations.parameters.RequestBody(
                                                                  required = true,
                                                                  content = @Content(
@@ -522,7 +522,7 @@ public class UserController {
                                                          )
                                                          @jakarta.validation.Valid @RequestBody UpdateUserRequest req) {
         var updated = userRoleService.updateUser(id, req.username(), req.email(), req.status(), req.active());
-        return ir.tax.trustedtaxpayers.interfaces.rest.util.ResponseFactory.created(updated.getId());
+        return ir.sootzani.interfaces.rest.util.ResponseFactory.created(updated.getId());
     }
 
     @Operation(
@@ -592,7 +592,7 @@ public class UserController {
                     @ApiResponse(
                             responseCode = "200",
                             description = "لیست نقش‌ها با موفقیت برگردانده شد",
-                            content = @Content(schema = @Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto.class))
+                            content = @Content(schema = @Schema(implementation = ir.sootzani.interfaces.rest.dto.RoleDto.class))
                     ),
                     @ApiResponse(responseCode = "401", description = "عدم احراز هویت"),
                     @ApiResponse(responseCode = "403", description = "عدم دسترسی"),
@@ -600,7 +600,7 @@ public class UserController {
             }
     )
     @GetMapping("/roles/all")
-    public ResponseEntity<List<ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto>> getAllRoles() {
+    public ResponseEntity<List<ir.sootzani.interfaces.rest.dto.RoleDto>> getAllRoles() {
         var roles = userRoleService.getAllRoles();
         return ResponseEntity.ok(roles.stream().map(roleMapper::toDto).toList());
     }
@@ -639,7 +639,7 @@ public class UserController {
             }
     )
     @PostMapping("/roles")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.CreatedIdResponse> createRole(
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.CreatedIdResponse> createRole(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     required = true,
                     content = @Content(
@@ -652,7 +652,7 @@ public class UserController {
             )
             @RequestBody Map<String, String> req) {
         UUID id = userRoleService.createRole(req.get("name"), req.get("description"));
-        return ir.tax.trustedtaxpayers.interfaces.rest.util.ResponseFactory.created(id);
+        return ir.sootzani.interfaces.rest.util.ResponseFactory.created(id);
     }
 
     @Operation(
@@ -663,7 +663,7 @@ public class UserController {
                             responseCode = "200",
                             description = "نقش با موفقیت یافت شد",
                             content = @Content(
-                                    schema = @Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto.class),
+                                    schema = @Schema(implementation = ir.sootzani.interfaces.rest.dto.RoleDto.class),
                                     examples = @ExampleObject(
                                             name = "نمونه پاسخ موفق",
                                             value = "{\n" +
@@ -685,7 +685,7 @@ public class UserController {
             }
     )
     @GetMapping("/roles/{id}")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto> findRoleById(@PathVariable("id") UUID id) {
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.RoleDto> findRoleById(@PathVariable("id") UUID id) {
         var role = userRoleService.findRoleById(id).orElseThrow();
         return ResponseEntity.ok(roleMapper.toDto(role));
     }
@@ -697,7 +697,7 @@ public class UserController {
                     @ApiResponse(
                             responseCode = "200",
                             description = "نقش با موفقیت یافت شد",
-                            content = @Content(schema = @Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto.class))
+                            content = @Content(schema = @Schema(implementation = ir.sootzani.interfaces.rest.dto.RoleDto.class))
                     ),
                     @ApiResponse(
                             responseCode = "404",
@@ -710,7 +710,7 @@ public class UserController {
             }
     )
     @GetMapping("/roles/by-name/{name}")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto> findRoleByName(@PathVariable("name") String name) {
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.RoleDto> findRoleByName(@PathVariable("name") String name) {
         var role = userRoleService.findRoleByName(name).orElseThrow();
         return ResponseEntity.ok(roleMapper.toDto(role));
     }
@@ -749,7 +749,7 @@ public class UserController {
                     @ApiResponse(
                             responseCode = "200",
                             description = "نتایج جستجو با موفقیت برگردانده شد",
-                            content = @Content(schema = @Schema(implementation = ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto.class))
+                            content = @Content(schema = @Schema(implementation = ir.sootzani.interfaces.rest.dto.RoleDto.class))
                     ),
                     @ApiResponse(
                             responseCode = "400",
@@ -763,7 +763,7 @@ public class UserController {
             }
     )
     @PostMapping("/roles/search")
-    public ResponseEntity<List<ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto>> searchRoles(
+    public ResponseEntity<List<ir.sootzani.interfaces.rest.dto.RoleDto>> searchRoles(
             @io.swagger.v3.oas.annotations.parameters.RequestBody(
                     required = false,
                     content = @Content(
@@ -776,18 +776,18 @@ public class UserController {
             @RequestBody List<FilterRequest> filters) {
         // برای roles، از فیلترها استفاده می‌کنیم
         // اگر فیلتری نباشد، همه roles را برمی‌گردانیم
-        List<FilterCriterionDto> filterCriteria = ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
+        List<FilterCriterionDto> filterCriteria = ir.sootzani.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
         if (filterCriteria == null || filterCriteria.isEmpty()) {
             var allRoles = userRoleService.getAllRoles();
             return ResponseEntity.ok(allRoles.stream()
-                    .map(r -> new ir.tax.trustedtaxpayers.interfaces.rest.dto.RoleDto(r.getId(), r.getName(), r.getTitle(), r.getDescription()))
+                    .map(r -> new ir.sootzani.interfaces.rest.dto.RoleDto(r.getId(), r.getName(), r.getTitle(), r.getDescription()))
                     .toList());
         }
         // با فیلترها جستجو می‌کنیم
         // برای سادگی، از searchRoles با query string استفاده می‌کنیم
         // اما می‌توانیم از findBy استفاده کنیم
         var roles = userRoleService.getAllRoles();
-        var filteredRoles = ir.tax.trustedtaxpayers.interfaces.rest.util.RoleFilter.apply(roles, filterCriteria)
+        var filteredRoles = ir.sootzani.interfaces.rest.util.RoleFilter.apply(roles, filterCriteria)
                 .stream()
                 .map(roleMapper::toDto)
                 .toList();
@@ -828,20 +828,20 @@ public class UserController {
             }
     )
     @PutMapping("/roles/{id}")
-    public ResponseEntity<ir.tax.trustedtaxpayers.interfaces.rest.dto.CreatedIdResponse> updateRole(@PathVariable("id") UUID id,
+    public ResponseEntity<ir.sootzani.interfaces.rest.dto.CreatedIdResponse> updateRole(@PathVariable("id") UUID id,
                                                            @io.swagger.v3.oas.annotations.parameters.RequestBody(
                                                                    required = true,
                                                                    content = @Content(
-                                                                           schema = @Schema(implementation = ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity.class),
+                                                                           schema = @Schema(implementation = ir.sootzani.infrastructure.jpa.entity.RoleEntity.class),
                                                                            examples = @ExampleObject(
                                                                                    name = "نمونه درخواست",
                                                                                    value = "{\n  \"name\": \"ADMIN\",\n  \"description\": \"نقش مدیر سیستم\"\n}"
                                                                            )
                                                                    )
                                                            )
-                                                           @RequestBody ir.tax.trustedtaxpayers.infrastructure.jpa.entity.RoleEntity req) {
+                                                           @RequestBody ir.sootzani.infrastructure.jpa.entity.RoleEntity req) {
         var updated = userRoleService.updateRole(id, req);
-        return ir.tax.trustedtaxpayers.interfaces.rest.util.ResponseFactory.created(updated.getId());
+        return ir.sootzani.interfaces.rest.util.ResponseFactory.created(updated.getId());
     }
 
     @Operation(
@@ -854,7 +854,7 @@ public class UserController {
             @RequestParam(name = "title", required = false) String title,
             @RequestBody(required = false) List<FilterRequest> filters
     ) {
-        List<FilterCriterionDto> filterCriteria = ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
+        List<FilterCriterionDto> filterCriteria = ir.sootzani.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
 
         int page = 0;
         int size = 100;
@@ -892,7 +892,7 @@ public class UserController {
     public ResponseEntity<byte[]> exportUsersCsv(
             @RequestBody(required = false) List<FilterRequest> filters
     ) {
-        List<FilterCriterionDto> filterCriteria = ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
+        List<FilterCriterionDto> filterCriteria = ir.sootzani.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
 
         int page = 0;
         int size = 100;
@@ -923,7 +923,7 @@ public class UserController {
             @RequestParam(name = "title", required = false) String title,
             @RequestBody(required = false) List<FilterRequest> filters
     ) {
-        List<FilterCriterionDto> filterCriteria = ir.tax.trustedtaxpayers.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
+        List<FilterCriterionDto> filterCriteria = ir.sootzani.interfaces.rest.util.FilterCriteriaConverter.toCriteria(filters);
 
         int page = 0;
         int size = 100;

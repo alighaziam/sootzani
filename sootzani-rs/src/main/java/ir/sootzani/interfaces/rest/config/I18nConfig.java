@@ -1,4 +1,4 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.config;
+package ir.sootzani.interfaces.rest.config;
 
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;

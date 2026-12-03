@@ -1,6 +1,6 @@
-package ir.tax.trustedtaxpayers.interfaces.rest.advice;
+package ir.sootzani.interfaces.rest.advice;
 
-import ir.tax.trustedtaxpayers.interfaces.rest.dto.ApiResponse;
+import ir.sootzani.interfaces.rest.dto.ApiResponse;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +9,7 @@ import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-@RestControllerAdvice(basePackages = "ir.tax.trustedtaxpayers")
+@RestControllerAdvice(basePackages = "ir.sootzani")
 public class ApiResponseEnvelopeAdvice implements ResponseBodyAdvice<Object> {
     @Override
     public boolean supports(MethodParameter returnType, Class converterType) { return true; }
@@ -55,12 +55,12 @@ public class ApiResponseEnvelopeAdvice implements ResponseBodyAdvice<Object> {
     }
 
     private ApiResponse<Object> buildEnvelope(Object body, boolean forceError) {
-        boolean isErrorPayload = forceError || body instanceof ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse;
+        boolean isErrorPayload = forceError || body instanceof ir.sootzani.interfaces.rest.dto.ErrorResponse;
         ApiResponse<Object> resp;
         if (isErrorPayload) {
             resp = new ApiResponse<>();
             resp.setSuccess(false);
-            if (body instanceof ir.tax.trustedtaxpayers.interfaces.rest.dto.ErrorResponse error) {
+            if (body instanceof ir.sootzani.interfaces.rest.dto.ErrorResponse error) {
                 resp.setMessage(error.getMessage());
             } else {
                 resp.setMessage("Error");
