@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.impl.DefaultClaims;
 import ir.tax.trustedtaxpayers.application.security.JwtService;
 import ir.tax.trustedtaxpayers.externalService.config.TaxpayerSystemConfigProperties;
+import ir.tax.trustedtaxpayers.interfaces.rest.AaPanelController;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.servlet.http.Cookie;
