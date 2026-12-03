@@ -43,9 +43,7 @@ spring:
   cache:
     type: redis
     cache-names:
-      - taxpayers
       - templates
-      - buyers
       - users
       - settings
   thymeleaf:
@@ -99,4 +97,3 @@ spring:
       max-file-size: 350MB
       max-request-size: 350MB
 
-# … بقیه کانفیگ YAML شما (OCR، VAT، gRPC، Resilience4j، Tax SDK و غیره) همینطور حفظ میشه
