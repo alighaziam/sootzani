@@ -195,11 +195,6 @@ class AaOidcSecurityFlowTest {
             return new SimpleMeterRegistry();
         }
 
-        @Bean
-        @Primary
-        RestTemplateBuilder restTemplateBuilder() {
-            return new RestTemplateBuilder();
-        }
     }
 
     @RestController
